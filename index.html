@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>STSI4102 — Rangkuman & Kuis Ujian UT</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #e2e8f0;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --accent: #0284c7;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --warn-bg: #fef9c3;
+    --radius: 14px;
+    --nav-h: 60px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* Compact Sticky Top Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: #93c5fd;
+    line-height: 1.2;
+  }
+  .score-chip {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Main Container with bottom padding for mobile nav */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 12px calc(var(--nav-h) + 20px);
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Search & Horizontal Pill Filter */
+  .search-box {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    outline: none;
+  }
+  .search-box:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+  }
+
+  .pill-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .pill-row::-webkit-scrollbar { display: none; }
+
+  .pill {
+    flex: 0 0 auto;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Accordion Sesi Cards */
+  .sesi-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 9px;
+    overflow: hidden;
+  }
+  .sesi-trigger {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .sesi-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+  }
+  .sesi-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .chevron {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .sesi-card.open .chevron {
+    transform: rotate(180deg);
+  }
+  .sesi-body {
+    display: none;
+    padding: 0 13px 13px;
+    border-top: 1px solid var(--line);
+  }
+  .sesi-card.open .sesi-body {
+    display: block;
+  }
+
+  .sub-lbl {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--accent);
+    margin: 10px 0 4px;
+  }
+  .sesi-body p {
+    margin: 0 0 6px;
+    font-size: 13px;
+  }
+  .sesi-body ul {
+    margin: 0 0 6px;
+    padding-left: 16px;
+    font-size: 13px;
+  }
+  .sesi-body li {
+    margin-bottom: 3px;
+  }
+
+  pre.code-snip {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    overflow-x: auto;
+    margin: 6px 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* Compact Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    margin-bottom: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 420px;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    text-align: left;
+    padding: 8px 9px;
+    font-weight: 600;
+  }
+  td {
+    padding: 7px 9px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: var(--surface-2);
+  }
+
+  /* Cheat Sheet Cards */
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 13px;
+    margin-bottom: 10px;
+  }
+  .info-card h3 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    color: var(--primary);
+  }
+  .info-card ul {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 12.8px;
+  }
+  .info-card li {
+    margin-bottom: 4px;
+  }
+
+  /* Flashcard Compact */
+  .fc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .flashcard {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    min-height: 185px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    margin-bottom: 10px;
+  }
+  .fc-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--primary-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .fc-text {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .fc-hint {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 7px;
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn.danger {
+    background: var(--bad-bg);
+    color: var(--bad);
+    border-color: #fecaca;
+  }
+
+  /* Quiz Section */
+  .quiz-hud {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hud-stat {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 13px;
+    margin-bottom: 10px;
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .q-topic {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .q-stem {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 12.8px;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--primary-soft);
+  }
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+    color: var(--bad);
+    font-weight: 600;
+  }
+  .opt-btn:disabled {
+    cursor: default;
+  }
+  .exp-box {
+    display: none;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--warn-bg);
+    font-size: 12px;
+    color: #334155;
+  }
+  .exp-box.show {
+    display: block;
+  }
+
+  /* Bottom Mobile Navigation Bar */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 40;
+    box-shadow: 0 -2px 10px rgba(15,23,42,0.05);
+  }
+  .nav-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-btn.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .nav-ico {
+    font-size: 15px;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="brand-title">STSI4102 • Algoritma & Pemrograman</div>
+    <div class="brand-sub">Rangkuman & Kuis UT (Tuton 1–15)</div>
+  </div>
+  <div class="score-chip" id="topScore">Skor: 0/0</div>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: MATERI -->
+  <section id="view-materi" class="view active">
+    <input type="search" id="searchMateri" class="search-box" placeholder="Cari topik, method, simbol, atau istilah...">
+    <div class="pill-row" id="materiFilterRow">
+      <button class="pill active" data-group="all">Semua (1–15)</button>
+      <button class="pill" data-group="algo">Algoritma (1–4)</button>
+      <button class="pill" data-group="oop">Java & OOP (5–8)</button>
+      <button class="pill" data-group="alur">Alur & Array (9–12)</button>
+      <button class="pill" data-group="lanjutan">Eksepsi & Class (13–15)</button>
+    </div>
+    <div id="materiList"></div>
+  </section>
+
+  <!-- TAB 2: CHEAT SHEET & TABEL -->
+  <section id="view-ringkas" class="view">
+    <div class="info-card">
+      <h3>⚡ Ringkasan Super Singkat Menjelang Ujian</h3>
+      <ul>
+        <li><b>Algoritma:</b> Urutan logis & sistematis. 3 alasan: <i>efisiensi, abstraksi, reusability</i>. 5 syarat: <i>input, output, definiteness, finiteness, effectiveness</i> + <i>stopping role</i>.</li>
+        <li><b>Struktur Dasar:</b> <i>Sekuensial</i> (tidak boleh melompati langkah), <i>Seleksi</i> (percabangan), <i>Perulangan</i> (iterasi).</li>
+        <li><b>Flowchart vs Pseudocode:</b> <i>Flowchart</i> pakai simbol grafis; <i>Pseudocode</i> kalimat deklaratif untuk manusia (bukan kompilator).</li>
+        <li><b>OOP & Struktur Java:</b> <i>State</i> = variabel, <i>Behavior</i> = method. <code>interface</code> hanya berisi konstanta <code>static</code> & method <code>abstract</code>. Nama file <code>.java</code> wajib sama dengan <code>class public</code> (maks. 1 <code>class public</code> per file).</li>
+        <li><b>Tipe & Variabel:</b> 8 tipe primitif (<code>boolean, char, byte, short, int, long, float, double</code>) & 3 tipe referensi (<i>Class, Array, Interface</i>). Variabel <code>static</code> bisa diakses tanpa membuat objek.</li>
+        <li><b>Loop & Kondisi:</b> <code>do..while</code> jalan minimal <b>1x</b>; <code>while</code> & <code>for</code> cek kondisi di awal. Ternary: <code>kondisi ? benar : salah</code>.</li>
+        <li><b>Array & Method:</b> Indeks mulai <b>0</b>. <i>Passing array</i> ke method mengubah isi array aslinya. <i>Overloading</i> = nama method sama, <b>parameter beda</b>.</li>
+        <li><b>Eksepsi:</b> <i>Compilation</i> (sintaksis, semantik, <i>cascading</i>), <i>Runtime</i>, <i>Logic</i>. Blok <code>finally</code> <b>selalu jalan</b>. <code>throw</code> melempar error buatan sendiri.</li>
+        <li><b>String, StringBuffer, Math:</b> <code>charAt</code> & <code>length</code> mulai indeks 0 dan menghitung spasi. <code>replace(start, end, s)</code> & <code>delete(start, end)</code> memproses <code>start</code> s.d. <code>end - 1</code>. <code>Math.sin()</code> menerima <b>radian</b> (<code>Math.toRadians()</code>).</li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>📊 Tabel Perbandingan Konsep Sering Tertukar</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Konsep A</th>
+              <th>Konsep B</th>
+              <th>Perbedaan Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Flowchart</b></td>
+              <td><b>Pseudocode</b></td>
+              <td>Flowchart memakai simbol visual; pseudocode memakai teks deklaratif untuk dibaca manusia.</td>
+            </tr>
+            <tr>
+              <td><b>Preparation</b></td>
+              <td><b>Proses</b></td>
+              <td>Preparation mendeklarasi/inisiasi variabel; Proses menghitung atau mengolah nilai.</td>
+            </tr>
+            <tr>
+              <td><b>class</b></td>
+              <td><b>interface</b></td>
+              <td>class punya atribut & method lengkap; interface hanya konstanta <code>static</code> & method <code>abstract</code>.</td>
+            </tr>
+            <tr>
+              <td><b>while</b></td>
+              <td><b>do..while</b></td>
+              <td><code>while</code> cek syarat di awal; <code>do..while</code> menjalankan blok minimal 1 kali dulu.</td>
+            </tr>
+            <tr>
+              <td><b>Compilation Error</b></td>
+              <td><b>Runtime / Logic Error</b></td>
+              <td>Compilation gagal saat <code>javac</code>; Runtime error saat jalan; Logic error jalan normal tapi hasil salah.</td>
+            </tr>
+            <tr>
+              <td><b>String</b></td>
+              <td><b>StringBuffer</b></td>
+              <td>StringBuffer memodifikasi isi teks di buffer dan kapasitasnya otomatis meluas.</td>
+            </tr>
+            <tr>
+              <td><b>Math.sqrt()</b></td>
+              <td><b>Math.cbrt()</b></td>
+              <td><code>sqrt()</code> menghitung akar kuadrat (pangkat 2); <code>cbrt()</code> akar pangkat tiga (pangkat 3).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>📐 Rumus & Sintaks Inti</h3>
+      <ul>
+        <li><b>Kecepatan & Percepatan:</b> <code>v = s / t</code> dan <code>a = v / t</code></li>
+        <li><b>Indeks Array & String:</b> Indeks awal = <code>0</code>, indeks akhir = <code>panjang - 1</code></li>
+        <li><b>3 Syarat Membuat Package:</b> (1) Deklarasi & nama paket, (2) Folder sesuai nama paket, (3) Kompilasi sesuai nama paket.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TAB 3: FLASHCARDS -->
+  <section id="view-flash" class="view">
+    <div class="fc-meta">
+      <span id="fcCounter">Kartu 1 / 24</span>
+      <span id="fcSideLabel">SISI DEPAN (PERTANYAAN)</span>
+    </div>
+    <div class="flashcard" id="flashcardBox" onclick="flipCard()">
+      <div class="fc-tag" id="fcTopic">Sesi 1</div>
+      <div class="fc-text" id="fcText">Memuat kartu...</div>
+      <div class="fc-hint">Ketuk kartu untuk membalik jawaban</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="prevCard()">← Prev</button>
+      <button class="btn primary" onclick="flipCard()">Balik Kartu</button>
+      <button class="btn" onclick="nextCard()">Next →</button>
+    </div>
+    <div style="margin-top:8px;">
+      <button class="btn" style="width:100%;" onclick="shuffleCards()">🔀 Acak Urutan Kartu</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: PILIHAN GANDA -->
+  <section id="view-quiz" class="view">
+    <div class="quiz-hud">
+      <div class="hud-stat" id="quizScoreText">Benar: 0 | Dijawab: 0/32</div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn" style="padding:5px 9px;font-size:11.5px;" onclick="shuffleQuiz()">🔀 Acak</button>
+        <button class="btn danger" style="padding:5px 9px;font-size:11.5px;" onclick="resetQuiz()">Reset</button>
+      </div>
+    </div>
+    <div class="pill-row" id="quizFilterRow">
+      <button class="pill active" data-qgroup="all">Semua Soal (32)</button>
+      <button class="pill" data-qgroup="algo">Algoritma & Flowchart</button>
+      <button class="pill" data-qgroup="java">Java, Tipe & Operator</button>
+      <button class="pill" data-qgroup="kontrol">Loop, Kondisi, Array & Method</button>
+      <button class="pill" data-qgroup="lanjutan">Eksepsi, String & Math</button>
+    </div>
+    <div id="quizList"></div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="materi" onclick="switchTab('materi')">
+    <span class="nav-ico">📘</span>
+    <span>Materi</span>
+  </button>
+  <button class="nav-btn" data-tab="ringkas" onclick="switchTab('ringkas')">
+    <span class="nav-ico">⚡</span>
+    <span>Cheat Sheet</span>
+  </button>
+  <button class="nav-btn" data-tab="flash" onclick="switchTab('flash')">
+    <span class="nav-ico">🗂️</span>
+    <span>Flashcard</span>
+  </button>
+  <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">
+    <span class="nav-ico">✍️</span>
+    <span>Pilgan</span>
+  </button>
+</nav>
+
+<script>
+const SESSIONS = [
+  {
+    id: 1, group: "algo", title: "Pengantar Algoritma dan Pemrograman Komputer",
+    intro: "Algoritma adalah upaya dengan urutan operasi logis dan sistematis untuk menyelesaikan masalah guna menghasilkan output tertentu.",
+    points: [
+      "<b>Alasan pakai algoritma:</b> Efisiensi (efisiensi waktu), Abstraksi (mengurai masalah rumit jadi sederhana), Reusability (metode independen dari bahasa pemrograman).",
+      "<b>Program & Bahasa Pemrograman:</b> Program adalah set instruksi berkode untuk komputer; bahasa pemrograman adalah bahasa formal pembentuk instruksi tersebut.",
+      "<b>Ciri & Manfaat:</b> Ada input/output, ada proses, berpola & logis, instruksi jelas, punya <i>stopping role</i> (titik berhenti).",
+      "<b>5 Syarat ketercapaian:</b> Input, Output, Definiteness (jelas/tidak ambigu), Finiteness (berhenti dalam waktu terbatas), Effectiveness."
+    ],
+    pakar: "Al-Khawarizmi (metode khusus selesaikan masalah), Knuth & Bolton (prosedur berakhir dengan output), Stone & Knuth (aturan tepat, efektif, jelas, waktu terbatas), Markov (keputusan tepat proses komputasi dari data awal ke hasil).",
+    code: null
+  },
+  {
+    id: 2, group: "algo", title: "Struktur Dasar Algoritma",
+    intro: "Alur logika algoritma dibangun dari tiga struktur dasar: sekuensial, seleksi, dan perulangan.",
+    points: [
+      "<b>Sekuensial:</b> Instruksi dijalankan berurutan satu per satu; tidak boleh melompati satu langkah pun.",
+      "<b>Seleksi:</b> Pemilihan jalur/keputusan ketika ada dua atau lebih alternatif penyelesaian (mis. <code>if usia > 17</code>).",
+      "<b>Perulangan:</b> Menjalankan langkah berulang-ulang sampai kondisi berhenti tercapai."
+    ],
+    pakar: null,
+    code: "Mulai
+A <- 529
+B <- 256
+Sum <- A + B
+Cetak Sum
+Selesai"
+  },
+  {
+    id: 3, group: "algo", title: "Representasi Algoritma: Flowchart",
+    intro: "Diagram grafis/simbolik untuk menggambarkan alur proses algoritma secara visual dan terurut.",
+    points: [
+      "<b>Simbol utama:</b> Terminator (awal/akhir), Preparation (deklarasi/inisiasi variabel), Data (input/output), Proses (perhitungan mis. <code>v = s/t</code>), Decision (keputusan/cabang), Connector (sambung halaman), Arrow (arah alir), Delay (penundaan).",
+      "<b>Pedoman:</b> Urutan logis, rapi, jelas, dan tanpa ambiguitas.",
+      "<b>Keuntungan & Keterbatasan:</b> Mudah diikuti secara visual, tetapi kurang ringkas/memakan ruang untuk kasus kompleks."
+    ],
+    pakar: null,
+    code: "Kecepatan: v = s / t
+Percepatan: a = v / t"
+  },
+  {
+    id: 4, group: "algo", title: "Representasi Algoritma: Pseudocode",
+    intro: "Deskripsi tingkat tinggi yang ringkas dan ditulis untuk dibaca manusia, bukan kompilator/mesin.",
+    points: [
+      "<b>Kalimat deklaratif:</b> Menggunakan kata/kalimat yang dipahami manusia (boleh bahasa Inggris atau Indonesia, mis. <code>if/jika</code>, <code>hitung</code>).",
+      "<b>Struktur umum:</b> Memuat judul/nama, deskripsi/deklarasi variabel, dan implementasi langkah logis."
+    ],
+    pakar: null,
+    code: "// Contoh pola deklaratif pseudocode
+Mulai
+Deklarasi bilangan
+Jika bilangan mod 2 != 0 maka Cetak "Ganjil"
+Selesai"
+  },
+  {
+    id: 5, group: "oop", title: "Bahasa Pemrograman Java: Pengantar & OOP",
+    intro: "Java adalah bahasa pemrograman berbasis OOP (Object-Oriented Programming).",
+    points: [
+      "<b>Basis/pilar OOP:</b> Object, Class, Inheritance (pewarisan), Encapsulation (enkapsulasi), Abstraction (abstraksi), Polymorphism (polimorfisme).",
+      "<b>Object:</b> Bundel perangkat lunak yang punya <i>state</i> (atribut/properti di variabel) dan <i>behavior</i> (method/perilaku).",
+      "<b>Class:</b> Template/definisi yang memuat atribut dan method objek (contoh: objek Sepeda punya atribut warna/kecepatan & method pindah gigi/tambah kecepatan).",
+      "<b>Sejarah rilis:</b> JDK Beta (1995), JDK 1.0 (1996), JDK 1.1 (1997), J2SE 1.2 (1998), 1.3 (2000), 1.4 (2002), 5.0 (2004), SE 6 (2006), SE 7 (2011), SE 8 (2014), SE 9 (2017), SE 10 (2018)."
+    ],
+    pakar: null,
+    code: null
+  },
+  {
+    id: 6, group: "oop", title: "Bahasa Pemrograman Java: Struktur Program",
+    intro: "Mengatur komentar, package, import, interface, serta aturan penulisan dan hak akses class.",
+    points: [
+      "<b>3 jenis komentar:</b> <code>/* ... */</code> (multi-baris), <code>/** ... */</code> (dokumentasi), <code>//</code> (satu baris).",
+      "<b>Package:</b> Mengelompokkan class/interface/sub-paket; syaratnya deklarasi nama paket, buat folder sesuai nama paket, dan kompilasi sesuai paket.",
+      "<b>Import:</b> Merujuk class/method dari package/library lain.",
+      "<b>Interface:</b> Mirip class, tetapi hanya memiliki konstanta <code>static</code> dan method <code>abstract</code>.",
+      "<b>Aturan class:</b> Modifier <code>public</code> (bisa diakses semua class; nama file wajib sama persis dengan nama class; maks. 1 <code>class public</code> per file) dan <code>default</code> (hanya dalam package yang sama)."
+    ],
+    pakar: null,
+    code: "// Jika ada public class Sepeda,
+// nama file WAJIB Sepeda.java"
+  },
+  {
+    id: 7, group: "oop", title: "Tipe Data dan Variabel pada Java",
+    intro: "Tipe data mengklasifikasikan data bagi kompilator; variabel adalah lokasi memori penyimpan data.",
+    points: [
+      "<b>Tipe data primitif (8):</b> <code>boolean</code> (<code>true/false</code>), <code>char</code>, <code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code>.",
+      "<b>Tipe data referensi:</b> Memegang referensi objek (instance class), meliputi <b>Class, Array, Interface</b>.",
+      "<b>Variabel Lokal:</b> Di dalam method/konstruktor/block, ruang lingkup terbatas di blok tersebut.",
+      "<b>Variabel Instance:</b> Di dalam class tetapi di luar method.",
+      "<b>Variabel Static:</b> Pakai keyword <code>static</code>; bisa diakses langsung tanpa membuat objek terlebih dahulu."
+    ],
+    pakar: null,
+    code: "boolean uji = 7 > 10; // false
+static int hitung = 0; // akses langsung"
+  },
+  {
+    id: 8, group: "oop", title: "Operator pada Java",
+    intro: "Operator adalah simbol aksi terhadap operand dalam suatu ekspresi (mis. 10 + 5).",
+    points: [
+      "<b>Aritmetika:</b> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> (modulus/sisa bagi).",
+      "<b>Unary:</b> Satu operand seperti <code>++</code>, <code>--</code>, <code>+</code>, <code>-</code>, <code>!</code>.",
+      "<b>Penugasan:</b> <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>.",
+      "<b>Relasional:</b> <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code> (menghasilkan <code>boolean</code>).",
+      "<b>Logika:</b> <code>&amp;&amp;</code> (AND), <code>||</code> (OR) untuk menggabungkan kondisi.",
+      "<b>Ternary:</b> Singkatan <code>if-else</code> memakai <code>?</code> dan <code>:</code>."
+    ],
+    pakar: null,
+    code: "String b = (a < 10) ? "a < 10" : "a >= 10";"
+  },
+  {
+    id: 9, group: "alur", title: "Perulangan pada Java",
+    intro: "Mengeksekusi blok instruksi berulang kali selama kondisi terpenuhi.",
+    points: [
+      "<b>while:</b> Mengecek kondisi di awal; mengulang selama kondisi <code>true</code>.",
+      "<b>for:</b> Menggabungkan inisialisasi, kondisi, dan penambahan/pengurangan dalam satu baris.",
+      "<b>do..while:</b> Menjalankan blok perulangan <b>sekali terlebih dahulu</b> sebelum mengecek kondisi."
+    ],
+    pakar: null,
+    code: "do {
+  // dijalankan minimal 1 kali
+} while (kondisi);"
+  },
+  {
+    id: 10, group: "alur", title: "Kondisi / Pengambilan Keputusan",
+    intro: "Menentukan jalur eksekusi berdasarkan evaluasi kondisi atau nilai ekspresi.",
+    points: [
+      "<b>if:</b> Percabangan paling sederhana; jalan jika kondisi <code>true</code>.",
+      "<b>if..else:</b> Menjalankan blok <code>else</code> jika kondisi <code>if</code> bernilai <code>false</code>.",
+      "<b>if..else if..else:</b> Untuk banyak alternatif pilihan berurutan.",
+      "<b>switch..case:</b> Percabangan multi-arah berdasarkan nilai ekspresi; gunakan <code>break</code> agar tidak lanjut ke case lain dan <code>default</code> jika tidak ada yang cocok."
+    ],
+    pakar: null,
+    code: "switch (angka) {
+  case 1: System.out.println("Angka 1"); break;
+  default: break;
+}"
+  },
+  {
+    id: 11, group: "alur", title: "Array pada Java",
+    intro: "Objek penyimpan sejumlah data bertipe sama dengan indeks unik yang dimulai dari 0.",
+    points: [
+      "<b>Poin penting:</b> Dialokasikan dinamis, merupakan objek, indeks mulai <b>0</b> (panjang <i>n</i> $\rightarrow$ indeks <code>0</code> s.d. <code>n-1</code>), bisa static/lokal/parameter method.",
+      "<b>Array 1 Dimensi:</b> Satu baris indeks, mis. <code>int[] arr = new int[5];</code> atau <code>{"Mobil","Motor","Becak"}</code>.",
+      "<b>Array Multidimensi:</b> Lebih dari 1 dimensi (mis. <code>int array2D[][]</code>), diakses dengan perulangan bersarang.",
+      "<b>Passing Array:</b> Melempar array ke method; perubahan nilai elemen di dalam method mengubah array aslinya."
+    ],
+    pakar: null,
+    code: "int[][] array2D = {{2,10,800},{3,60,900},{1,70,449}};
+// array2D[baris][kolom]"
+  },
+  {
+    id: 12, group: "alur", title: "Method pada Java",
+    intro: "Kumpulan instruksi dalam class untuk menjalankan tugas tertentu.",
+    points: [
+      "<b>void:</b> Method yang <b>tidak mengembalikan nilai</b>.",
+      "<b>Mengembalikan nilai:</b> Hilangkan <code>void</code>, tulis tipe data kembalian, dan gunakan statement <code>return</code>.",
+      "<b>Overloading:</b> Nama method sama dalam satu class, tetapi <b>parameternya berbeda</b>."
+    ],
+    pakar: null,
+    code: "// Overloading berdasarkan parameter:
+cariLuas(double alas, int tinggi)
+cariLuas(int panjang, int lebar)"
+  },
+  {
+    id: 13, group: "lanjutan", title: "Eksepsi (Exception) dan Penanganan Kesalahan",
+    intro: "Eksepsi adalah peristiwa yang membuat program menjadi tidak normal (error).",
+    points: [
+      "<b>Compilation error:</b> Terjadi saat kompilasi — (a) <i>Sintaksis</i> (salah penulisan, mis. kurang <code>;</code>), (b) <i>Semantik</i> (logika yang tak bisa dikerjakan kompilator, mis. variabel belum diinisialisasi), (c) <i>Cascading</i> (ambigu, pesan error menunjuk lokasi lain).",
+      "<b>Runtime error:</b> Terjadi saat program sudah dioperasikan/dijalankan.",
+      "<b>Logic error:</b> Lolos kompilasi & runtime, tetapi output tidak sesuai yang diharapkan.",
+      "<b>Penanganan:</b> <code>try..catch</code>, <code>try..catch</code> bersarang, <code>try..catch</code> banyak (multiple catch), <code>try..catch..finally</code> (<code>finally</code> <b>selalu dijalankan</b> baik ada error maupun tidak), dan <code>throw</code> (menjebak error buatan sendiri)."
+    ],
+    pakar: null,
+    code: "try {
+  // kode berisiko
+} catch (Exception e) {
+  // tangani error
+} finally {
+  // selalu jalan
+}"
+  },
+  {
+    id: 14, group: "lanjutan", title: "Class String",
+    intro: "Class turunan <code>java.lang</code> untuk menangani deretan karakter.",
+    points: [
+      "<b>length():</b> Mengembalikan jumlah karakter dalam string (termasuk spasi).",
+      "<b>concat(string):</b> Menggabungkan dua string.",
+      "<b>charAt(int index):</b> Mengambil 1 karakter pada indeks tertentu (indeks mulai 0).",
+      "<b>String.valueOf(tipeData):</b> Mengubah berbagai tipe data (<code>boolean, char, char[], int, long, float, double, Object</code>) menjadi <code>String</code>."
+    ],
+    pakar: null,
+    code: ""Halo Java, Seru!".charAt(5); // 'J'
+String.valueOf(13); // "13""
+  },
+  {
+    id: 15, group: "lanjutan", title: "Class StringBuffer dan Class Math",
+    intro: "<code>StringBuffer</code> memodifikasi string dinamis di buffer; <code>Math</code> menyediakan fungsi numerik.",
+    points: [
+      "<b>StringBuffer (<code>java.lang</code>):</b> Kapasitas meluas otomatis; method: <code>append</code> (tambah di akhir), <code>insert(offset, S)</code> (sisip di posisi), <code>replace(start, end, S)</code> (timpa dari <code>start</code> ke <code>end</code>), <code>delete(start, end)</code> (hapus dari <code>start</code> ke <code>end</code>), <code>reverse()</code> (balik urutan), <code>substring(start)</code> (potong mulai <code>start</code>).",
+      "<b>Class Math (<code>java.lang.Math</code>):</b> <code>abs()</code> (nilai mutlak), <code>max(a,b)</code> (terbesar), <code>min(a,b)</code> (terkecil), <code>round()</code> (pembulatan terdekat), <code>sqrt()</code> (akar kuadrat), <code>cbrt()</code> (akar pangkat 3), <code>log()</code> (logaritma basis <i>e</i>; pola sama untuk <code>log10</code>, <code>exp</code>), <code>sin()</code> (sinus dalam radian, pakai <code>Math.toRadians()</code>; pola sama untuk <code>cos</code>)."
+    ],
+    pakar: null,
+    code: "Math.cbrt(125); // 5.0
+Math.sin(Math.toRadians(45)); // ~0.7071"
+  }
+];
+
+const FLASHCARDS = [
+  { topic: "Sesi 1", q: "Apa 5 syarat ketercapaian algoritma?", a: "Input, Output, Definiteness (jelas), Finiteness (waktu terbatas), dan Effectiveness." },
+  { topic: "Sesi 1", q: "Apa 3 alasan utama menggunakan algoritma?", a: "Efisiensi (waktu), Abstraksi (mengurai kerumitan), dan Reusability (tidak bersandar pada satu bahasa)." },
+  { topic: "Sesi 1", q: "Apa yang dimaksud stopping role pada ciri algoritma?", a: "Titik berhenti yang memastikan proses algoritma berakhir dan tidak berjalan tanpa henti." },
+  { topic: "Sesi 2", q: "Apa ciri khas struktur algoritma sekuensial?", a: "Instruksi dikerjakan berurutan satu per satu dan tidak boleh melompati satu langkah pun." },
+  { topic: "Sesi 3", q: "Apa fungsi simbol Preparation dan Decision pada flowchart?", a: "Preparation: deklarasi/inisiasi variabel atau tipe data. Decision: memutuskan pilihan dari kemungkinan kondisi." },
+  { topic: "Sesi 3", q: "Apa fungsi simbol Connector dan Delay pada flowchart?", a: "Connector: menyambung alur terputus antarhalaman. Delay: menunjukkan penundaan/menunggu proses lain." },
+  { topic: "Sesi 4", q: "Pseudocode ditulis untuk dibaca oleh siapa?", a: "Ditulis untuk dibaca manusia (bukan kompilator/mesin) menggunakan kalimat deklaratif." },
+  { topic: "Sesi 5", q: "Dalam OOP Java, state dan behavior disimpan di mana?", a: "State (atribut/status) disimpan dalam variabel; behavior (perilaku) disimpan dalam method." },
+  { topic: "Sesi 5", q: "Sebutkan 6 basis/pilar OOP pada Java di modul.", a: "Object, Class, Inheritance, Encapsulation, Abstraction, dan Polymorphism." },
+  { topic: "Sesi 6", q: "Apa perbedaan utama class dan interface di Java?", a: "Interface hanya memiliki konstanta static dan method abstract, sedangkan class mendefinisikan state & behavior objek." },
+  { topic: "Sesi 6", q: "Apa aturan nama file untuk class public di Java?", a: "Nama file .java wajib sama persis dengan nama class public, dan satu file hanya boleh punya 1 class public." },
+  { topic: "Sesi 6", q: "Sebutkan 3 macam sintaks komentar di Java.", a: "/* ... */ (multi-baris), /** ... */ (dokumentasi), dan // (satu baris)." },
+  { topic: "Sesi 7", q: "Apa saja tipe data referensi pada Java?", a: "Class, Array, dan Interface (memegang referensi/alamat objek)." },
+  { topic: "Sesi 7", q: "Apa keistimewaan variabel static dibanding variabel instance?", a: "Variabel static dapat diakses langsung tanpa membuat objek dari class terlebih dahulu." },
+  { topic: "Sesi 8", q: "Apa sintaks operator ternary sebagai pengganti if-else?", a: "kondisi ? nilai_jika_true : nilai_jika_false" },
+  { topic: "Sesi 9", q: "Apa perbedaan cara kerja do..while dibanding while?", a: "do..while menjalankan blok perulangan minimal 1 kali dulu sebelum mengecek kondisi." },
+  { topic: "Sesi 10", q: "Apa fungsi keyword break dan default pada switch..case?", a: "break menghentikan eksekusi agar tidak jatuh ke case berikutnya; default jalan jika tidak ada case yang cocok." },
+  { topic: "Sesi 11", q: "Indeks array pada Java dimulai dari angka berapa?", a: "Dimulai dari 0 (sehingga panjang N memiliki indeks 0 sampai N - 1)." },
+  { topic: "Sesi 11", q: "Apa yang terjadi saat array di-passing ke method lalu diubah isinya?", a: "Perubahan elemen di dalam method memengaruhi isi array aslinya karena array merupakan objek/referensi." },
+  { topic: "Sesi 12", q: "Apa syarat terjadinya Method Overloading?", a: "Nama method sama dalam satu class, tetapi parameternya berbeda (jumlah atau tipe data)." },
+  { topic: "Sesi 13", q: "Apa perbedaan compilation error, runtime error, dan logic error?", a: "Compilation: gagal saat kompilasi. Runtime: error saat program dijalankan. Logic: jalan normal tapi output salah." },
+  { topic: "Sesi 13", q: "Kapan blok finally pada try..catch..finally dijalankan?", a: "Selalu dijalankan baik terjadi error maupun tidak terjadi error." },
+  { topic: "Sesi 14", q: "Apa output "Halo Java, Seru!".charAt(5)?", a: "'J' (indeks dimulai dari 0: H=0, a=1, l=2, o=3, spasi=4, J=5)." },
+  { topic: "Sesi 15", q: "Mengapa sudut pada Math.sin() perlu Math.toRadians()?", a: "Karena method trigonometri Math.sin() menerima sudut dalam satuan radian, bukan derajat." }
+];
+
+const QUIZ = [
+  { id: 1, g: "algo", topic: "Sesi 1", q: "Menurut Stone dan Knuth, salah satu sifat aturan dalam algoritma adalah...", opts: ["Selalu ditulis dalam bahasa Java", "Efektif, jelas, dan urutan berakhir dalam waktu terbatas", "Tidak memerlukan input maupun output", "Hanya berlaku untuk masalah matematika"], ans: 1, exp: "Stone dan Knuth menekankan aturan yang efektif, jelas, dan berakhir dalam waktu terbatas." },
+  { id: 2, g: "algo", topic: "Sesi 1", q: "Kemampuan algoritma mengurai permasalahan kompleks menjadi sederhana disebut...", opts: ["Efisiensi", "Abstraksi", "Reusability", "Definiteness"], ans: 1, exp: "Abstraksi memungkinkan masalah yang tingkat kerumitannya besar diurai menjadi mudah dan sederhana." },
+  { id: 3, g: "algo", topic: "Sesi 1", q: "Ciri algoritma yang menunjukkan adanya titik berhenti agar proses tidak berlanjut tanpa batas disebut...", opts: ["Stopping role", "Preparation", "Overloading", "Cascading"], ans: 0, exp: "Pada ciri-ciri algoritma di Sesi 1 disebutkan memiliki stopping role (titik berhenti)." },
+  { id: 4, g: "algo", topic: "Sesi 2", q: "Pada struktur algoritma sekuensial dengan 20 langkah, bagaimana urutan pengerjaannya?", opts: ["Hanya langkah genap saja", "Dimulai dari langkah 20 ke langkah 1", "Berurutan dari langkah 1 sampai 20 tanpa melompati satu langkah pun", "Melompat langsung ke langkah yang bernilai true"], ans: 2, exp: "Algoritma sekuensial menjalankan instruksi secara berurutan tanpa melompati satu langkah pun." },
+  { id: 5, g: "algo", topic: "Sesi 3", q: "Simbol flowchart yang digunakan untuk deklarasi atau inisiasi variabel/tipe data adalah...", opts: ["Terminator", "Preparation", "Delay", "Connector"], ans: 1, exp: "Preparation berfungsi untuk deklarasi atau inisiasi variabel atau tipe data (mis. var a,v,s,t)." },
+  { id: 6, g: "algo", topic: "Sesi 3", q: "Simbol flowchart untuk menyambung aliran yang terputus karena pindah halaman kerja adalah...", opts: ["Decision", "Proses", "Connector", "Data"], ans: 2, exp: "Connector menyambung aliran flowchart yang terputus karena tidak muat pada halaman kerja." },
+  { id: 7, g: "algo", topic: "Sesi 4", q: "Pernyataan yang paling tepat mengenai pseudocode adalah...", opts: ["Ditulis untuk dibaca oleh mesin kompilator", "Deskripsi tingkat tinggi yang ringkas untuk dibaca manusia", "Wajib memakai bahasa pemrograman Java", "Tidak boleh menggunakan kalimat deklaratif"], ans: 1, exp: "Pseudocode adalah deskripsi tingkat tinggi dan ringkas yang ditulis untuk dibaca manusia, bukan kompilator." },
+  { id: 8, g: "java", topic: "Sesi 5", q: "Pada konsep OOP Java, perilaku (behavior) objek disimpan dalam...", opts: ["Komentar", "Method", "Package", "Import"], ans: 1, exp: "Status/state disimpan dalam variabel, sedangkan perilaku/behavior disimpan dalam method." },
+  { id: 9, g: "java", topic: "Sesi 6", q: "Struktur mirip class pada Java yang hanya memiliki konstanta static dan method abstract adalah...", opts: ["Package", "Interface", "Array", "StringBuffer"], ans: 1, exp: "Interface seperti class, tetapi hanya memiliki konstanta static dan method abstract." },
+  { id: 10, g: "java", topic: "Sesi 6", q: "Jika sebuah file Java memiliki public class Sepeda, maka nama filenya wajib...", opts: ["main.java", "Sepeda.java", "paketSepeda.java", "Bebas dengan ekstensi .txt"], ans: 1, exp: "Class public harus memiliki nama file Java yang sama dengan nama class-nya (Sepeda.java)." },
+  { id: 11, g: "java", topic: "Sesi 6", q: "Komentar dokumentasi pada Java menggunakan sintaks...", opts: ["// ...", "/* ... */", "/** ... */", "# ..."], ans: 2, exp: "Sintaks komentar dokumentasi di modul adalah /** ... */." },
+  { id: 12, g: "java", topic: "Sesi 7", q: "Manakah yang termasuk tipe data referensi pada Java?", opts: ["int dan double", "boolean dan char", "Class, Array, dan Interface", "byte dan short"], ans: 2, exp: "Tipe data referensi meliputi Class, Array, dan Interface." },
+  { id: 13, g: "java", topic: "Sesi 7", q: "Variabel yang dideklarasikan dengan keyword static dapat diakses...", opts: ["Hanya setelah membuat objek baru", "Langsung tanpa membuat object dari class terlebih dahulu", "Hanya di dalam loop for", "Hanya jika bertipe boolean"], ans: 1, exp: "Variabel static dapat diakses langsung tanpa membuat object terlebih dahulu." },
+  { id: 14, g: "java", topic: "Sesi 8", q: "Pada ekspresi 10 + 5, angka 10 dan 5 disebut...", opts: ["Operator", "Operand", "Modifier", "Interface"], ans: 1, exp: "10 dan 5 adalah operand, sedangkan + adalah operator." },
+  { id: 15, g: "java", topic: "Sesi 8", q: "Bentuk singkat pernyataan if-else menggunakan simbol '?' dan ':' disebut operator...", opts: ["Relasional", "Unary", "Ternary", "Modulus"], ans: 2, exp: "Operator ternary adalah versi singkat if-else memakai tanda tanya (?) dan titik dua (:)." },
+  { id: 16, g: "kontrol", topic: "Sesi 9", q: "Perbedaan utama perulangan do..while dibanding while adalah...", opts: ["do..while tidak memiliki kondisi", "do..while menjalankan looping sekali baru mengecek kondisi", "while selalu jalan minimal 2 kali", "do..while hanya untuk tipe String"], ans: 1, exp: "do..while melakukan looping sekali terlebih dahulu baru melakukan pengecekan kondisi." },
+  { id: 17, g: "kontrol", topic: "Sesi 9", q: "Struktur perulangan for membutuhkan tiga hal dalam satu baris, yaitu...", opts: ["Package, import, class", "Inisialisasi, kondisi, dan penambahan/pengurangan", "Try, catch, finally", "Start, end, offset"], ans: 1, exp: "Pernyataan for memuat inisialisasi, kondisi, dan penambahan/pengurangan dalam satu baris." },
+  { id: 18, g: "kontrol", topic: "Sesi 10", q: "Jika int waktu = 22; dan diperiksa: if (waktu < 10) Pagi; else if (waktu < 20) Siang; else Malam; apa output-nya?", opts: ["Pagi.", "Siang.", "Malam", "Error kompilasi"], ans: 2, exp: "22 tidak kurang dari 10 dan tidak kurang dari 20, sehingga masuk ke blok else dan mencetak Malam." },
+  { id: 19, g: "kontrol", topic: "Sesi 10", q: "Pada switch..case, keyword yang menghentikan eksekusi agar tidak lanjut ke case berikutnya adalah...", opts: ["return", "break", "throw", "new"], ans: 1, exp: "Keyword break digunakan untuk keluar/menghentikan eksekusi pada blok switch..case." },
+  { id: 20, g: "kontrol", topic: "Sesi 11", q: "Jika array memiliki panjang 5, berapa indeks pertama dan indeks terakhirnya?", opts: ["Indeks 1 dan 5", "Indeks 0 dan 4", "Indeks 0 dan 5", "Indeks -1 dan 4"], ans: 1, exp: "Indeks array dimulai dari 0, sehingga panjang 5 memiliki indeks pertama 0 dan indeks terakhir 4." },
+  { id: 21, g: "kontrol", topic: "Sesi 11", q: "Pada contoh passing array di modul, int x[] = {10, 20, 30}; lalu tampil(x) mengubah y[0] = 100;. Berapa nilai x[0] setelahnya?", opts: ["10", "20", "100", "30"], ans: 2, exp: "Karena array dilempar sebagai referensi objek, perubahan y[0] = 100 mengubah x[0] menjadi 100." },
+  { id: 22, g: "kontrol", topic: "Sesi 12", q: "Agar sebuah method dapat mengembalikan nilai, maka...", opts: ["Harus memakai keyword void", "Tidak menggunakan keyword void dan mengembalikan nilai dengan return", "Harus berada di luar class", "Tidak boleh memiliki parameter"], ans: 1, exp: "Method yang mengembalikan nilai tidak menggunakan keyword void dan memakai pernyataan return." },
+  { id: 23, g: "kontrol", topic: "Sesi 12", q: "Method overloading terjadi ketika sebuah class memiliki nama method yang sama, tetapi berbeda pada...", opts: ["Nama file-nya", "Parameternya", "Jumlah komentarnya", "Warna teksnya"], ans: 1, exp: "Overloading adalah kemampuan class memiliki nama method sama dengan parameter berbeda." },
+  { id: 24, g: "lanjutan", topic: "Sesi 13", q: "Kesalahan penulisan kode yang menyebabkan pesan error muncul berantai dan kadang menunjuk lokasi yang bukan sumber salah disebut...", opts: ["Kesalahan semantik", "Kesalahan cascading", "Logic error", "Overloading"], ans: 1, exp: "Kesalahan cascading adalah kesalahan ambigu di mana pesan error kadang menunjuk ke bagian lain." },
+  { id: 25, g: "lanjutan", topic: "Sesi 13", q: "Program berhasil dikompilasi dan berjalan tanpa runtime error, tetapi a = 2 + 2 menghasilkan selain 4. Ini termasuk...", opts: ["Compilation error", "Runtime error", "Logic error", "Syntax error"], ans: 2, exp: "Logic error terjadi ketika program berjalan tetapi keluaran tidak sesuai dengan logika yang diinginkan." },
+  { id: 26, g: "lanjutan", topic: "Sesi 13", q: "Blok finally pada penanganan kesalahan try..catch..finally akan dijalankan...", opts: ["Hanya jika terjadi error", "Hanya jika tidak ada error", "Baik terjadi error maupun tidak", "Hanya pada method void"], ans: 2, exp: "Statement finally selalu dijalankan baik terjadi error maupun tidak." },
+  { id: 27, g: "lanjutan", topic: "Sesi 13", q: "Keyword yang digunakan untuk menjebak/melempar kesalahan yang dibuat sendiri adalah...", opts: ["throw", "length", "append", "reverse"], ans: 0, exp: "Statement throw digunakan untuk melemparkan eksepsi/kesalahan yang dibuat sendiri." },
+  { id: 28, g: "lanjutan", topic: "Sesi 14", q: "Method String untuk mengambil satu karakter pada posisi indeks tertentu adalah...", opts: ["length()", "concat()", "charAt(int index)", "substring()"], ans: 2, exp: "Method charAt(int index) mengambil 1 karakter dalam string berdasarkan indeks." },
+  { id: 29, g: "lanjutan", topic: "Sesi 14", q: "Method String.valueOf(...) berfungsi untuk...", opts: ["Menghapus spasi di akhir string", "Mengubah berbagai tipe data menjadi nilai string", "Menghitung akar kuadrat", "Membalik urutan karakter"], ans: 1, exp: "Method valueOf mengubah berbagai nilai tipe data menjadi nilai string." },
+  { id: 30, g: "lanjutan", topic: "Sesi 15", q: "Pada StringBuffer sbf = new StringBuffer("Saya suka belajar Java"), sbf.replace(5, 9, "senang") mengganti kata...", opts: ["Saya", "suka", "belajar", "Java"], ans: 1, exp: "Indeks 5 sampai 9 pada "Saya suka belajar Java" adalah kata "suka" yang diganti menjadi "senang"." },
+  { id: 31, g: "lanjutan", topic: "Sesi 15", q: "Method StringBuffer yang berfungsi membalik urutan kata atau kalimat adalah...", opts: ["append()", "insert()", "reverse()", "delete()"], ans: 2, exp: "Method reverse() membalikkan urutan karakter/kalimat pada StringBuffer." },
+  { id: 32, g: "lanjutan", topic: "Sesi 15", q: "Berapakah hasil dari Math.cbrt(125) dan Math.round(1654.9874f)?", opts: ["5.0 dan 1654", "5.0 dan 1655", "25.0 dan 1655", "15.0 dan 1654"], ans: 1, exp: "Akar pangkat 3 dari 125 adalah 5.0, dan pembulatan terdekat dari 1654.9874f adalah 1655." }
+];
+
+let activeGroup = "all";
+let searchQuery = "";
+let fcIndex = 0;
+let fcFlipped = false;
+let fcOrder = FLASHCARDS.map((_, i) => i);
+
+let quizOrder = QUIZ.map((_, i) => i);
+let activeQGroup = "all";
+let answeredMap = {}; // qid -> { chosen, isCorrect }
+
+function switchTab(tab) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + tab).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderMateri() {
+  const list = document.getElementById("materiList");
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = SESSIONS.filter(s => {
+    const matchGroup = activeGroup === "all" || s.group === activeGroup;
+    const blob = (s.title + " " + s.intro + " " + s.points.join(" ") + " " + (s.pakar || "") + " " + (s.code || "")).toLowerCase();
+    const matchSearch = !q || blob.includes(q);
+    return matchGroup && matchSearch;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="info-card">Tidak ada materi yang cocok dengan kata kunci tersebut.</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map((s, idx) => {
+    const isOpen = q.length > 0 || idx === 0;
+    return `
+      <article class="sesi-card ${isOpen ? "open" : ""}">
+        <button class="sesi-trigger" onclick="this.parentElement.classList.toggle('open')">
+          <div>
+            <span class="sesi-badge">SESI ${s.id}</span>
+            <div class="sesi-name">${s.title}</div>
+          </div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="sesi-body">
+          <div class="sub-lbl">Konsep Dasar</div>
+          <p>${s.intro}</p>
+          <div class="sub-lbl">Pembahasan Utama</div>
+          <ul>${s.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+          ${s.pakar ? `<div class="sub-lbl">Tokoh & Definisi</div><p>${s.pakar}</p>` : ""}
+          ${s.code ? `<div class="sub-lbl">Contoh / Sintaks</div><pre class="code-snip">${escapeHtml(s.code)}</pre>` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function renderFlashcard() {
+  const realIdx = fcOrder[fcIndex];
+  const item = FLASHCARDS[realIdx];
+  document.getElementById("fcCounter").textContent = `Kartu ${fcIndex + 1} / ${FLASHCARDS.length}`;
+  document.getElementById("fcTopic").textContent = item.topic;
+  document.getElementById("fcSideLabel").textContent = fcFlipped ? "SISI BELAKANG (JAWABAN)" : "SISI DEPAN (PERTANYAAN)";
+  document.getElementById("fcText").textContent = fcFlipped ? item.a : item.q;
+}
+
+function flipCard() {
+  fcFlipped = !fcFlipped;
+  renderFlashcard();
+}
+function nextCard() {
+  fcIndex = (fcIndex + 1) % FLASHCARDS.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+function prevCard() {
+  fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+function shuffleCards() {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  fcIndex = 0;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function renderQuiz() {
+  const container = document.getElementById("quizList");
+  const visibleQuestions = quizOrder
+    .map(i => QUIZ[i])
+    .filter(q => activeQGroup === "all" || q.g === activeQGroup);
+
+  container.innerHTML = visibleQuestions.map((item, idx) => {
+    const state = answeredMap[item.id];
+    const letters = ["A", "B", "C", "D"];
+    return `
+      <div class="q-card" id="qcard-${item.id}">
+        <div class="q-top">
+          <span>SOAL #${idx + 1}</span>
+          <span class="q-topic">${item.topic}</span>
+        </div>
+        <div class="q-stem">${item.q}</div>
+        ${item.opts.map((opt, oIdx) => {
+          let cls = "opt-btn";
+          if (state) {
+            if (oIdx === item.ans) cls += " correct";
+            else if (oIdx === state.chosen && !state.isCorrect) cls += " wrong";
+          }
+          return `
+            <button class="${cls}" ${state ? "disabled" : ""} onclick="answerQuiz(${item.id}, ${oIdx})">
+              <b>${letters[oIdx]}.</b>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join("")}
+        <div class="exp-box ${state ? "show" : ""}">
+          <b>Pembahasan:</b> ${item.exp}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  updateScoreHUD();
+}
+
+function answerQuiz(qid, chosenIdx) {
+  if (answeredMap[qid]) return;
+  const q = QUIZ.find(x => x.id === qid);
+  answeredMap[qid] = { chosen: chosenIdx, isCorrect: chosenIdx === q.ans };
+  renderQuiz();
+}
+
+function updateScoreHUD() {
+  const totalAns = Object.keys(answeredMap).length;
+  const totalCorrect = Object.values(answeredMap).filter(v => v.isCorrect).length;
+  const txt = `Benar: ${totalCorrect} | Dijawab: ${totalAns}/${QUIZ.length}`;
+  document.getElementById("quizScoreText").textContent = txt;
+  document.getElementById("topScore").textContent = `Skor: ${totalCorrect}/${totalAns}`;
+}
+
+function shuffleQuiz() {
+  for (let i = quizOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [quizOrder[i], quizOrder[j]] = [quizOrder[j], quizOrder[i]];
+  }
+  renderQuiz();
+}
+
+function resetQuiz() {
+  answeredMap = {};
+  renderQuiz();
+}
+
+document.getElementById("searchMateri").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  renderMateri();
+});
+
+document.querySelectorAll("#materiFilterRow .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#materiFilterRow .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeGroup = btn.dataset.group;
+    renderMateri();
+  });
+});
+
+document.querySelectorAll("#quizFilterRow .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#quizFilterRow .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeQGroup = btn.dataset.qgroup;
+    renderQuiz();
+  });
+});
+
+renderMateri();
+renderFlashcard();
+renderQuiz();
+</script>
+</body>
+</html>
