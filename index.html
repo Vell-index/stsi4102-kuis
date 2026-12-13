@@ -1,4 +1,628 @@
-berinteraksi dengan lapisan di bawahnya (M-1) dan menyembunyikan detail operasi internal.</li>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rangkuman Materi Ujian — MSIM4201 Sistem Operasi (UT)</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-light: #2b4c7e;
+      --secondary: #006666;
+      --accent: #0d9488;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dbe3ee;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --badge-bg: #e6f0fa;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 290px;
+      background: var(--primary);
+      color: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      padding: 24px 18px;
+      z-index: 100;
+    }
+
+    .sidebar-brand {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .sidebar-brand .uni {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .sidebar-brand h2 {
+      font-size: 18px;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .sidebar-group-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      margin: 16px 0 8px 8px;
+      font-weight: 700;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-list li a {
+      display: block;
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      transition: background 0.15s, color 0.15s;
+      margin-bottom: 2px;
+    }
+
+    .nav-list li a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 290px;
+      flex: 1;
+      padding: 28px 36px 64px;
+      max-width: 1120px;
+    }
+
+    /* Hero Cover */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 34px 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 15px;
+      max-width: 760px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .meta-item span {
+      display: block;
+      color: #93c5fd;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Search & Filter Bar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--badge-bg);
+      color: var(--primary);
+      border: 1px solid #cbd5e1;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Session Card */
+    .sesi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .sesi-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 24px;
+      border-left: 6px solid var(--accent);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .sesi-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .sesi-header .toggle-icon {
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .sesi-body {
+      padding: 24px 28px;
+    }
+
+    .sesi-card.collapsed .sesi-body {
+      display: none;
+    }
+
+    /* Headings inside Session */
+    .sub-h {
+      color: var(--secondary);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .sub-h:first-child {
+      margin-top: 0;
+    }
+
+    .sub-sub-h {
+      color: var(--primary);
+      font-size: 14.8px;
+      font-weight: 700;
+      margin: 14px 0 6px;
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    ul {
+      margin: 6px 0 12px 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    li strong {
+      color: var(--primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+
+    thead th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 700;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+
+    tbody td:first-child {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Exam Highlight Box */
+    .exam-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--secondary);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 10px 0;
+    }
+
+    .exam-box ul {
+      margin-bottom: 0;
+    }
+
+    .ref-muted {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 13.5px;
+    }
+
+    /* Part II Banner */
+    .part2-banner {
+      background: linear-gradient(135deg, #004d4d 0%, var(--secondary) 100%);
+      color: #fff;
+      padding: 22px 28px;
+      border-radius: 12px;
+      margin: 36px 0 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .part2-banner h2 {
+      font-size: 21px;
+      margin-bottom: 4px;
+    }
+
+    .part2-banner p {
+      color: #ccfbf1;
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    code {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 900px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        padding: 16px;
+      }
+      .layout {
+        flex-direction: column;
+      }
+      .main {
+        margin-left: 0;
+        padding: 18px 16px 48px;
+      }
+      .hero {
+        padding: 24px 20px;
+      }
+      .hero h1 {
+        font-size: 22px;
+      }
+      .sesi-body {
+        padding: 18px 16px;
+      }
+    }
+
+    @media print {
+      .sidebar, .toolbar, .toggle-icon {
+        display: none !important;
+      }
+      .main {
+        margin-left: 0;
+        max-width: 100%;
+        padding: 0;
+      }
+      .sesi-card.collapsed .sesi-body {
+        display: block !important;
+      }
+      .sesi-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="uni">Universitas Terbuka • FST</div>
+        <h2>MSIM4201 Sistem Operasi</h2>
+      </div>
+
+      <div class="sidebar-group-title">Bagian I — Materi Per Sesi</div>
+      <ul class="nav-list">
+        <li><a href="#sesi-1">Sesi 1 — Pengenalan Sistem Operasi</a></li>
+        <li><a href="#sesi-2">Sesi 2 — Komponen &amp; Struktur SO</a></li>
+        <li><a href="#sesi-3">Sesi 3 — Proses dan Thread</a></li>
+        <li><a href="#sesi-4">Sesi 4 — Synchronization &amp; Scheduling</a></li>
+        <li><a href="#sesi-5">Sesi 5 — Manajemen Memori</a></li>
+        <li><a href="#sesi-6">Sesi 6 — File System &amp; Storage</a></li>
+        <li><a href="#sesi-7">Sesi 7 — Manajemen File &amp; Direktori</a></li>
+        <li><a href="#sesi-8">Sesi 8 — Windows, Linux, &amp; Android</a></li>
+      </ul>
+
+      <div class="sidebar-group-title">Bagian II — Kompilasi Ujian</div>
+      <ul class="nav-list">
+        <li><a href="#khusus-1">1. Kumpulan Istilah Penting</a></li>
+        <li><a href="#khusus-2">2. Tabel Rangkuman Seluruh Sesi</a></li>
+        <li><a href="#khusus-3">3. Definisi &amp; Teori Wajib Hafal</a></li>
+        <li><a href="#khusus-4">4. Perbandingan Konsep Tertukar</a></li>
+        <li><a href="#khusus-5">5. Tahapan &amp; Siklus Penting</a></li>
+        <li><a href="#khusus-6">6. Ringkasan Super Singkat</a></li>
+        <li><a href="#khusus-7">7. Prediksi Topik Prioritas</a></li>
+      </ul>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- HERO COVER -->
+      <header class="hero">
+        <div class="hero-tag">PANDUAN BELAJAR &amp; PERSIAPAN UAS UNIVERSITAS TERBUKA</div>
+        <h1>Rangkuman Materi Ujian<br />MSIM4201 — Sistem Operasi</h1>
+        <p>Catatan belajar lengkap, sistematis, dan terstruktur dari Sesi 1 sampai Sesi 8 berdasarkan Materi Pengayaan Program Studi Sistem Informasi, Fakultas Sains dan Teknologi, Universitas Terbuka.</p>
+        <div class="meta-grid">
+          <div class="meta-item"><span>Mata Kuliah</span>MSIM4201 — Sistem Operasi</div>
+          <div class="meta-item"><span>Program Studi</span>Sistem Informasi (FST - UT)</div>
+          <div class="meta-item"><span>Cakupan Materi</span>Sesi 1 s.d. Sesi 8 + Hafalan</div>
+          <div class="meta-item"><span>Mode Baca</span>Responsif (Laptop, HP &amp; Cetak)</div>
+        </div>
+      </header>
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <input type="text" id="searchInput" class="search-box" placeholder="Cari istilah, konsep, atau sesi (misal: Deadlock, Paging, PCB, Linux)..." />
+        <div class="btn-group">
+          <button class="btn" onclick="toggleAll(false)">Buka Semua Sesi</button>
+          <button class="btn" onclick="toggleAll(true)">Tutup Semua Sesi</button>
+          <button class="btn" onclick="window.print()">Cetak / Simpan PDF</button>
+        </div>
+      </div>
+
+      <!-- ==================== SESI 1 ==================== -->
+      <section class="sesi-card" id="sesi-1">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>SESI 1 — PENGENALAN SISTEM OPERASI</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <h3 class="sub-h">A. Pengertian dan Konsep Dasar</h3>
+          <p>Sistem Operasi (SO) adalah bagian krusial dalam sistem komputer yang bertindak sebagai lapisan perantara antara program aplikasi dan perangkat keras (hardware). Secara umum, arsitektur sistem komputer terbagi menjadi empat komponen utama: <strong>Hardware</strong>, <strong>Sistem Operasi</strong>, <strong>Program Aplikasi</strong> (seperti compiler, assembler, text editor, dan database system), serta <strong>Pengguna (User)</strong>.</p>
+          <p>Dalam operasionalnya, pengguna berinteraksi dengan program aplikasi, program aplikasi berjalan di dalam lingkungan yang disediakan oleh sistem operasi, dan sistem operasi bertugas mengelola sumber daya komputer sekaligus memediasi akses aplikasi terhadap perangkat keras yang mendasarinya.</p>
+
+          <h3 class="sub-h">B. Pembahasan Materi</h3>
+          <h4 class="sub-sub-h">1. Tiga Peran Utama Sistem Operasi</h4>
+          <ul>
+            <li><strong>Operating Systems Play Referee (Wasit):</strong> Sistem operasi mengatur pembagian sumber daya (CPU, memori, perangkat I/O) secara adil dan teratur di antara banyak program atau pengguna agar tidak saling bertabrakan.</li>
+            <li><strong>Operating Systems Play Illusionist (Ilusionis):</strong> Sistem operasi menyembunyikan kerumitan perangkat keras fisik dan menciptakan abstraksi atau 'ilusi' seolah-olah setiap aplikasi memiliki prosesor sendiri maupun kapasitas memori yang sangat luas.</li>
+            <li><strong>Operating Systems Provide Glue (Perekat):</strong> Sistem operasi menyediakan antarmuka standar dan layanan dasar yang menghubungkan berbagai aplikasi dan perangkat keras sehingga dapat bekerja sama secara terpadu.</li>
+          </ul>
+
+          <h4 class="sub-sub-h">2. Sejarah dan Evolusi Sistem Operasi</h4>
+          <p>Perkembangan sistem operasi diklasifikasikan ke dalam lima generasi (<strong>Generasi 0 hingga Generasi 4</strong>) serta melewati berbagai tahapan arsitektur komputasi:</p>
+          <ul>
+            <li><strong>Sistem Awal (Serial Processing):</strong> Komputer generasi awal yang mengeksekusi tugas satu per satu secara berurutan tanpa sistem operasi modern.</li>
+            <li><strong>Sistem Batch Sederhana:</strong> Mengumpulkan pekerjaan (job) sejenis ke dalam satu kelompok (batch) untuk dieksekusi berurutan menggunakan <em>Resident Monitor</em> serta teknik <em>overlap</em> operasi antara I/O dengan CPU agar CPU tidak banyak menganggur.</li>
+            <li><strong>Sistem Multiprogramming:</strong> Memuat beberapa program sekaligus ke dalam memori utama; ketika satu program menunggu operasi I/O, CPU langsung beralih mengeksekusi program lain.</li>
+            <li><strong>Sistem Time-Sharing:</strong> Pengembangan dari multiprogramming di mana CPU berganti-ganti mengerjakan banyak proses secara sangat cepat sehingga pengguna dapat berinteraksi langsung dengan program saat berjalan.</li>
+            <li><strong>Sistem Multiprocessing:</strong> Sistem dengan lebih dari satu prosesor (CPU) yang bekerja bersama dalam satu sistem komputer untuk meningkatkan kecepatan dan keandalan.</li>
+            <li><strong>Sistem Personal Computers hingga Mobile Computing:</strong> Sistem operasi yang dirancang khusus untuk kenyamanan pengguna tunggal pada PC, sistem paralel, sistem terdistribusi, sistem <em>real-time</em> (terikat batasan waktu ketat), hingga <em>mobile computing</em> (smartphone dan tablet).</li>
+          </ul>
+
+          <h3 class="sub-h">C. Istilah Penting</h3>
+          <ul>
+            <li><strong>Hardware:</strong> Perangkat keras fisik komputer (prosesor, memori, disk, perangkat I/O) yang menjadi lapisan terbawah sistem komputer.</li>
+            <li><strong>Program Aplikasi:</strong> Perangkat lunak yang digunakan langsung oleh pengguna untuk menyelesaikan tugas tertentu (contoh: compiler, assembler, text editor, database system).</li>
+            <li><strong>Resident Monitor:</strong> Program sistem yang selalu berada di memori utama pada sistem batch sederhana untuk mengatur urutan eksekusi job secara otomatis.</li>
+            <li><strong>Time-Sharing:</strong> Teknik penjadwalan yang membagi waktu CPU secara bergantian dalam interval sangat singkat kepada banyak pengguna/proses interaktif.</li>
+            <li><strong>Sistem Real-Time:</strong> Sistem operasi yang menjamin pemrosesan selesai dalam batas waktu tertentu yang sangat ketat.</li>
+          </ul>
+
+          <h3 class="sub-h">D. Teori dan Tokoh</h3>
+          <p>Dalam materi Sesi 1 tidak disebutkan nama tokoh secara eksplisit, tetapi ditekankan model konseptual empat lapisan sistem komputer (<em>User → Program Aplikasi → Sistem Operasi → Hardware</em>) serta kerangka konseptual tiga peran utama sistem operasi (<em>Referee, Illusionist, dan Glue</em>).</p>
+
+          <h3 class="sub-h">E. Tabel Perbandingan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tahap Evolusi SO</th>
+                  <th>Karakteristik Utama</th>
+                  <th>Pemanfaatan CPU &amp; Interaksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Serial Processing</td>
+                  <td>Program dijalankan satu per satu secara manual tanpa SO modern.</td>
+                  <td>Utilisasi CPU rendah; tidak ada interaksi paralel.</td>
+                </tr>
+                <tr>
+                  <td>Sistem Batch Sederhana</td>
+                  <td>Job dikelompokkan; memakai Resident Monitor dan overlap I/O dengan CPU.</td>
+                  <td>Lebih efisien dari serial, namun pengguna tidak berinteraksi langsung saat job berjalan.</td>
+                </tr>
+                <tr>
+                  <td>Multiprogramming</td>
+                  <td>Beberapa program dimuat di memori sekaligus; CPU pindah saat ada proses menunggu I/O.</td>
+                  <td>Utilisasi CPU tinggi; fokus pada efisiensi mesin.</td>
+                </tr>
+                <tr>
+                  <td>Time-Sharing</td>
+                  <td>CPU berpindah antar-proses dengan frekuensi sangat cepat.</td>
+                  <td>Interaktif; pengguna merasa dilayani secara bersamaan.</td>
+                </tr>
+                <tr>
+                  <td>Multiprocessing &amp; Paralel</td>
+                  <td>Menggunakan lebih dari satu prosesor untuk mengeksekusi tugas.</td>
+                  <td>Throughput tinggi dan keandalan sistem meningkat.</td>
+                </tr>
+                <tr>
+                  <td>Real-Time &amp; Mobile</td>
+                  <td>Real-time fokus ketepatan waktu; Mobile fokus efisiensi daya dan mobilitas.</td>
+                  <td>Sangat spesifik pada kebutuhan respons cepat atau perangkat genggam.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-h">F. Contoh Penerapan</h3>
+          <ul>
+            <li><strong>Kehidupan Sehari-hari:</strong> Saat membuka browser, pemutar musik, dan pengolah kata bersamaan di laptop, sistem operasi berperan sebagai <em>Referee</em> (membagi jatah CPU dan RAM), <em>Illusionist</em> (membuat setiap aplikasi merasa punya memori utuh), dan <em>Glue</em> (menghubungkan aplikasi dengan kartu suara, layar, dan Wi-Fi).</li>
+          </ul>
+
+          <h3 class="sub-h">G. Poin Penting untuk Ujian</h3>
+          <div class="exam-box">
+            <ul>
+              <li>Hafalkan urutan 4 lapisan komponen sistem komputer: <strong>Hardware → Sistem Operasi → Program Aplikasi → User</strong>.</li>
+              <li>Pahami arti dan perbedaan tiga peran SO: <strong>Referee</strong> (pengatur/wasit sumber daya), <strong>Illusionist</strong> (penyedia abstraksi/ilusi), dan <strong>Glue</strong> (penghubung/perekat).</li>
+              <li>Bedakan konsep <em>Serial Processing</em>, <em>Batch</em> (Resident Monitor &amp; overlap I/O-CPU), <em>Multiprogramming</em>, <em>Time-Sharing</em>, dan <em>Multiprocessing</em>.</li>
+              <li>Ingat urutan evolusi generasi sistem operasi dari Generasi 0 sampai Generasi 4 serta perkembangan menuju sistem terdistribusi, real-time, dan mobile computing.</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-h">H. Referensi atau Ayat Penting</h3>
+          <p class="ref-muted">Tidak ada (bukan mata kuliah agama).</p>
+        </div>
+      </section>
+
+      <!-- ==================== SESI 2 ==================== -->
+      <section class="sesi-card" id="sesi-2">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>SESI 2 — KOMPONEN DAN STRUKTUR SISTEM OPERASI</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <h3 class="sub-h">A. Pengertian dan Konsep Dasar</h3>
+          <p>Untuk menjalankan perannya secara efektif, sistem operasi dibangun dari sejumlah komponen fungsional yang saling terintegrasi serta disusun menggunakan arsitektur atau struktur internal tertentu. Struktur sistem operasi menentukan bagaimana komponen-komponen internal tersebut saling berkomunikasi dan seberapa besar porsi kode yang berjalan di dalam <strong>kernel</strong> (mode istimewa/monitor) dibandingkan mode pengguna (<strong>user mode</strong>).</p>
+
+          <h3 class="sub-h">B. Pembahasan Materi</h3>
+          <h4 class="sub-sub-h">1. Delapan Komponen Utama Sistem Operasi</h4>
+          <ul>
+            <li><strong>Manajemen Proses:</strong> Bertanggung jawab membuat dan menghapus proses (baik oleh pengguna maupun sistem), menunda dan melanjutkan proses, serta menyediakan mekanisme sinkronisasi, komunikasi antar-proses, dan pengendalian deadlock.</li>
+            <li><strong>Manajemen Memori Utama:</strong> Mengelola alokasi dan dealokasi ruang memori utama (RAM) bagi proses yang sedang berjalan.</li>
+            <li><strong>Manajemen Memori Sekunder:</strong> Mengelola penyimpanan permanen (seperti disk) untuk menyimpan berkas secara permanen, menyimpan program yang belum dieksekusi prosesor, serta mendukung memori virtual.</li>
+            <li><strong>Manajemen I/O (Input/Output):</strong> Mengelola interaksi antara sistem operasi dengan perangkat keras masukan/keluaran melalui <em>device driver</em>.</li>
+            <li><strong>Manajemen File:</strong> Mengatur pembuatan, penghapusan, pengorganisasian berkas dan direktori pada media penyimpanan.</li>
+            <li><strong>Proteksi dan Keamanan:</strong> Mengontrol akses program, proses, atau pengguna terhadap sumber daya sistem komputer.</li>
+            <li><strong>Manajemen Jaringan:</strong> Mengelola komunikasi dan pertukaran data antar-komputer yang terhubung dalam jaringan.</li>
+            <li><strong>Command-Interpreter System:</strong> Antarmuka yang membaca dan mengeksekusi perintah yang diberikan oleh pengguna (sering disebut <em>shell</em>).</li>
+          </ul>
+
+          <h4 class="sub-sub-h">2. Lima Struktur Sistem Operasi</h4>
+          <ul>
+            <li><strong>Struktur Sederhana:</strong> Struktur sangat kecil, sederhana, dan memiliki banyak keterbatasan karena tidak memisahkan modul secara ketat. Contohnya adalah <strong>MS-DOS</strong>, di mana program aplikasi dapat mengakses langsung <em>ROM BIOS device drivers</em> maupun melewati program sistem resident dan <em>MS-DOS device drivers</em>.</li>
+            <li><strong>Sistem Monolithic:</strong> Pada dasarnya merupakan pengembangan struktur sederhana yang dilengkapi operasi <em>dual-mode</em>. Seluruh layanan sistem berada dalam satu ruang besar yang terdiri atas program utama, <em>service procedure</em>, dan <em>utility procedure</em>.</li>
+            <li><strong>Sistem Lapisan (Layered System):</strong> Pendekatan modular <em>top-down</em> dengan memecah sistem operasi menjadi beberapa lapisan (tingkat), mulai dari lapisan terbawah (hardware) hingga lapisan teratas (antarmuka pengguna). Lapisan ke-M hanya berinteraksi dengan lapisan di bawahnya (M-1) dan menyembunyikan detail operasi internal.</li>
             <li><strong>Mesin Virtual (Virtual Machine):</strong> Memberikan antarmuka tambahan yang menghubungkan perangkat keras dengan kernel untuk tiap-tiap proses, sehingga setiap proses seolah-olah berjalan di atas mesin dan perangkat kerasnya sendiri secara terisolasi.</li>
             <li><strong>Model Client-Server:</strong> Tren sistem operasi modern yang memindahkan kode layanan sebanyak mungkin ke lapisan lebih tinggi (<em>user mode</em>) sehingga menyisakan kernel yang minimal (<em>monitor mode</em>). Fungsi SO dijadikan <em>user process</em> (<em>server process</em>); ketika <em>client process</em> butuh layanan (misalnya blok berkas), ia mengirim pesan permintaan ke <em>server process</em> melalui kernel.</li>
           </ul>
