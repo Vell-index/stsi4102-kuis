@@ -1,1841 +1,1008 @@
-<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STSI4102 Algoritma & Pemrograman — Portal Belajar & Tryout Ujian UT</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            ut: {
-              navy: '#0f294a',
-              blue: '#1d4ed8',
-              gold: '#f59e0b',
-              teal: '#0d9488'
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    /* Custom scrollbar & 3D Flashcard flip utilities */
-    .perspective-1000 {
-      perspective: 1000px;
-    }
-    .transform-style-3d {
-      transform-style: preserve-3d;
-    }
-    .backface-hidden {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .rotate-y-180 {
-      transform: rotateY(180deg);
-    }
-    /* Smooth custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.5);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.8);
-    }
-  </style>
-</head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-blue-600 selection:text-white">
+berinteraksi dengan lapisan di bawahnya (M-1) dan menyembunyikan detail operasi internal.</li>
+            <li><strong>Mesin Virtual (Virtual Machine):</strong> Memberikan antarmuka tambahan yang menghubungkan perangkat keras dengan kernel untuk tiap-tiap proses, sehingga setiap proses seolah-olah berjalan di atas mesin dan perangkat kerasnya sendiri secara terisolasi.</li>
+            <li><strong>Model Client-Server:</strong> Tren sistem operasi modern yang memindahkan kode layanan sebanyak mungkin ke lapisan lebih tinggi (<em>user mode</em>) sehingga menyisakan kernel yang minimal (<em>monitor mode</em>). Fungsi SO dijadikan <em>user process</em> (<em>server process</em>); ketika <em>client process</em> butuh layanan (misalnya blok berkas), ia mengirim pesan permintaan ke <em>server process</em> melalui kernel.</li>
+          </ul>
 
-  <!-- TOP NAVIGATION BAR -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 gap-3">
-        <!-- Brand / Logo -->
-        <div class="flex items-center gap-3 min-w-0">
-          <button id="mobileMenuBtn" type="button" aria-label="Buka Navigasi" class="lg:hidden p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-800 via-blue-600 to-teal-500 flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0">
-            UT
+          <h4 class="sub-sub-h">3. Desain dan Implementasi Sistem Operasi</h4>
+          <p>Perancangan sistem operasi mencakup penentuan tujuan desain (baik dari sisi pengguna maupun sistem), pemisahan antara <strong>mekanisme</strong> (bagaimana melakukan sesuatu) dan <strong>kebijakan/policy</strong> (apa yang akan dilakukan), serta strategi implementasi.</p>
+
+          <h3 class="sub-h">C. Istilah Penting</h3>
+          <ul>
+            <li><strong>Sistem Monolithic:</strong> Arsitektur internal sistem operasi yang menempatkan seluruh layanan inti dalam satu ruang kernel yang dilengkapi operasi dual-mode.</li>
+            <li><strong>Monitor Mode (Kernel Mode):</strong> Mode operasi CPU pada model client-server yang menjalankan kernel minimal dengan hak akses penuh ke perangkat keras.</li>
+            <li><strong>User Mode:</strong> Mode operasi tempat berjalannya proses aplikasi pengguna dan proses server layanan pada arsitektur client-server.</li>
+            <li><strong>Mekanisme dan Kebijakan:</strong> Prinsip desain SO yang memisahkan 'bagaimana cara kerja suatu fitur' (mekanisme) dari 'aturan atau keputusan apa yang dipilih' (kebijakan) agar sistem fleksibel.</li>
+          </ul>
+
+          <h3 class="sub-h">D. Teori dan Tokoh</h3>
+          <p>Sesi 2 membahas model arsitektur klasik sistem operasi: Struktur MS-DOS (contoh struktur sederhana), Model Monolithic (Program Utama – Service Procedure – Utility Procedure), Pendekatan Terlapis Top-Down (Layered System), Konsep Virtual Machine, serta Model Client-Server (Microkernel trend).</p>
+
+          <h3 class="sub-h">E. Tabel Perbandingan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Struktur SO</th>
+                  <th>Cara Kerja &amp; Organisasi</th>
+                  <th>Kelebihan / Ciri Khas</th>
+                  <th>Contoh / Catatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Struktur Sederhana</td>
+                  <td>Lapisan minimal; aplikasi bisa langsung menyentuh BIOS/driver.</td>
+                  <td>Sangat kecil dan cepat, namun proteksi terbatas.</td>
+                  <td>MS-DOS</td>
+                </tr>
+                <tr>
+                  <td>Sistem Monolithic</td>
+                  <td>Struktur sederhana dengan dual-mode (program utama, service, utility).</td>
+                  <td>Kinerja cepat karena satu ruang, tetapi sulit dimodifikasi.</td>
+                  <td>UNIX klasik</td>
+                </tr>
+                <tr>
+                  <td>Sistem Lapisan (Layered)</td>
+                  <td>Modular top-down; dibagi menjadi tingkat 0 sampai M.</td>
+                  <td>Mudah di-debug karena tiap lapisan terisolasi.</td>
+                  <td>Lapisan M akses M-1</td>
+                </tr>
+                <tr>
+                  <td>Mesin Virtual</td>
+                  <td>Menyediakan antarmuka virtual antara hardware dan kernel tiap proses.</td>
+                  <td>Isolasi penuh; beberapa SO bisa jalan bersamaan.</td>
+                  <td>VirtualBox / VMware</td>
+                </tr>
+                <tr>
+                  <td>Model Client-Server</td>
+                  <td>Kernel minimal; layanan SO dipindah ke user mode sebagai server process.</td>
+                  <td>Lebih aman dan stabil; crash server tidak mematikan kernel.</td>
+                  <td>Tren SO modern</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="truncate">
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white truncate">STSI4102 — Algoritma & Pemrograman</span>
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Tuton 1–15</span>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Portal Belajar Interaktif & Simulasi Pilgan UAS UT</p>
+
+          <h3 class="sub-h">F. Contoh Penerapan</h3>
+          <ul>
+            <li><strong>Virtualisasi:</strong> Ketika menjalankan Windows di dalam aplikasi mesin virtual di atas macOS atau Linux, komputer menerapkan konsep Mesin Virtual (<em>Virtual Machine</em>) yang menduplikasi antarmuka perangkat keras untuk masing-masing sistem.</li>
+            <li><strong>Command-Interpreter:</strong> Ketika mengetik perintah di Command Prompt (Windows) atau Terminal (Linux), komponen yang menerima dan menerjemahkan perintah adalah <em>Command-Interpreter System</em>.</li>
+          </ul>
+
+          <h3 class="sub-h">G. Poin Penting untuk Ujian</h3>
+          <div class="exam-box">
+            <ul>
+              <li>Ingat 8 komponen utama SO, terutama 5 tugas utama Manajemen Proses (buat/hapus, tunda/lanjutkan, sinkronisasi, komunikasi, pengendalian deadlock) dan fungsi Manajemen Memori Sekunder.</li>
+              <li>Pahami alur struktur MS-DOS: <strong>Program aplikasi → Program sistem resident → MS-DOS device drivers → ROM BIOS device drivers</strong>.</li>
+              <li>Bedakan struktur Monolithic (dual-mode, service &amp; utility procedure), Layered (pendekatan top-down), Virtual Machine, dan Client-Server (kernel minimal di monitor mode, client/server process di user mode).</li>
+              <li>Pahami perbedaan antara <strong>Mekanisme</strong> (how to do) dan <strong>Kebijakan/Policy</strong> (what will be done) dalam desain SO.</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-h">H. Referensi atau Ayat Penting</h3>
+          <p class="ref-muted">Tidak ada (bukan mata kuliah agama).</p>
+        </div>
+      </section>
+
+      <!-- ==================== SESI 3 ==================== -->
+      <section class="sesi-card" id="sesi-3">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>SESI 3 — PROSES DAN THREAD</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <h3 class="sub-h">A. Pengertian dan Konsep Dasar</h3>
+          <p><strong>Proses</strong> adalah program yang sedang dieksekusi atau dijalankan oleh komputer. Berbeda dengan program yang bersifat pasif (berupa kumpulan instruksi di disk), proses merupakan entitas aktif yang membutuhkan sumber daya seperti CPU, memori, berkas, dan perangkat I/O.</p>
+          <p>Sementara itu, <strong>Thread</strong> adalah unit dasar dari penggunaan CPU yang sering disebut sebagai <em>mini proses</em> atau proses ringan di dalam sebuah proses. Satu proses dapat memiliki satu thread (<em>single-threaded</em>) maupun banyak thread (<em>multithreaded</em>) yang berbagi kode, data, dan file milik proses induknya, tetapi memiliki register dan stack masing-masing.</p>
+
+          <h3 class="sub-h">B. Pembahasan Materi</h3>
+          <h4 class="sub-sub-h">1. Penciptaan, Penghentian, dan Lima Keadaan Proses</h4>
+          <p>Sebuah proses tercipta akibat empat peristiwa: (1) inisialisasi sistem, (2) proses berjalan yang mengeksekusi perintah pembuatan proses baru, (3) inisiasi batch job, dan (4) permintaan pengguna. Sebaliknya, proses berakhir karena: <em>normal exit</em> (sukarela), <em>error exit</em> (sukarela), <em>fatal error</em> (tidak sukarela), atau dibunuh oleh proses lain / <em>killed by another process</em> (tidak sukarela).</p>
+          <p>Selama hidupnya, proses berpindah di antara lima keadaan (<em>process state</em>):</p>
+          <ul>
+            <li><strong>New:</strong> Proses sedang dibuat.</li>
+            <li><strong>Ready:</strong> Proses siap dieksekusi dan sedang mengantre menunggu jatah CPU (masuk melalui transisi <em>admitted</em> atau <em>interrupt</em>).</li>
+            <li><strong>Running:</strong> Instruksi proses sedang aktif dieksekusi oleh prosesor (dipilih lewat <em>scheduler dispatch</em>).</li>
+            <li><strong>Waiting / Blocked:</strong> Proses berhenti sementara menunggu suatu peristiwa, seperti selesainya operasi I/O atau penerimaan sinyal.</li>
+            <li><strong>Terminated / Exit:</strong> Proses telah selesai dieksekusi dan sumber dayanya dilepas.</li>
+          </ul>
+
+          <h4 class="sub-sub-h">2. Process Control Block (PCB)</h4>
+          <p><strong>PCB</strong> adalah struktur data di dalam sistem operasi yang merepresentasikan setiap proses. Informasi di dalam PCB meliputi: <em>Process ID/Number</em>, <em>Process State</em>, <em>Program Counter</em> (alamat instruksi berikutnya yang akan dieksekusi), <em>CPU Registers</em> (akumulator, register indeks, stack pointers, register umum, kode kondisi), <em>Informasi Penjadwalan CPU</em> (prioritas, pointer antrian), <em>Informasi Manajemen Memori</em> (nilai dasar dan batas register, page/segment tables), <em>Informasi Accounting</em> (waktu CPU terpakai, batas waktu), <em>Informasi Status I/O</em> (perangkat yang dialokasikan, daftar file terbuka), serta referensi ke PCB sebelum dan sesudahnya.</p>
+
+          <h4 class="sub-sub-h">3. Komunikasi Antar-Proses dan Keserempakan (Concurrency)</h4>
+          <p>Proses dalam sistem dibagi menjadi proses <strong>independen</strong> (tidak memengaruhi/dipengaruhi proses lain dan tidak berbagi data) dan proses <strong>terkait / cooperating</strong> (saling memengaruhi dan berbagi data). Komputer multitasking menerapkan keserempakan (<em>concurrency</em>) melalui dua cara: <strong>multiprogramming</strong> (memecah program menjadi proses-proses lalu dieksekusi bergantian pada satu prosesor) dan <strong>multiprocessing</strong> (eksekusi paralel menggunakan lebih dari satu pemroses).</p>
+
+          <h4 class="sub-sub-h">4. Thread, Keuntungan, dan Model Multithreading</h4>
+          <p>Keuntungan utama multithreading mencakup: (1) sistem yang lebih responsif, (2) eksekusi proses lebih cepat, (3) konsumsi sumber daya lebih rendah/ekonomis dibanding membuat proses baru, (4) komunikasi dan berbagi sumber daya lebih sederhana, serta (5) skalabilitas tinggi pada sistem paralel/multicore.</p>
+          <p>Tiga model pemetaan <em>user-level thread</em> ke <em>kernel thread</em>:</p>
+          <ul>
+            <li><strong>Model Many-to-One:</strong> Memetakan beberapa user-level thread ke satu kernel thread. Kelemahannya: seluruh proses terhenti jika satu thread melakukan <em>blocking system call</em>, dan tidak bisa berjalan paralel di sistem multicore.</li>
+            <li><strong>Model One-to-One:</strong> Memetakan setiap user-level thread ke tepat satu kernel thread. Mengatasi kelemahan many-to-one dan mendukung eksekusi paralel di multicore.</li>
+            <li><strong>Model Many-to-Many:</strong> Memetakan sejumlah user-level thread ke kernel thread dengan jumlah yang sama atau lebih sedikit.</li>
+          </ul>
+          <p>Tiga thread library utama yang paling umum digunakan adalah <strong>POSIX pthreads</strong>, <strong>Windows</strong>, dan <strong>Java</strong>. Permasalahan pemrograman multithreading meliputi <em>thread cancellation</em>, penanganan sinyal, <em>thread-local storage</em>, dan aktivasi penjadwal.</p>
+
+          <h3 class="sub-h">C. Istilah Penting</h3>
+          <ul>
+            <li><strong>Process Control Block (PCB):</strong> Struktur data milik kernel yang menyimpan seluruh informasi identitas dan status suatu proses.</li>
+            <li><strong>Program Counter:</strong> Register di dalam PCB yang menyimpan alamat instruksi berikutnya yang akan dijalankan prosesor.</li>
+            <li><strong>Thread:</strong> Unit terkecil eksekusi CPU di dalam sebuah proses yang memiliki register dan stack sendiri, tetapi berbagi code, data, dan files.</li>
+            <li><strong>Blocking System Call:</strong> Panggilan sistem yang menyebabkan thread pemanggil berhenti sementara hingga operasi (misalnya I/O) selesai.</li>
+          </ul>
+
+          <h3 class="sub-h">D. Teori dan Tokoh</h3>
+          <p>Materi Sesi 3 merujuk pada diagram transisi 5 keadaan proses standar (New, Ready, Running, Waiting, Terminated), struktur PCB, arsitektur Single-Threaded vs Multithreaded Process, serta tiga model pemetaan thread (Many-to-One, One-to-One, Many-to-Many).</p>
+
+          <h3 class="sub-h">E. Tabel Perbandingan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aspek Pembanding</th>
+                  <th>Proses (Process)</th>
+                  <th>Thread (Mini Proses)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Definisi</td>
+                  <td>Program yang sedang dieksekusi oleh komputer.</td>
+                  <td>Unit dasar penggunaan CPU di dalam sebuah proses.</td>
+                </tr>
+                <tr>
+                  <td>Kepemilikan Sumber Daya</td>
+                  <td>Memiliki ruang alamat memori, code, data, dan files sendiri.</td>
+                  <td>Berbagi code, data, dan files milik proses induknya.</td>
+                </tr>
+                <tr>
+                  <td>Komponen Independen</td>
+                  <td>PCB lengkap, ruang memori terpisah.</td>
+                  <td>Memiliki registers dan stack sendiri di dalam proses.</td>
+                </tr>
+                <tr>
+                  <td>Konsumsi Sumber Daya</td>
+                  <td>Lebih berat/mahal saat pembuatan dan context switch.</td>
+                  <td>Lebih ringan/ekonomis dan cepat saat pembuatan maupun komunikasi.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Model Multithreading</th>
+                  <th>Pemetaan Thread</th>
+                  <th>Dampak Blocking Call &amp; Multicore</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Many-to-One</td>
+                  <td>Banyak user thread → 1 kernel thread</td>
+                  <td>1 thread blocking = seluruh proses berhenti; tidak optimal di multicore.</td>
+                </tr>
+                <tr>
+                  <td>One-to-One</td>
+                  <td>1 user thread → 1 kernel thread</td>
+                  <td>Thread lain tetap jalan saat 1 blocking; mendukung paralelisme multicore.</td>
+                </tr>
+                <tr>
+                  <td>Many-to-Many</td>
+                  <td>Banyak user thread → ≤ kernel thread</td>
+                  <td>Fleksibel; menggabungkan efisiensi dan kemampuan paralel multicore.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-h">F. Contoh Penerapan</h3>
+          <ul>
+            <li><strong>Aplikasi Multithreaded:</strong> Pada aplikasi pengolah kata (seperti Microsoft Word), proses utama aplikasi memiliki beberapa thread sekaligus: satu thread membaca ketikan keyboard, satu thread menampilkan teks di layar, dan satu thread lainnya mengecek ejaan atau melakukan auto-save di latar belakang tanpa membuat aplikasi macet.</li>
+          </ul>
+
+          <h3 class="sub-h">G. Poin Penting untuk Ujian</h3>
+          <div class="exam-box">
+            <ul>
+              <li>Hafalkan 5 keadaan proses dan arah panah transisinya: <strong>New → (admitted) → Ready ↔ (scheduler dispatch / interrupt) ↔ Running → (exit) → Terminated</strong>, serta <strong>Running → (I/O or event wait) → Waiting → (I/O or event completion) → Ready</strong>.</li>
+              <li>Kuasai isi Process Control Block (PCB), khususnya fungsi <em>Program Counter</em> dan <em>CPU Register</em> saat terjadi interupsi.</li>
+              <li>Bedakan komponen yang dibagi bersama oleh thread (<em>code, data, files</em>) dan yang dimiliki masing-masing thread (<em>registers, stack</em>).</li>
+              <li>Pahami kelemahan model Many-to-One dan keunggulan One-to-One pada sistem multicore, serta hafalkan 3 thread library utama (POSIX pthreads, Windows, Java).</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-h">H. Referensi atau Ayat Penting</h3>
+          <p class="ref-muted">Tidak ada (bukan mata kuliah agama).</p>
+        </div>
+      </section>
+
+      <!-- ==================== SESI 4 ==================== -->
+      <section class="sesi-card" id="sesi-4">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>SESI 4 — MANAJEMEN PROSES (SYNCHRONIZATION DAN SCHEDULING)</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <h3 class="sub-h">A. Pengertian dan Konsep Dasar</h3>
+          <p>Ketika banyak proses atau thread berjalan secara konkuren dan mengakses data bersama, diperlukan <strong>sinkronisasi proses</strong> agar konsistensi data tetap terjaga. Bagian kode program di mana proses mengakses sumber daya bersama disebut <strong>Critical Section</strong>. Selain sinkronisasi, sistem operasi juga memerlukan <strong>Penjadwalan CPU (CPU Scheduling)</strong> untuk memilih proses mana di dalam <em>ready queue</em> yang berhak mendapatkan alokasi CPU berikutnya.</p>
+
+          <h3 class="sub-h">B. Pembahasan Materi</h3>
+          <h4 class="sub-sub-h">1. Permasalahan dan Syarat Solusi Critical Section</h4>
+          <p>Solusi untuk masalah critical section wajib memenuhi tiga syarat mutlak:</p>
+          <ul>
+            <li><strong>Mutual Exclusion:</strong> Jika proses Pi sedang dieksekusi di dalam critical section-nya, maka tidak ada proses lain yang boleh masuk ke critical section mereka.</li>
+            <li><strong>Progress:</strong> Jika tidak ada proses yang sedang berada di critical section dan ada beberapa proses yang ingin masuk, pemilihan proses berikutnya tidak boleh ditunda tanpa batas waktu.</li>
+            <li><strong>Bounded Waiting:</strong> Terdapat batasan pasti mengenai berapa kali proses lain diizinkan masuk ke critical section setelah suatu proses mengajukan permintaan masuk, sehingga tidak terjadi penantian tanpa akhir.</li>
+          </ul>
+          <p>Metode penyelesaian critical section meliputi: <strong>Solusi Peterson</strong>, penggunaan <strong>Kunci (Lock)</strong>, sinkronisasi perangkat keras dengan instruksi atomik <strong>TestAndSet</strong>, serta <strong>Semaphore</strong> (variabel penanda sinkronisasi yang memaksa proses berhenti sementara sampai menerima sinyal tertentu tanpa perlu <em>busy waiting</em>).</p>
+
+          <h4 class="sub-sub-h">2. Deadlock dan Starvation</h4>
+          <p><strong>Deadlock</strong> adalah kondisi kebuntuan di mana dua atau lebih proses saling menunggu peristiwa/sumber daya yang hanya bisa dilepaskan oleh proses lain dalam kelompok tersebut sehingga menunggu tanpa batas waktu. <strong>Starvation</strong> adalah kondisi di mana suatu proses tidak kunjung mendapatkan sumber daya yang diminta atau tidak pernah mendapat giliran masuk critical section dalam waktu sangat lama.</p>
+          <p>Deadlock hanya terjadi jika keempat karakteristik berikut terpenuhi secara bersamaan:</p>
+          <ul>
+            <li><strong>Mutual Exclusion:</strong> Minimal ada satu sumber daya yang hanya bisa dipakai oleh satu proses pada satu waktu.</li>
+            <li><strong>Hold and Wait:</strong> Proses yang sudah memegang minimal satu sumber daya sedang menunggu sumber daya tambahan yang dipegang proses lain.</li>
+            <li><strong>No Preemption:</strong> Sumber daya tidak dapat diambil paksa dari proses yang sedang memegangnya; hanya bisa dilepas sukarela.</li>
+            <li><strong>Circular Wait:</strong> Terdapat rantai melingkar proses-proses yang saling menunggu sumber daya milik proses berikutnya (P0 menunggu P1, P1 menunggu P2, ..., Pn menunggu P0).</li>
+          </ul>
+          <p>Tiga cara mengatasi deadlock: (1) memastikan sistem tidak akan pernah memasuki keadaan deadlock (pencegahan/penghindaran), (2) membiarkan sistem masuk keadaan deadlock lalu mendeteksi dan memulihkannya, atau (3) mengabaikan masalah deadlock dan berpura-pura tidak pernah terjadi (pendekatan yang digunakan sebagian besar sistem operasi, termasuk <strong>UNIX</strong>).</p>
+
+          <h4 class="sub-sub-h">3. Masalah Klasik Sinkronisasi</h4>
+          <ul>
+            <li><strong>Bounded-Buffer Problem:</strong> Masalah produsen-konsumen yang berbagi buffer berukuran terbatas.</li>
+            <li><strong>Readers and Writers Problem:</strong> Masalah pengaturan akses basis data/berkas bersama antara proses yang hanya membaca (readers) dan proses yang menulis/mengubah data (writers).</li>
+            <li><strong>Dining-Philosophers Problem:</strong> Masalah lima filsuf yang duduk melingkar dengan lima sumpit untuk memodelkan alokasi banyak sumber daya bebas deadlock dan bebas starvation.</li>
+          </ul>
+
+          <h4 class="sub-sub-h">4. Kriteria dan Algoritma Penjadwalan CPU</h4>
+          <p>Penjadwalan CPU menilai kinerja berdasarkan lima kriteria: <strong>CPU Utilization</strong> (persentase kesibukan CPU, dimaksimalkan), <strong>Throughput</strong> (jumlah proses selesai per satuan waktu, dimaksimalkan), <strong>Turnaround Time</strong> (total waktu dari proses masuk hingga selesai, diminimalkan), <strong>Waiting Time</strong> (total waktu proses menunggu di ready queue, diminimalkan), dan <strong>Response Time</strong> (waktu dari permintaan diajukan hingga respons pertama muncul, diminimalkan).</p>
+          <p>Empat algoritma dasar penjadwalan CPU:</p>
+          <ul>
+            <li><strong>First Come First Served (FCFS):</strong> Proses yang datang lebih dulu dilayani lebih dulu (non-preemptive, berbasis antrian FIFO).</li>
+            <li><strong>Shortest Job First (SJF):</strong> Memilih proses dengan waktu eksekusi (CPU burst) terpendek lebih dulu untuk meminimalkan rata-rata waiting time.</li>
+            <li><strong>Penjadwalan Prioritas:</strong> CPU dialokasikan kepada proses dengan tingkat prioritas tertinggi.</li>
+            <li><strong>Round Robin (RR):</strong> Dirancang untuk sistem time-sharing; setiap proses mendapat jatah waktu kecil yang sama (<em>time quantum</em>) secara bergiliran.</li>
+          </ul>
+
+          <h3 class="sub-h">C. Istilah Penting</h3>
+          <ul>
+            <li><strong>Critical Section:</strong> Segmen kode program yang mengakses variabel atau sumber daya bersama sehingga tidak boleh dieksekusi bersamaan oleh dua proses.</li>
+            <li><strong>Semaphore:</strong> Variabel penanda sinkronisasi yang mengatur kerja sama antar-proses tanpa menghabiskan siklus CPU untuk menunggu aktif (<em>busy waiting</em>).</li>
+            <li><strong>Busy Waiting:</strong> Kondisi di mana proses terus-menerus memeriksa kondisi dalam loop untuk menunggu izin masuk critical section.</li>
+            <li><strong>Ready Queue:</strong> Antrian di memori utama yang berisi proses-proses dalam status <em>ready</em> yang siap dieksekusi CPU.</li>
+          </ul>
+
+          <h3 class="sub-h">D. Teori dan Tokoh</h3>
+          <ul>
+            <li><strong>Solusi Peterson:</strong> Algoritma sinkronisasi perangkat lunak klasik untuk dua proses yang menjamin mutual exclusion, progress, dan bounded waiting.</li>
+            <li><strong>Dining-Philosophers, Bounded-Buffer, &amp; Readers-Writers:</strong> Model klasik sinkronisasi yang diperkenalkan untuk menggambarkan tantangan alokasi sumber daya bersama tanpa deadlock maupun starvation.</li>
+          </ul>
+
+          <h3 class="sub-h">E. Tabel Perbandingan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aspek</th>
+                  <th>Deadlock</th>
+                  <th>Starvation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Penyebab Utama</td>
+                  <td>Saling mengunci sumber daya secara melingkar (4 syarat terpenuhi).</td>
+                  <td>Ketidakadilan penjadwalan atau prioritas yang selalu kalah.</td>
+                </tr>
+                <tr>
+                  <td>Peluang Selesai</td>
+                  <td>Mustahil selesai tanpa intervensi eksternal/pemulihan sistem.</td>
+                  <td>Secara teoretis masih mungkin selesai jika beban sistem berkurang.</td>
+                </tr>
+                <tr>
+                  <td>Status Proses</td>
+                  <td>Semua proses yang terlibat terhenti permanen (blocked).</td>
+                  <td>Hanya proses tertentu yang tertunda sangat lama sementara proses lain jalan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Algoritma Penjadwalan</th>
+                  <th>Prinsip Kerja</th>
+                  <th>Kelebihan / Karakteristik</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>FCFS (First Come First Served)</td>
+                  <td>Berdasarkan urutan kedatangan di ready queue.</td>
+                  <td>Sederhana, namun rata-rata waiting time bisa tinggi (convoy effect).</td>
+                </tr>
+                <tr>
+                  <td>SJF (Shortest Job First)</td>
+                  <td>Mendahulukan proses dengan lama eksekusi terpendek.</td>
+                  <td>Memberikan rata-rata waiting time minimum yang optimal.</td>
+                </tr>
+                <tr>
+                  <td>Prioritas (Priority)</td>
+                  <td>Mendahulukan proses dengan angka prioritas tertinggi.</td>
+                  <td>Penting untuk tugas mendesak, berisiko starvation bagi prioritas rendah.</td>
+                </tr>
+                <tr>
+                  <td>Round Robin (RR)</td>
+                  <td>Setiap proses mendapat jatah time quantum bergiliran.</td>
+                  <td>Adil dan responsif; sangat cocok untuk sistem time-sharing.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-h">F. Contoh Penerapan</h3>
+          <ul>
+            <li><strong>Deadlock pada Berkas:</strong> Dua aplikasi yang sama-sama memegang satu file dan masing-masing meminta kunci file yang sedang dipegang aplikasi lawannya tanpa mau melepas file yang sudah dipegang akan mengalami deadlock.</li>
+            <li><strong>Penjadwalan Round Robin:</strong> Sistem operasi modern pada komputer desktop menggunakan varian Round Robin agar setiap jendela aplikasi terasa responsif secara bersamaan.</li>
+          </ul>
+
+          <h3 class="sub-h">G. Poin Penting untuk Ujian</h3>
+          <div class="exam-box">
+            <ul>
+              <li>Hafalkan 3 syarat solusi Critical Section: <strong>Mutual Exclusion, Progress, dan Bounded Waiting</strong>.</li>
+              <li>Hafalkan 4 syarat terjadinya Deadlock: <strong>Mutual Exclusion, Hold and Wait, No Preemption, dan Circular Wait</strong>.</li>
+              <li>Ingat 3 cara menangani deadlock, termasuk fakta bahwa sebagian besar SO (termasuk <strong>UNIX</strong>) memilih cara ke-3 (mengabaikan masalah deadlock).</li>
+              <li>Pahami 5 kriteria penjadwalan CPU (dimaksimalkan: CPU utilization &amp; throughput; diminimalkan: turnaround, waiting, &amp; response time) serta cara kerja FCFS, SJF, Prioritas, dan Round Robin.</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-h">H. Referensi atau Ayat Penting</h3>
+          <p class="ref-muted">Tidak ada (bukan mata kuliah agama).</p>
+        </div>
+      </section>
+
+      <!-- ==================== SESI 5 ==================== -->
+      <section class="sesi-card" id="sesi-5">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>SESI 5 — MANAJEMEN MEMORI (CACHING DAN VIRTUAL MEMORY)</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <h3 class="sub-h">A. Pengertian dan Konsep Dasar</h3>
+          <p>Manajemen memori bertugas mengatur penggunaan ruang memori komputer secara efisien agar banyak proses dapat dimuat dan dijalankan secara optimal. Konsep utamanya bertumpu pada <strong>hierarki memori</strong> (dari register dan cache yang super cepat hingga magnetic disk dan magnetic tape yang berkapasitas besar) serta teknik <strong>virtual memory</strong> yang memisahkan alamat logis program dari alamat fisik RAM.</p>
+
+          <h3 class="sub-h">B. Pembahasan Materi</h3>
+          <h4 class="sub-sub-h">1. Piramida Hierarki Memori dan Cache Memory</h4>
+          <p>Struktur piramida memori terbagi menjadi tiga kelompok besar: <strong>Inboard Memory</strong> (Registers, Cache, Main Memory), <strong>Outboard Storage</strong> (Magnetic disk, CD-ROM, CD-RW, DVD-RW, DVD-RAM), dan <strong>Off-line Storage</strong> (Magnetic tape). Aturan piramida: <strong>semakin ke atas</strong>, ukuran kapasitas semakin kecil, kecepatan akses semakin cepat, dan harga per bit semakin mahal. Sebaliknya, <strong>semakin ke bawah</strong>, kapasitas semakin besar, kecepatan makin lambat, dan biaya makin murah.</p>
+          <p><strong>Cache Memory</strong> adalah memori semikonduktor berukuran kecil berkecepatan tinggi yang berfungsi sebagai <em>buffer</em> untuk menampung sebagian isi memori utama yang sedang aktif digunakan agar CPU tidak perlu menunggu memori utama yang relatif lambat. Lima elemen perancangan cache memory adalah: <strong>Cache Address</strong>, <strong>Cache Size</strong>, <strong>Mapping Function</strong>, <strong>Replacement Algorithms</strong>, dan <strong>Write Policy</strong>.</p>
+
+          <h4 class="sub-sub-h">2. Swapping dan Contiguous Memory Allocation</h4>
+          <p><strong>Swapping</strong> adalah mekanisme memindahkan proses sementara dari memori utama ke penyimpanan sekunder cepat yang disebut <strong>backing store</strong> (<em>swap out</em>) ketika memori penuh, lalu membawanya kembali ke memori utama saat akan dieksekusi (<em>swap in</em>). Backing store harus cukup besar untuk menampung salinan <em>memory image</em> semua pengguna dan menyediakan akses langsung.</p>
+          <p>Pada <strong>Contiguous Memory Allocation</strong> (alokasi memori berdekatan), memori utama dibagi menjadi dua bagian: <strong>Resident Operating System</strong> (biasanya tersimpan di alamat memori rendah bersama <em>interrupt vector</em>) dan <strong>User Process</strong> (biasanya menempati alamat memori tinggi). Pengalokasian memori bersamaan ini harus mempertimbangkan proteksi memori, metode alokasi, dan masalah fragmentasi.</p>
+
+          <h4 class="sub-sub-h">3. Segmentation, Paging, Virtual Memory, dan Demand Paging</h4>
+          <ul>
+            <li><strong>Segmentation:</strong> Skema manajemen memori yang mendukung cara pandang logis seorang programmer terhadap memori (membagi program menjadi segmen-segmen seperti kode utama, fungsi, stack, dll.).</li>
+            <li><strong>Paging:</strong> Metode dasar manajemen memori yang memecah memori fisik (<em>physical memory</em>) menjadi blok-blok berukuran tetap yang disebut <strong>frame</strong>, serta memori logis menjadi blok berukuran sama yang disebut <strong>page</strong>.</li>
+            <li><strong>Virtual Memory:</strong> Teknik yang memisahkan memori logis (kumpulan keseluruhan halaman dari suatu program) dengan memori fisik, sehingga program dapat dijalankan meskipun ukurannya melebihi kapasitas RAM fisik yang tersedia.</li>
+            <li><strong>Demand Paging:</strong> Implementasi memori virtual yang paling umum, di mana halaman (<em>page</em>) tidak akan dibawa masuk ke dalam memori fisik (RAM) sampai halaman tersebut benar-benar diperlukan saat eksekusi.</li>
+          </ul>
+
+          <h3 class="sub-h">C. Istilah Penting</h3>
+          <ul>
+            <li><strong>Cache Memory:</strong> Memori semikonduktor berkecepatan tinggi yang berfungsi sebagai penyangga (buffer) antara CPU dan memori utama.</li>
+            <li><strong>Backing Store:</strong> Disk berkecepatan tinggi yang digunakan sebagai tempat penyimpanan sementara proses yang di-swap out dari memori utama.</li>
+            <li><strong>Frame:</strong> Blok-blok berukuran tetap hasil pembagian memori fisik pada metode paging.</li>
+            <li><strong>Page:</strong> Blok-blok berukuran tetap hasil pembagian memori logis program pada metode paging.</li>
+            <li><strong>Demand Paging:</strong> Teknik memuat page dari disk ke memori fisik hanya pada saat instruksi membutuhkannya.</li>
+          </ul>
+
+          <h3 class="sub-h">D. Teori dan Tokoh</h3>
+          <p>Sesi 5 merujuk pada referensi <strong>Kusumadewi (2002)</strong> terkait peranan <em>backing store</em> dalam proses swapping serta <strong>Royong (2006)</strong> terkait definisi memori virtual sebagai pemisah memori logis dan memori fisik.</p>
+
+          <h3 class="sub-h">E. Tabel Perbandingan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tingkat Piramida Memori</th>
+                  <th>Contoh Media</th>
+                  <th>Ukuran Kapasitas</th>
+                  <th>Kecepatan &amp; Biaya</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Puncak (Inboard Teratas)</td>
+                  <td>Registers &amp; Cache Memory</td>
+                  <td>Paling kecil</td>
+                  <td>Paling cepat &amp; paling mahal</td>
+                </tr>
+                <tr>
+                  <td>Menengah Atas (Inboard)</td>
+                  <td>Main Memory (RAM)</td>
+                  <td>Menengah</td>
+                  <td>Cepat &amp; relatif mahal</td>
+                </tr>
+                <tr>
+                  <td>Menengah Bawah (Outboard)</td>
+                  <td>Magnetic Disk, CD-ROM, DVD</td>
+                  <td>Besar</td>
+                  <td>Lebih lambat &amp; lebih murah</td>
+                </tr>
+                <tr>
+                  <td>Dasar (Off-line Storage)</td>
+                  <td>Magnetic Tape</td>
+                  <td>Paling besar</td>
+                  <td>Paling lambat &amp; paling murah</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Teknik Manajemen Memori</th>
+                  <th>Konsep Utama</th>
+                  <th>Ciri Khas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Contiguous Allocation</td>
+                  <td>Memori dibagi dua: Resident OS (alamat rendah) &amp; User Process (alamat tinggi).</td>
+                  <td>Alokasi berurutan; rawan fragmentasi.</td>
+                </tr>
+                <tr>
+                  <td>Segmentation</td>
+                  <td>Memori dibagi menurut sudut pandang logis programmer.</td>
+                  <td>Ukuran segmen bervariasi sesuai modul program.</td>
+                </tr>
+                <tr>
+                  <td>Paging</td>
+                  <td>Memori fisik dipecah menjadi frame berukuran tetap.</td>
+                  <td>Menghilangkan kebutuhan alokasi fisik berurutan.</td>
+                </tr>
+                <tr>
+                  <td>Demand Paging (Virtual Memory)</td>
+                  <td>Page hanya dimuat ke RAM saat benar-benar dibutuhkan.</td>
+                  <td>Memisahkan memori logis dan fisik; hemat RAM.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-h">F. Contoh Penerapan</h3>
+          <ul>
+            <li><strong>Virtual Memory di Laptop:</strong> Saat membuka game berat atau puluhan tab browser melebihi kapasitas RAM fisik laptop, sistem operasi memakai Virtual Memory dan Demand Paging: hanya bagian aplikasi yang sedang tampil yang disimpan di RAM, sedangkan bagian lainnya disimpan di file swap/pagefile pada SSD/hard disk.</li>
+          </ul>
+
+          <h3 class="sub-h">G. Poin Penting untuk Ujian</h3>
+          <div class="exam-box">
+            <ul>
+              <li>Pahami hubungan piramida memori: <strong>ke atas = ukuran kecil, cepat, mahal</strong>; <strong>ke bawah = kapasitas besar, lambat, murah</strong>.</li>
+              <li>Hafalkan 5 elemen perancangan Cache Memory: <strong>Cache Address, Cache Size, Mapping Function, Replacement Algorithms, dan Write Policy</strong>.</li>
+              <li>Pahami istilah <strong>swap out</strong> (memori utama → backing store) dan <strong>swap in</strong> (backing store → memori utama).</li>
+              <li>Ingat letak Resident Operating System pada Contiguous Memory Allocation (alamat memori rendah beserta interrupt vector) dan User Process (alamat memori tinggi).</li>
+              <li>Bedakan Paging (memecah memori fisik menjadi frame berukuran tetap), Segmentation (sudut pandang programmer), dan Demand Paging (page dimuat hanya saat diperlukan).</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-h">H. Referensi atau Ayat Penting</h3>
+          <p class="ref-muted">Tidak ada (bukan mata kuliah agama).</p>
+        </div>
+      </section>
+
+      <!-- ==================== SESI 6 ==================== -->
+      <section class="sesi-card" id="sesi-6">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>SESI 6 — MANAJEMEN FILE SISTEM OPERASI (FILE SYSTEM DAN STORAGE DEVICE)</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <h3 class="sub-h">A. Pengertian dan Konsep Dasar</h3>
+          <p><strong>Berkas (File)</strong> adalah kumpulan dari berbagai macam data yang saling berhubungan dan diberi nama pada perangkat penyimpanan sekunder. Berkas dapat menampung beragam jenis informasi seperti teks, grafik, database, suara, hingga kode program yang telah dikompilasi. <strong>Sistem berkas (File System)</strong> mengatur bagaimana berkas disimpan, diberi atribut, diakses, dilindungi, dan diorganisasikan pada media penyimpanan.</p>
+
+          <h3 class="sub-h">B. Pembahasan Materi</h3>
+          <h4 class="sub-sub-h">1. Atribut, Operasi, Struktur, dan Akses Berkas</h4>
+          <p>Tujuh atribut umum berkas meliputi: (1) <strong>Nama (Name)</strong> untuk identifikasi, (2) <strong>Ukuran (Size)</strong> dalam bytes/words/blocks, (3) <strong>Tipe (Type)</strong> untuk menentukan aplikasi pembuka yang sesuai, (4) <strong>Pengidentifikasi (Identifier)</strong> berupa tag angka unik bagi sistem berkas, (5) <strong>Lokasi (Location)</strong> penunjuk perangkat dan posisi berkas, (6) <strong>Tanggal dan Waktu (Date and Time)</strong> pembuatan/modifikasi/akses terakhir, serta (7) <strong>Proteksi (Protection)</strong> kontrol akses read, write, dan execute.</p>
+          <p>Tujuh operasi dasar pada berkas: <strong>Create, Open, Write, Read, Close, Delete, dan Rename</strong>. Sementara struktur berkas terbagi atas <strong>Byte Sequence</strong>, <strong>Record Sequence</strong>, dan <strong>Tree Structure</strong>.</p>
+          <p>Informasi pada berkas diakses dengan dua metode: <strong>Sequential Access</strong> (berurutan dari awal hingga akhir) dan <strong>Direct Access</strong> (akses acak langsung ke blok yang dituju). Adapun tipe izin akses operasi berkas meliputi <strong>Read, Write, Execute, Append</strong> (menambah info baru di akhir berkas), <strong>Copy, Rename, Edit, dan Delete</strong>, dengan mekanisme kontrol akses berupa <strong>Kata Sandi (Password)</strong> dan <strong>Access Control List (ACL)</strong>.</p>
+
+          <h4 class="sub-sub-h">2. Klasifikasi Jenis Berkas Berdasarkan Ekstensi</h4>
+          <p>Sistem operasi mengenali fungsi berkas melalui ekstensinya: <strong>Archive</strong> (<code>arc, zip, tar, rar</code>), <strong>Batch</strong> (<code>bat, sh</code>), <strong>Backup file</strong> (<code>bak, bkf</code>), <strong>Executable</strong> (<code>exe, com, bin</code>), <strong>Library</strong> (<code>lib, a, so, dll</code>), <strong>Image</strong> (<code>bmp, jpeg, gif, jfif, dib</code>), <strong>Multimedia</strong> (<code>mpeg, mp3, mppa</code>), <strong>Object</strong> (<code>obj, o</code>), <strong>System file</strong> (<code>inf, ini, drv</code>), <strong>Text</strong> (<code>txt, doc</code>), dan <strong>Word processor</strong> (<code>wp, txt, doc, rrf</code>).</p>
+
+          <h4 class="sub-sub-h">3. Direktori, Struktur Sistem Berkas, dan Media Penyimpanan</h4>
+          <p>Struktur direktori yang umum digunakan adalah <strong>Single-Level</strong>, <strong>Two-Level</strong>, dan <strong>Hierarchical</strong>. Pembahasan sistem berkas dan media penyimpanan juga mencakup organisasi sistem berkas, metode alokasi, manajemen ruang kosong (<em>free space</em>), pemulihan sistem berkas (<em>recovery</em>), perbandingan sistem berkas Windows dan UNIX, struktur magnetik disk, manajemen ruang SWAP, kehandalan disk melalui konsep <strong>RAID</strong>, implementasi <strong>stable-storage</strong>, hingga <strong>cloud storage</strong>.</p>
+
+          <h3 class="sub-h">C. Istilah Penting</h3>
+          <ul>
+            <li><strong>Identifier Berkas:</strong> Tag unik berupa angka yang digunakan sistem berkas untuk mengenali berkas secara internal di luar nama berkas.</li>
+            <li><strong>Sequential Access:</strong> Metode akses berkas di mana data dibaca atau ditulis secara berurutan satu demi satu.</li>
+            <li><strong>Direct Access:</strong> Metode akses berkas yang memungkinkan lompatan langsung ke lokasi/blok data tertentu tanpa membaca dari awal.</li>
+            <li><strong>Access Control List (ACL):</strong> Daftar yang menentukan pengguna mana saja yang memiliki hak akses tertentu (read, write, execute, dll.) terhadap suatu berkas.</li>
+            <li><strong>RAID:</strong> Teknologi penggabungan beberapa disk fisik untuk meningkatkan kehandalan (redundansi) dan/atau kinerja penyimpanan.</li>
+          </ul>
+
+          <h3 class="sub-h">D. Teori dan Tokoh</h3>
+          <p>Sesi 6 membahas konsep struktur sistem berkas (Byte/Record Sequence, Tree Structure), arsitektur direktori (Single-level, Two-level, Hierarchical), serta teknik kehandalan penyimpanan disk (RAID dan Stable-Storage).</p>
+
+          <h3 class="sub-h">E. Tabel Perbandingan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipe Berkas</th>
+                  <th>Contoh Ekstensi</th>
+                  <th>Fungsi / Penjelasan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Archive</td>
+                  <td><code>arc, zip, tar, rar</code></td>
+                  <td>Berkas dikompresi dan dikelompokkan menjadi satu berkas tunggal.</td>
+                </tr>
+                <tr>
+                  <td>Batch</td>
+                  <td><code>bat, sh</code></td>
+                  <td>Menyimpan serangkaian perintah yang dieksekusi dengan satu perintah tunggal.</td>
+                </tr>
+                <tr>
+                  <td>Backup file</td>
+                  <td><code>bak, bkf</code></td>
+                  <td>Salinan data cadangan untuk memulihkan kerusakan sistem.</td>
+                </tr>
+                <tr>
+                  <td>Executable</td>
+                  <td><code>exe, com, bin</code></td>
+                  <td>Berkas program siap jalan untuk mengeksekusi aplikasi.</td>
+                </tr>
+                <tr>
+                  <td>Library</td>
+                  <td><code>lib, a, so, dll</code></td>
+                  <td>Menyimpan pustaka rutin bersama bagi program aplikasi.</td>
+                </tr>
+                <tr>
+                  <td>Object</td>
+                  <td><code>obj, o</code></td>
+                  <td>Kode bahasa pemrograman hasil kompilasi awal sebelum menjadi executable.</td>
+                </tr>
+                <tr>
+                  <td>System file</td>
+                  <td><code>inf, ini, drv</code></td>
+                  <td>Menyimpan informasi sistem untuk pemuatan dan manajemen perangkat/aplikasi.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-h">F. Contoh Penerapan</h3>
+          <ul>
+            <li><strong>Ekstensi dan Asosiasi Aplikasi:</strong> Ketika mengunduh file arsip <code>.zip</code> lalu mengekstraknya menjadi folder berisi dokumen <code>.txt</code> dan program <code>.exe</code>, sistem operasi membaca atribut Tipe/Ekstensi berkas untuk menentukan aplikasi mana yang membuka masing-masing file.</li>
+          </ul>
+
+          <h3 class="sub-h">G. Poin Penting untuk Ujian</h3>
+          <div class="exam-box">
+            <ul>
+              <li>Hafalkan 7 atribut berkas (<strong>Name, Size, Type, Identifier, Location, Date &amp; Time, Protection</strong>) dan 7 operasi dasar berkas (<strong>Create, Open, Write, Read, Close, Delete, Rename</strong>).</li>
+              <li>Kenali ekstensi spesifik tiap tipe berkas, terutama yang sering tertukar seperti Batch (<code>bat, sh</code>), Library (<code>lib, a, so, dll</code>), Object (<code>obj, o</code>), dan System file (<code>inf, ini, drv</code>).</li>
+              <li>Bedakan tipe akses <strong>Append</strong> (menambah di akhir berkas) dengan <strong>Edit</strong> (menambah dan menghapus isi berkas).</li>
+              <li>Ingat 2 mekanisme kontrol akses berkas (<strong>Password dan Access Control List</strong>) serta 3 struktur direktori umum (<strong>Single-level, Two-level, Hierarchical</strong>).</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-h">H. Referensi atau Ayat Penting</h3>
+          <p class="ref-muted">Tidak ada (bukan mata kuliah agama).</p>
+        </div>
+      </section>
+
+      <!-- ==================== SESI 7 ==================== -->
+      <section class="sesi-card" id="sesi-7">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>SESI 7 — MANAJEMEN FILE DAN DIREKTORI</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <h3 class="sub-h">A. Pengertian dan Konsep Dasar</h3>
+          <p><strong>Manajemen file dan direktori</strong> adalah metode dan struktur data yang digunakan sistem operasi untuk mengatur dan mengorganisasikan berkas serta folder (direktori) yang tersimpan pada disk atau partisi disk. Tujuannya agar data tersimpan rapi, mudah ditemukan, aman dari akses tidak sah, dan efisien dalam pemakaian ruang penyimpanan.</p>
+
+          <h3 class="sub-h">B. Pembahasan Materi</h3>
+          <h4 class="sub-sub-h">1. Manfaat, Fungsi, dan Sasaran Manajemen File dan Direktori</h4>
+          <p><strong>Tiga manfaat praktis</strong> manajemen file dan direktori bagi pengguna: (1) meminimalkan risiko kehilangan file akibat tidak sengaja terhapus, (2) memudahkan pencarian file melalui penamaan dan penempatan yang teratur, serta (3) mengetahui file yang tidak terpakai agar dapat dihapus untuk menghemat kapasitas penyimpanan.</p>
+          <p><strong>Enam fungsi</strong> manajemen file dan direktori: memudahkan pemakaian file bersama (<em>file sharing</em>); kemudahan membuat, mengedit, dan menghapus file; kemudahan backup dan recovery dari kecelakaan atau tindakan <em>unauthorized user</em>; kemampuan mengacu file dengan nama simbolik (<em>symbolic name</em>) tanpa menyebut alamat perangkat fisik; menjaga keamanan dan kerahasiaan data di lingkungan sensitif; serta menyediakan antarmuka yang <em>user-friendly</em>.</p>
+          <p><strong>Enam sasaran utamanya</strong> meliputi: memenuhi kebutuhan manajemen data pengguna/operator, memastikan keabsahan data di dalam file, mendukung I/O berbagai perangkat penyimpanan, meminimalkan/menghilangkan potensi kehilangan atau perusakan data, menyediakan rutin antarmuka I/O, serta mendukung I/O bagi banyak pengguna pada sistem multiuser.</p>
+
+          <h4 class="sub-sub-h">2. Arsitektur, Tipe File, dan Pengelolaan File Explorer</h4>
+          <p>Arsitektur manajemen file dan direktori terdiri atas empat komponen: <strong>Sistem Akses</strong>, <strong>Manajemen File</strong>, <strong>Manajemen Ruang Penyimpanan</strong>, dan <strong>Mekanisme Integritas File</strong>. Adapun tipe file pada sistem operasi dibagi menjadi tiga: <strong>Regular File</strong> (berkas biasa berisi data/program), <strong>Directory File</strong> (berkas folder yang berisi daftar informasi berkas di dalamnya), dan <strong>Special File</strong> (berkas khusus yang merepresentasikan perangkat fisik/I/O).</p>
+          <p>Praktik baik dalam menguasai File Explorer mencakup: menyimpan data di lokasi yang sama/terpusat, menggunakan <em>shortcuts</em>, serta memanfaatkan fitur <em>Shared Document</em>.</p>
+
+          <h4 class="sub-sub-h">3. Security File: Perizinan pada Windows dan Linux</h4>
+          <p>Pada <strong>Windows</strong>, terdapat enam jenis izin utama: <strong>Full control</strong> (membaca, menulis, mengubah, menghapus), <strong>Modify</strong> (membaca, menulis, mengganti berkas), <strong>Read and execute</strong> (membaca atau menjalankan berkas), <strong>List folder contents</strong> (melihat daftar isi folder), <strong>Read</strong> (membuka berkas), dan <strong>Write</strong> (mengedit berkas atau membuat berkas baru).</p>
+          <p>Pada <strong>Linux</strong>, perizinan dibagi menjadi tiga hak dasar: <strong>Read</strong> (melihat daftar direktori, membuka dan membaca file), <strong>Write</strong> (memodifikasi isi file, serta menambah, menghapus, dan mengganti nama file/direktori), dan <strong>Execute</strong> (mengeksekusi program). Ketentuan krusial di Linux: jika pengguna punya izin <em>write</em> pada file tetapi tidak punya izin <em>write</em> pada direktorinya, pengguna bisa mengubah isi file namun tidak bisa menambah, menghapus, atau me-rename file di dalam direktori tersebut. Selain itu, program eksekusi di Linux wajib memiliki izin <em>execute</em> agar bisa dijalankan (berbeda dengan file <code>.exe</code> di Windows yang langsung bisa dijalankan).</p>
+
+          <h3 class="sub-h">C. Istilah Penting</h3>
+          <ul>
+            <li><strong>Symbolic Name:</strong> Penamaan berkas yang mudah dibaca manusia sehingga pengguna tidak perlu merujuk pada alamat fisik disk.</li>
+            <li><strong>Special File:</strong> Berkas sistem yang memetakan perangkat keras fisik (seperti printer atau disk) sebagai entitas berkas di sistem operasi.</li>
+            <li><strong>Full Control:</strong> Hak akses pada Windows yang memberikan wewenang penuh termasuk menghapus berkas dan mengubah izin.</li>
+            <li><strong>Execute Permission:</strong> Izin pada Linux yang mutlak diperlukan agar suatu berkas program atau skrip dapat dijalankan.</li>
+          </ul>
+
+          <h3 class="sub-h">D. Teori dan Tokoh</h3>
+          <p>Sesi 7 memaparkan arsitektur konseptual 4 lapis manajemen berkas (Sistem Akses, Manajemen File, Manajemen Ruang Penyimpanan, Mekanisme Integritas File) serta model kontrol izin akses berbasis NTFS/Windows dan POSIX/Linux.</p>
+
+          <h3 class="sub-h">E. Tabel Perbandingan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aspek Security File</th>
+                  <th>Windows</th>
+                  <th>Linux</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Kategori Izin</td>
+                  <td>6 jenis: Full control, Modify, Read &amp; execute, List folder contents, Read, Write.</td>
+                  <td>3 jenis utama: Read (r), Write (w), Execute (x).</td>
+                </tr>
+                <tr>
+                  <td>Menjalankan Program</td>
+                  <td>Program <code>.exe</code> dapat dijalankan secara langsung tanpa atribut izin khusus.</td>
+                  <td>Wajib memiliki izin Execute (x); tanpa izin ini program ditolak berjalan.</td>
+                </tr>
+                <tr>
+                  <td>Hapus / Rename File</td>
+                  <td>Diatur melalui izin Modify atau Full control.</td>
+                  <td>Bergantung pada izin Write pada direktori induk, bukan hanya pada file-nya.</td>
+                </tr>
+                <tr>
+                  <td>Melihat Isi Folder</td>
+                  <td>List folder contents.</td>
+                  <td>Read pada direktori tersebut.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-h">F. Contoh Penerapan</h3>
+          <ul>
+            <li><strong>Aturan Write Direktori di Linux:</strong> Di server Linux, seorang admin memberikan izin Read dan Write pada file konfigurasi <code>app.conf</code> kepada staf, tetapi hanya memberi izin Read pada folder <code>/etc/app/</code>. Akibatnya, staf tersebut dapat mengedit isi <code>app.conf</code>, tetapi tidak bisa menghapus atau mengubah nama file <code>app.conf</code> tersebut.</li>
+          </ul>
+
+          <h3 class="sub-h">G. Poin Penting untuk Ujian</h3>
+          <div class="exam-box">
+            <ul>
+              <li>Bedakan dengan jelas antara <strong>Manfaat (3 poin), Fungsi (6 poin), dan Sasaran (6 poin)</strong> manajemen file dan direktori.</li>
+              <li>Hafalkan 4 elemen arsitektur manajemen file (Sistem Akses, Manajemen File, Manajemen Ruang Penyimpanan, Mekanisme Integritas File) dan 3 tipe file (Regular, Directory, Special).</li>
+              <li>Kuasai tabel 6 jenis izin pada Windows dan perbedaannya antara Full control vs Modify.</li>
+              <li>Pahami aturan jebakan pada Linux: izin Write pada file vs izin Write pada direktori, serta kewajiban izin Execute untuk menjalankan program.</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-h">H. Referensi atau Ayat Penting</h3>
+          <p class="ref-muted">Tidak ada (bukan mata kuliah agama).</p>
+        </div>
+      </section>
+
+      <!-- ==================== SESI 8 ==================== -->
+      <section class="sesi-card" id="sesi-8">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>SESI 8 — SISTEM OPERASI WINDOWS, LINUX, DAN ANDROID</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <h3 class="sub-h">A. Pengertian dan Konsep Dasar</h3>
+          <p>Sesi 8 mengulas penerapan nyata konsep sistem operasi pada tiga platform utama yang mendominasi komputasi modern: keluarga sistem operasi <strong>Microsoft Windows</strong> (beserta layanan cloud <strong>Microsoft Azure</strong>), sistem operasi open-source berbasis kernel <strong>Linux</strong>, dan platform sistem operasi perangkat bergerak <strong>Android</strong>.</p>
+
+          <h3 class="sub-h">B. Pembahasan Materi</h3>
+          <h4 class="sub-sub-h">1. Sistem Operasi Windows dan Microsoft Azure</h4>
+          <p>Sejarah sistem operasi Microsoft berevolusi dari sistem berbasis teks <strong>MS-DOS 1.0 (1981)</strong>, MS-DOS 2.0 (1983), MS-DOS 3.0/3.1 (1984), lalu merilis antarmuka grafis <strong>Windows 1.0 (1985)</strong>, MS-DOS 3.3 &amp; Windows 2.0 (1987), Windows 3.0 (1990), dan Windows 3.1 (1992). Lini korporasi/server dimulai dari <strong>Windows NT 3.1 (1993)</strong>, NT 3.5 (1994), NT 3.51 Server (1995), NT Server 4.0 (1996), hingga NT Server Enterprise (1997). Lini konsumen berkembang melalui <strong>Windows 95 (1995)</strong>, Windows 98 (1998), Windows 98 SE (1999), Windows 2000 &amp; Windows ME &amp; Windows CE (2000), <strong>Windows XP (2001)</strong>, Windows Vista (2007), <strong>Windows 7 (2009)</strong>, Windows 8 (2012), Windows 8.1 (2013), <strong>Windows 10 (2015)</strong>, serta seri Windows Server 2000 hingga Windows Server 2019 (2018) dan Windows Mobile/Phone.</p>
+          <p><strong>Microsoft Azure</strong> adalah layanan berbasis Cloud Computing dari Microsoft yang terdiri atas tiga komponen inti: <strong>Compute</strong>, <strong>Storage</strong>, dan <strong>Fabric</strong>. Fitur-fitur utamanya meliputi <em>Web Sites</em>, <em>Virtual Machines</em>, <em>Cloud Services</em>, <em>SQL Database</em>, <em>Storage</em>, dan <em>Virtual Networks</em>.</p>
+
+          <h4 class="sub-sub-h">2. Sistem Operasi Linux dan Perintah Dasar</h4>
+          <p>Inti dari sistem operasi Linux adalah <strong>Kernel</strong>, yang menjembatani interaksi antara program aplikasi pengguna (<em>Linux applications</em>) dengan perangkat keras (<em>hardware</em>). Enam tugas dan tanggung jawab utama kernel Linux meliputi: <strong>Task Scheduling (Multitasking)</strong>, <strong>Memory Management</strong>, <strong>Hardware Support</strong>, <strong>Networking Support</strong>, <strong>Audio Support</strong>, dan <strong>File System Support</strong>.</p>
+          <p>Perintah manual dasar pada Linux antara lain: <code>pwd</code> (print working directory), <code>ls</code> (list isi direktori), <code>file</code> (melihat tipe/isi file lebih jauh dengan opsi <code>-b</code> untuk output tanpa nama file, <code>-f namafile</code> untuk memeriksa daftar nama file dari sebuah berkas, dan <code>-n</code> untuk menampilkan hasil output segera setelah memeriksa tiap file), <code>cd</code> (change directory), <code>mkdir</code> (make directory), <code>cp</code> (copy), <code>mv</code> (move/rename), <code>rm</code> (remove file), <code>rmdir</code> (remove directory kosong), serta fitur <em>Command Completion</em> (Tab), <em>Command History</em>, dan <em>Wildcard</em> (<code>*</code>).</p>
+
+          <h4 class="sub-sub-h">3. Sistem Operasi Android</h4>
+          <p><strong>Android</strong> adalah sistem operasi dan platform pemrograman untuk ponsel cerdas dan tablet yang hak ciptanya dimiliki oleh <strong>Google</strong>. Android dirilis sebagai open source sejak <strong>21 Oktober 2008</strong> di bawah <strong>lisensi Apache</strong>, yang memungkinkan vendor menambahkan ekstensi kepemilikan tanpa wajib mengembalikannya ke komunitas open source.</p>
+          <p>Lima alasan pesatnya perkembangan Android bagi developer: <strong>Market Share</strong>, <strong>Time to Market</strong>, <strong>Open Platform</strong>, <strong>Cross Compatibility</strong>, dan <strong>Mashup Capability</strong>. Bahasa pemrograman default aplikasi Android adalah <strong>Java</strong> yang dijalankan menggunakan <strong>Dalvik Virtual Machine</strong>, dipadukan dengan skrip <strong>XML</strong> untuk membangun komponen framework seperti <em>Activity</em>, <em>Intents</em>, <em>Cursorless Controls</em>, <em>Views dan Widgets</em>, <em>Asynchronous Calls</em>, serta <em>Background Services</em>.</p>
+          <p>Urutan rilis versi Android dari awal hingga Android 9: <strong>Android 1.0 (2008)</strong>, 1.5 Cupcake, 1.6 Donut, 2.0 Eclair, 2.2 Froyo, 2.3 Gingerbread, 3.0 Honeycomb, 4.0 Ice Cream Sandwich, 4.1 Jelly Bean, 4.4 KitKat, 5.0 Lollipop, 6.0 Marshmallow, 7.0 Nougat, 8.0 Oreo, dan <strong>9.0 Pie</strong>.</p>
+
+          <h3 class="sub-h">C. Istilah Penting</h3>
+          <ul>
+            <li><strong>Kernel Linux:</strong> Inti sistem operasi Linux yang berinteraksi langsung dengan hardware dan melayani permintaan program aplikasi.</li>
+            <li><strong>Perintah file:</strong> Perintah Linux untuk mengidentifikasi jenis/isi suatu berkas secara mendalam.</li>
+            <li><strong>Wildcard (*):</strong> Karakter khusus (<code>*</code>) pada Linux untuk mencocokkan pola nama file secara massal.</li>
+            <li><strong>Dalvik Virtual Machine:</strong> Mesin virtual pada arsitektur Android yang menjalankan sebagian fitur bahasa Java yang dioptimalkan untuk perangkat seluler.</li>
+            <li><strong>Lisensi Apache:</strong> Lisensi open source yang digunakan Google pada kode sumber Android sejak 21 Oktober 2008.</li>
+          </ul>
+
+          <h3 class="sub-h">D. Teori dan Tokoh</h3>
+          <p>Sesi 8 membahas arsitektur layanan cloud Microsoft Azure (Compute, Storage, Fabric), arsitektur Kernel Linux sebagai jembatan aplikasi-hardware, serta arsitektur pengembangan aplikasi Android (Java/Dalvik VM + XML framework).</p>
+
+          <h3 class="sub-h">E. Tabel Perbandingan</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Model Lisensi &amp; Sifat</th>
+                  <th>Inti Arsitektur / Teknologi</th>
+                  <th>Contoh Perintah / Komponen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Windows &amp; Azure</td>
+                  <td>Proprietary (komersial); ekosistem desktop, server, dan cloud.</td>
+                  <td>Evolusi MS-DOS → NT → Windows 10/Server; Azure (Compute, Storage, Fabric).</td>
+                  <td>GUI File Explorer, Virtual Machines, SQL Database.</td>
+                </tr>
+                <tr>
+                  <td>Linux</td>
+                  <td>Open Source; berbasis kernel modular.</td>
+                  <td>Kernel sebagai jembatan aplikasi &amp; hardware (6 fungsi utama).</td>
+                  <td><code>pwd, ls, cd, mkdir, cp, mv, rm, rmdir, file (-b, -f, -n)</code>.</td>
+                </tr>
+                <tr>
+                  <td>Android</td>
+                  <td>Open Source di bawah Lisensi Apache (sejak 21 Okt 2008) oleh Google.</td>
+                  <td>Platform mobile; Java (Dalvik Virtual Machine) + XML scripting.</td>
+                  <td>Activity, Intents, Views/Widgets, Background Services.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-h">F. Contoh Penerapan</h3>
+          <ul>
+            <li><strong>Administrasi CLI Linux:</strong> Saat mengelola server berbasis Linux via terminal, administrator memakai <code>pwd</code> untuk mengecek lokasi direktori aktif, <code>mkdir backup</code> untuk membuat folder baru, <code>cp *.txt backup/</code> (memakai wildcard <code>*</code>) untuk menyalin semua file teks, dan <code>file -b data</code> untuk mengecek format file tanpa mencetak nama filenya.</li>
+          </ul>
+
+          <h3 class="sub-h">G. Poin Penting untuk Ujian</h3>
+          <div class="exam-box">
+            <ul>
+              <li>Hafalkan tahun rilis tonggak sejarah Windows: <strong>MS-DOS 1.0 (1981), Windows 1.0 (1985), Windows NT 3.1 (1993), Windows 95 (1995), Windows XP (2001), Windows 7 (2009), Windows 10 (2015)</strong>.</li>
+              <li>Ingat 3 komponen utama Microsoft Azure: <strong>Compute, Storage, dan Fabric</strong>.</li>
+              <li>Hafalkan 6 tanggung jawab Kernel Linux serta arti perintah CLI (<code>pwd, ls, cd, mkdir, cp, mv, rm, rmdir</code>) dan opsi perintah <code>file</code> (<code>-b, -f, -n</code>).</li>
+              <li>Kuasai tanggal rilis open-source Android (<strong>21 Oktober 2008</strong>), jenis lisensinya (<strong>Apache</strong>), mesin virtualnya (<strong>Dalvik Virtual Machine</strong>), 5 keunggulan Android bagi developer, dan urutan versi Android 1.5 (Cupcake) sampai 9.0 (Pie).</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-h">H. Referensi atau Ayat Penting</h3>
+          <p class="ref-muted">Tidak ada (bukan mata kuliah agama).</p>
+        </div>
+      </section>
+
+      <!-- ==================== BAGIAN II: KOMPILASI UJIAN ==================== -->
+      <div class="part2-banner">
+        <h2>BAGIAN KHUSUS PERSIAPAN UJIAN AKHIR (MSIM4201)</h2>
+        <p>Kompilasi glosarium, tabel komparasi, rumus/siklus penting, cheat sheet, dan prediksi prioritas latihan ujian.</p>
+      </div>
+
+      <!-- 1. Kumpulan Istilah Penting -->
+      <section class="sesi-card" id="khusus-1">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>1. KUMPULAN ISTILAH PENTING DARI SELURUH SESI</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Istilah Akademik</th>
+                  <th>Sesi</th>
+                  <th>Pengertian Singkat Sesuai Modul</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Resident Monitor</td><td>Sesi 1</td><td>Program sistem pada batch sederhana yang mengatur urutan eksekusi job secara otomatis.</td></tr>
+                <tr><td>Multiprogramming</td><td>Sesi 1 &amp; 3</td><td>Teknik memuat beberapa program di memori sekaligus; CPU berpindah saat proses menunggu I/O.</td></tr>
+                <tr><td>Time-Sharing</td><td>Sesi 1</td><td>Pembagian waktu CPU dalam interval sangat singkat agar banyak proses terasa berjalan interaktif bersamaan.</td></tr>
+                <tr><td>Sistem Monolithic</td><td>Sesi 2</td><td>Struktur SO di mana seluruh layanan berjalan dalam satu ruang kernel dengan operasi dual-mode.</td></tr>
+                <tr><td>Model Client-Server</td><td>Sesi 2</td><td>Struktur SO modern dengan kernel minimal (monitor mode) dan layanan SO sebagai server process (user mode).</td></tr>
+                <tr><td>Process Control Block (PCB)</td><td>Sesi 3</td><td>Struktur data representasi proses yang memuat state, program counter, register, jadwal, memori, dan I/O.</td></tr>
+                <tr><td>Program Counter</td><td>Sesi 3</td><td>Penunjuk alamat instruksi berikutnya yang akan dieksekusi oleh prosesor.</td></tr>
+                <tr><td>Thread</td><td>Sesi 3</td><td>Unit dasar penggunaan CPU (mini proses) yang berbagi code, data, files, namun punya register &amp; stack sendiri.</td></tr>
+                <tr><td>Critical Section</td><td>Sesi 4</td><td>Bagian kode program yang mengakses data/sumber daya bersama dan harus dieksekusi secara eksklusif.</td></tr>
+                <tr><td>Semaphore</td><td>Sesi 4</td><td>Variabel penanda sinkronisasi antar-proses yang menghindari mekanisme busy waiting.</td></tr>
+                <tr><td>Deadlock</td><td>Sesi 4</td><td>Kebuntuan permanen akibat dua atau lebih proses saling menunggu sumber daya tanpa batas waktu.</td></tr>
+                <tr><td>Starvation</td><td>Sesi 4</td><td>Kondisi proses tidak mendapatkan sumber daya atau giliran eksekusi dalam waktu sangat lama.</td></tr>
+                <tr><td>Cache Memory</td><td>Sesi 5</td><td>Memori semikonduktor berkecepatan tinggi sebagai buffer antara CPU dan memori utama.</td></tr>
+                <tr><td>Backing Store</td><td>Sesi 5</td><td>Disk cepat berkapasitas cukup besar untuk menampung memory image proses saat proses swap out.</td></tr>
+                <tr><td>Paging &amp; Frame</td><td>Sesi 5</td><td>Pemecahan memori fisik menjadi blok tetap (frame) dan memori logis menjadi blok tetap (page).</td></tr>
+                <tr><td>Demand Paging</td><td>Sesi 5</td><td>Teknik memori virtual yang memuat page ke memori fisik hanya saat benar-benar diperlukan.</td></tr>
+                <tr><td>Access Control List (ACL)</td><td>Sesi 6</td><td>Daftar kontrol akses yang merinci izin setiap pengguna terhadap suatu berkas.</td></tr>
+                <tr><td>Symbolic Name</td><td>Sesi 7</td><td>Penamaan berkas secara logis agar pengguna tidak merujuk langsung ke alamat perangkat fisik.</td></tr>
+                <tr><td>Kernel Linux</td><td>Sesi 8</td><td>Inti sistem operasi Linux yang menjembatani aplikasi pengguna dengan perangkat keras.</td></tr>
+                <tr><td>Dalvik Virtual Machine</td><td>Sesi 8</td><td>Mesin virtual pada Android yang menjalankan sebagian fitur bahasa Java secara efisien.</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
+      </section>
 
-        <!-- Primary Navigation Tabs (Desktop) -->
-        <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
-          <button data-tab="materi" class="nav-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-sm">
-            <span>📚</span> Materi Tuton 1–15
-          </button>
-          <button data-tab="ringkasan" class="nav-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-            <span>⚡</span> Cheat Sheet & Perbandingan
-          </button>
-          <button data-tab="flashcards" class="nav-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-            <span>🗂️</span> Flashcards Hafalan
-          </button>
-          <button data-tab="quiz" class="nav-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
-            <span>🎯</span> Latihan Pilgan (32 Soal)
-          </button>
-        </nav>
-
-        <!-- Right Controls: Progress Badge & Dark Mode Toggle -->
-        <div class="flex items-center gap-2 shrink-0">
-          <div id="headerScoreBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-            <span>Skor Pilgan:</span>
-            <span id="headerScoreText" class="font-mono font-bold">0/32</span>
-          </div>
-          <button id="themeToggleBtn" type="button" aria-label="Ganti Tema Terang/Gelap" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition shadow-sm">
-            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4" />
-              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-            </svg>
-            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-            </svg>
-          </button>
+      <!-- 2. Tabel Rangkuman Seluruh Sesi -->
+      <section class="sesi-card" id="khusus-2">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>2. TABEL RANGKUMAN SELURUH SESI (SESI 1 – SESI 8)</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
         </div>
-      </div>
+        <div class="sesi-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sesi</th>
+                  <th>Topik Utama</th>
+                  <th>Inti Pembahasan Modul</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Sesi 1</td><td>Pengenalan Sistem Operasi</td><td>Definisi SO, 4 komponen sistem komputer, 3 peran SO (Referee, Illusionist, Glue), evolusi Generasi 0–4 (Serial, Batch, Multiprogramming, Time-Sharing, Real-Time, Mobile).</td></tr>
+                <tr><td>Sesi 2</td><td>Komponen &amp; Struktur SO</td><td>8 komponen SO (Manajemen Proses, Memori Utama/Sekunder, I/O, File, Proteksi, Jaringan, Command-Interpreter), 5 struktur SO (Sederhana, Monolithic, Layered, Virtual Machine, Client-Server).</td></tr>
+                <tr><td>Sesi 3</td><td>Proses dan Thread</td><td>Definisi proses, 4 pemicu pembuatan &amp; 4 akhir proses, 5 state proses, isi PCB, proses independen vs cooperating, thread, keuntungan multithreading, 3 model pemetaan thread.</td></tr>
+                <tr><td>Sesi 4</td><td>Sinkronisasi &amp; Penjadwalan</td><td>3 syarat Critical Section (Mutual Exclusion, Progress, Bounded Waiting), Semaphore, Deadlock (4 syarat &amp; 3 penanganan) vs Starvation, masalah klasik, 5 kriteria &amp; 4 algoritma CPU scheduling.</td></tr>
+                <tr><td>Sesi 5</td><td>Manajemen Memori</td><td>Piramida hierarki memori, Cache Memory (5 elemen desain), Swapping (swap in/out ke backing store), Contiguous Allocation, Segmentation, Paging, Virtual Memory, Demand Paging.</td></tr>
+                <tr><td>Sesi 6</td><td>Manajemen File &amp; Storage</td><td>7 atribut berkas, 7 operasi berkas, 11 tipe ekstensi berkas, struktur berkas, Sequential vs Direct Access, tipe izin akses, struktur direktori, disk, SWAP, RAID, Cloud Storage.</td></tr>
+                <tr><td>Sesi 7</td><td>Manajemen File &amp; Direktori</td><td>3 manfaat, 6 fungsi, 6 sasaran manajemen file, 4 elemen arsitektur, 3 tipe file (Regular, Directory, Special), perbandingan izin akses Windows (6 izin) vs Linux (r, w, x).</td></tr>
+                <tr><td>Sesi 8</td><td>Windows, Linux, dan Android</td><td>Sejarah versi Windows (1981–2018), Microsoft Azure (Compute, Storage, Fabric), Kernel Linux (6 tugas) &amp; perintah CLI, Android (Lisensi Apache 21 Okt 2008, Dalvik VM, versi 1.0–9.0).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-      <!-- Mobile Horizontal Tab Bar -->
-      <div class="flex md:hidden overflow-x-auto gap-1.5 pb-2.5 pt-1 no-scrollbar">
-        <button data-tab="materi" class="nav-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white shadow-sm">
-          📚 Materi 1–15
-        </button>
-        <button data-tab="ringkasan" class="nav-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-          ⚡ Cheat Sheet
-        </button>
-        <button data-tab="flashcards" class="nav-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-          🗂️ Flashcards
-        </button>
-        <button data-tab="quiz" class="nav-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-          🎯 Pilgan (32)
-        </button>
-      </div>
-    </div>
-  </header>
+      <!-- 3. Definisi dan Teori Wajib Hafal -->
+      <section class="sesi-card" id="khusus-3">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>3. DEFINISI DAN TEORI YANG WAJIB DIHAFALKAN</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <ul>
+            <li><strong>Definisi Sistem Operasi:</strong> Sistem operasi adalah lapisan dari program aplikasi yang mengelola sumber daya komputer pengguna serta memediasi akses aplikasi ke perangkat keras yang mendasarinya.</li>
+            <li><strong>Definisi Proses dan Thread:</strong> Proses adalah program yang sedang dieksekusi oleh komputer; Thread adalah unit dasar penggunaan CPU (mini proses) di dalam sebuah proses.</li>
+            <li><strong>Tiga Syarat Solusi Critical Section:</strong> <em>Mutual Exclusion</em> (hanya 1 proses di critical section), <em>Progress</em> (pemilihan proses berikutnya tidak ditunda tanpa batas), dan <em>Bounded Waiting</em> (ada batas waktu tunggu masuk critical section).</li>
+            <li><strong>Empat Syarat Terjadinya Deadlock:</strong> <em>Mutual Exclusion</em>, <em>Hold and Wait</em>, <em>No Preemption</em>, dan <em>Circular Wait</em> (keempatnya harus terjadi bersamaan).</li>
+            <li><strong>Hukum Piramida Hierarki Memori:</strong> Semakin ke atas piramida = ukuran makin kecil, akses makin cepat, harga makin mahal. Semakin ke bawah = kapasitas makin besar, akses makin lambat, biaya makin murah.</li>
+            <li><strong>Definisi Berkas dan Manajemen File:</strong> Berkas adalah kumpulan data yang saling berhubungan dan diberi nama pada perangkat penyimpanan; Manajemen file &amp; direktori adalah metode dan struktur data SO dalam mengatur berkas dan folder di disk/partisi.</li>
+            <li><strong>Definisi Kernel Linux:</strong> Kernel adalah inti sistem operasi Linux yang menjembatani interaksi antara aplikasi Linux dan perangkat keras komputer.</li>
+          </ul>
+        </div>
+      </section>
 
-  <!-- MOBILE DRAWER FOR SESSION LIST -->
-  <div id="mobileDrawerOverlay" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden lg:hidden">
-    <div class="w-80 max-w-[85vw] h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-        <span class="font-bold text-sm text-slate-900 dark:text-white">Daftar Inisiasi Tuton (1–15)</span>
-        <button id="closeDrawerBtn" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
-      </div>
-      <div id="mobileSessionNavList" class="mt-3 flex-1 overflow-y-auto space-y-1 pr-1"></div>
-    </div>
+      <!-- 4. Tabel Perbandingan Konsep-Konsep yang Sering Tertukar -->
+      <section class="sesi-card" id="khusus-4">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>4. TABEL PERBANDINGAN KONSEP-KONSEP YANG SERING TERTUKAR</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Pasangan Konsep</th>
+                  <th>Konsep Pertama</th>
+                  <th>Konsep Kedua</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Multiprogramming vs Time-Sharing</td><td>Multiprogramming memaksimalkan utilisasi CPU dengan pindah tugas saat proses menunggu I/O.</td><td>Time-Sharing membagi waktu CPU dalam irisan sangat cepat agar pengguna bisa berinteraksi langsung.</td></tr>
+                <tr><td>Monolithic vs Client-Server</td><td>Monolithic menaruh seluruh layanan SO dalam satu ruang kernel besar (dual-mode).</td><td>Client-Server mengecilkan kernel (monitor mode) dan memindahkan layanan ke server process (user mode).</td></tr>
+                <tr><td>Proses vs Thread</td><td>Proses punya ruang alamat, code, data, dan files terpisah (lebih berat).</td><td>Thread berada di dalam proses, berbagi code/data/files, hanya punya register &amp; stack sendiri (lebih ringan).</td></tr>
+                <tr><td>Many-to-One vs One-to-One Thread</td><td>Many-to-One memetakan banyak user thread ke 1 kernel thread (1 blocking = semua berhenti).</td><td>One-to-One memetakan 1 user thread ke 1 kernel thread (mendukung eksekusi paralel di multicore).</td></tr>
+                <tr><td>Deadlock vs Starvation</td><td>Deadlock adalah kebuntuan saling kunci permanen (4 syarat terpenuhi).</td><td>Starvation adalah penundaan sangat lama karena terus kalah prioritas/giliran, bukan saling kunci melingkar.</td></tr>
+                <tr><td>Paging vs Segmentation</td><td>Paging memecah memori fisik menjadi blok tetap (frame) dari sudut pandang perangkat keras.</td><td>Segmentation membagi memori menjadi segmen bervariasi sesuai sudut pandang logis programmer.</td></tr>
+                <tr><td>Sequential vs Direct Access</td><td>Sequential Access membaca/menulis data secara urut dari awal.</td><td>Direct Access melompat langsung ke blok/rekaman data yang dituju.</td></tr>
+                <tr><td>Write File vs Write Direktori (Linux)</td><td>Write pada file memberi hak mengubah isi file tersebut.</td><td>Write pada direktori memberi hak menambah, menghapus, dan mengganti nama file di dalam direktori itu.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Tahapan dan Siklus Penting -->
+      <section class="sesi-card" id="khusus-5">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>5. TAHAPAN, SIKLUS, DAN MEKANISME PENTING DALAM MODUL</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <p>Meskipun modul MSIM4201 berfokus pada pemahaman konseptual tanpa rumus hitungan kompleks, mahasiswa wajib menguasai urutan alur dan tahapan berikut:</p>
+          <ul>
+            <li><strong>1. Siklus Hidup 5 Keadaan Proses:</strong> <code>New → (admitted) → Ready → (scheduler dispatch) → Running → (exit) → Terminated</code>. Jika terjadi interupsi: <code>Running → (interrupt) → Ready</code>. Jika butuh I/O: <code>Running → (I/O or event wait) → Waiting → (I/O or event completion) → Ready</code>.</li>
+            <li><strong>2. Alur Lapisan Struktur MS-DOS:</strong> <code>Program Aplikasi → Program Sistem Resident → MS-DOS Device Drivers → ROM BIOS Device Drivers</code> (atau aplikasi langsung mengakses ROM BIOS).</li>
+            <li><strong>3. Mekanisme Komunikasi Client-Server OS:</strong> <code>Client Process (User Mode)</code> mengirim pesan permintaan melalui <code>Kernel (Monitor Mode)</code> → diterima <code>Server Process (User Mode)</code> → diproses → jawaban dikirim kembali lewat Kernel ke Client Process.</li>
+            <li><strong>4. Mekanisme Swapping Memori:</strong> Memori Utama penuh → proses P1 dipindahkan ke Backing Store (<em>1. Swap Out</em>) → proses P2 dari Backing Store dimuat ke Memori Utama (<em>2. Swap In</em>).</li>
+            <li><strong>5. Mekanisme Demand Paging:</strong> Program meminta halaman (<em>page</em>) → jika belum ada di memori fisik, sistem hanya memuat halaman yang diperlukan saja dari penyimpanan ke frame memori fisik.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 6. Ringkasan Super Singkat -->
+      <section class="sesi-card" id="khusus-6">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>6. RINGKASAN SUPER SINGKAT MENJELANG UJIAN (CHEAT SHEET)</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <div class="exam-box">
+            <ul>
+              <li><strong>Sesi 1:</strong> SO = perantara Aplikasi &amp; Hardware. Peran: Referee, Illusionist, Glue. Evolusi: Serial → Batch (Resident Monitor) → Multiprogramming → Time-Sharing → Multiprocessing → Real-Time/Mobile.</li>
+              <li><strong>Sesi 2:</strong> 8 Komponen SO (Proses, Memori Utama, Memori Sekunder, I/O, File, Proteksi, Jaringan, Command-Interpreter). 5 Struktur: Sederhana (MS-DOS), Monolithic, Layered, Virtual Machine, Client-Server (kernel minimal).</li>
+              <li><strong>Sesi 3:</strong> Proses = program berjalan; dicatat di PCB (state, program counter, register, jadwal, memori, accounting, I/O). Thread = mini proses (berbagi code/data/files; punya register/stack sendiri). Model: Many-to-One, One-to-One, Many-to-Many.</li>
+              <li><strong>Sesi 4:</strong> Syarat Critical Section: Mutual Exclusion, Progress, Bounded Waiting. Solusi: Peterson, Lock, TestAndSet, Semaphore. Syarat Deadlock: Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait (UNIX mengabaikannya). CPU Scheduling: FCFS, SJF, Prioritas, Round Robin.</li>
+              <li><strong>Sesi 5:</strong> Piramida Memori: atas = kecil/cepat/mahal; bawah = besar/lambat/murah. Cache = buffer cepat (5 elemen). Swapping = swap out/in ke backing store. Contiguous: OS di alamat rendah, User di alamat tinggi. Paging = frame fisik; Demand Paging = muat page saat perlu.</li>
+              <li><strong>Sesi 6:</strong> 7 Atribut File (Name, Size, Type, Identifier, Location, Date/Time, Protection) &amp; 7 Operasi (Create, Open, Write, Read, Close, Delete, Rename). Akses: Sequential &amp; Direct. Kontrol: Password &amp; ACL.</li>
+              <li><strong>Sesi 7:</strong> Arsitektur File: Sistem Akses, Manajemen File, Ruang Penyimpanan, Integritas File. Tipe: Regular, Directory, Special. Windows = 6 izin (Full control s.d. Write); Linux = r, w, x (hapus/rename file butuh w di direktori; jalanin program butuh x).</li>
+              <li><strong>Sesi 8:</strong> Windows: MS-DOS 1981 → Win 1.0 1985 → NT 3.1 1993 → Win 10 2015; Azure = Compute, Storage, Fabric. Linux: Kernel (6 tugas) + CLI (pwd, ls, cd, mkdir, cp, mv, rm, rmdir, file -b/-f/-n). Android: Apache 21 Okt 2008, Java/Dalvik VM + XML, versi 1.5 Cupcake s.d. 9.0 Pie.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Prediksi Topik Prioritas -->
+      <section class="sesi-card" id="khusus-7">
+        <div class="sesi-header" onclick="toggleCard(this)">
+          <h2>7. PREDIKSI TOPIK PRIORITAS LATIHAN UJIAN</h2>
+          <span class="toggle-icon">Buka / Tutup</span>
+        </div>
+        <div class="sesi-body">
+          <p class="ref-muted">Catatan: Poin-poin berikut merupakan topik prioritas yang paling ditekankan dan berulang dalam materi pengayaan Sesi 1–8 sebagai bahan fokus latihan, bukan bocoran soal ujian sebenarnya.</p>
+          <ul>
+            <li><strong>Prioritas 1 (Sesi 1 &amp; 2):</strong> Membedakan peran Referee, Illusionist, dan Glue serta karakteristik Multiprogramming vs Time-Sharing.</li>
+            <li><strong>Prioritas 2 (Sesi 2):</strong> Membandingkan struktur Monolithic, Layered System, Virtual Machine, dan Client-Server (User Mode vs Monitor Mode).</li>
+            <li><strong>Prioritas 3 (Sesi 3):</strong> Menentukan transisi 5 keadaan proses (New, Ready, Running, Waiting, Terminated), fungsi komponen PCB (terutama Program Counter), serta perbedaan model thread Many-to-One vs One-to-One.</li>
+            <li><strong>Prioritas 4 (Sesi 4):</strong> Mengidentifikasi 3 syarat solusi Critical Section, 4 kondisi penyebab Deadlock, perbedaan Deadlock vs Starvation, serta karakteristik algoritma FCFS, SJF, dan Round Robin.</li>
+            <li><strong>Prioritas 5 (Sesi 5):</strong> Menganalisis hubungan kecepatan/kapasitas/harga pada Piramida Memori, mekanisme Swapping (backing store), serta perbedaan Paging, Segmentation, dan Demand Paging.</li>
+            <li><strong>Prioritas 6 (Sesi 6 &amp; 7):</strong> Mencocokkan ekstensi tipe berkas (Batch, Library, Object, System file), 7 atribut/operasi berkas, serta studi kasus izin Read/Write/Execute pada Windows dan Linux.</li>
+            <li><strong>Prioritas 7 (Sesi 8):</strong> Mengingat fungsi utama Kernel Linux, perintah dasar CLI Linux (terutama opsi perintah <code>file</code>), komponen Microsoft Azure, serta lisensi dan arsitektur Android (Dalvik VM).</li>
+          </ul>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- MAIN CONTAINER -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 1: MATERI & RANGKUMAN INTERAKTIF (SESI 1 - 15)                   -->
-    <!-- ===================================================================== -->
-    <section id="view-materi" class="view-section">
-      <!-- Hero Banner -->
-      <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 dark:from-slate-900 dark:via-blue-950/90 dark:to-slate-900 text-white p-5 sm:p-7 mb-6 border border-blue-900/40 shadow-sm">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-          <div class="space-y-2 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">
-              <span>Fakultas Sains & Teknologi (FST) • Program Studi Sistem Informasi</span>
-            </div>
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Rangkuman Lengkap Inisiasi Tuton 1 s.d. 15</h1>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Pelajari seluruh konsep inti, definisi pakar, simbol flowchart, sintaks Java, hingga contoh penelusuran kode program yang sering diujikan pada UAS STSI4102.
-            </p>
-          </div>
-          <!-- Quick Stats & CTA -->
-          <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
-            <div class="px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-center min-w-[90px]">
-              <div class="text-lg font-extrabold text-amber-400">15</div>
-              <div class="text-[11px] text-slate-300">Sesi Tuton</div>
-            </div>
-            <div class="px-4 py-3 rounded-xl bg-white/10 border border-white/10 text-center min-w-[90px]">
-              <div class="text-lg font-extrabold text-teal-300">24</div>
-              <div class="text-[11px] text-slate-300">Kartu Hafalan</div>
-            </div>
-            <button onclick="switchTab('quiz')" class="px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-md cursor-pointer">
-              Mulai Latihan Pilgan →
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Search & Filter Bar -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-6 shadow-xs">
-        <div class="flex flex-col md:flex-row gap-3">
-          <div class="relative flex-1">
-            <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <circle cx="11" cy="11" r="8" />
-                <path stroke-linecap="round" d="M21 21l-4.35-4.35" />
-              </svg>
-            </span>
-            <input id="searchMaterialInput" type="text" placeholder="Cari konsep, istilah, pakar, atau method (mis. Knuth, do..while, overloading, charAt, cbrt)..."
-              class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition" />
-            <button id="clearSearchBtn" type="button" class="hidden absolute inset-y-0 right-3 flex items-center text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-              Reset
-            </button>
-          </div>
-          <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-            <button data-cat="all" class="cat-filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white shrink-0 transition">
-              Semua (15)
-            </button>
-            <button data-cat="algo" class="cat-filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 shrink-0 transition">
-              Sesi 1–4: Algoritma
-            </button>
-            <button data-cat="javabase" class="cat-filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 shrink-0 transition">
-              Sesi 5–8: Dasar Java
-            </button>
-            <button data-cat="control" class="cat-filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 shrink-0 transition">
-              Sesi 9–12: Alur, Array, Method
-            </button>
-            <button data-cat="advanced" class="cat-filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 shrink-0 transition">
-              Sesi 13–15: Eksepsi & Class
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Layout: Sticky Sidebar (Desktop) + Session Cards -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Sidebar Navigation -->
-        <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-20 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-xs max-h-[calc(100vh-6rem)] overflow-y-auto">
-          <div class="flex items-center justify-between px-2 pb-2.5 mb-2 border-b border-slate-100 dark:border-slate-800">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Navigasi Sesi Tuton</span>
-            <span id="visibleSessionCount" class="text-xs font-semibold text-blue-600 dark:text-blue-400">15 Sesi</span>
-          </div>
-          <div id="desktopSessionNavList" class="space-y-1"></div>
-        </aside>
-
-        <!-- Main Session Content Feed -->
-        <div id="sessionsContainer" class="lg:col-span-8 xl:col-span-9 space-y-5"></div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 2: RINGKASAN KHUSUS UJIAN (CHEAT SHEET & TABEL PERBANDINGAN)      -->
-    <!-- ===================================================================== -->
-    <section id="view-ringkasan" class="view-section hidden space-y-6">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
-        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-1">⚡ Cheat Sheet Super Singkat Menjelang Ujian</h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">Intisari terpadat dari seluruh 15 sesi untuk dibaca cepat sebelum memasuki ruang ujian UT.</p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/50">
-            <h3 class="font-bold text-sm text-blue-900 dark:text-blue-300 mb-2">1. Algoritma, Flowchart & Pseudocode (Sesi 1–4)</h3>
-            <ul class="text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300 list-disc pl-4">
-              <li><strong>3 Alasan Algoritma:</strong> Efisiensi, Abstraksi, <em>Reusability</em>.</li>
-              <li><strong>5 Syarat Ketercapaian:</strong> <em>Input, Output, Definiteness, Finiteness, Effectiveness</em> + wajib ada <strong>stopping role</strong>.</li>
-              <li><strong>3 Struktur Dasar:</strong> Sekuensial (urut tanpa melompati baris), Seleksi (percabangan), Perulangan (iterasi).</li>
-              <li><strong>Simbol Flowchart:</strong> <em>Terminator</em> (mulai/selesai), <em>Preparation</em> (deklarasi variabel), <em>Data</em> (I/O), <em>Proses</em> (hitung), <em>Decision</em> (kondisi), <em>Connector</em> (sambung halaman), <em>Arrow</em> (arah), <em>Delay</em> (tunda).</li>
-              <li><strong>Pseudocode:</strong> Kalimat deklaratif tingkat tinggi untuk dibaca <strong>manusia</strong>, bukan kompilator.</li>
-            </ul>
-          </div>
-
-          <div class="p-4 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-800/50">
-            <h3 class="font-bold text-sm text-teal-900 dark:text-teal-300 mb-2">2. OOP, Struktur Program & Variabel Java (Sesi 5–8)</h3>
-            <ul class="text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300 list-disc pl-4">
-              <li><strong>OOP Java:</strong> <em>Object</em> punya <em>state</em> (variabel) & <em>behavior</em> (method). 6 Pilar: <em>Object, Class, Inheritance, Encapsulation, Abstraction, Polymorphism</em>.</li>
-              <li><strong>Aturan File Java:</strong> Maksimal 1 <code>class public</code> per file dan nama file <code>.java</code> <strong>wajib sama persis</strong> dengan nama <code>class public</code>.</li>
-              <li><strong>Interface:</strong> Hanya boleh berisi konstanta <code>static</code> dan method <code>abstract</code>.</li>
-              <li><strong>Tipe Data:</strong> 8 Primitif (<code>boolean, char, byte, short, int, long, float, double</code>) vs 3 Referensi (<code>Class, Array, Interface</code>).</li>
-              <li><strong>Variabel <code>static</code>:</strong> Dapat dipanggil langsung tanpa perlu membuat objek (<em>instance</em>).</li>
-            </ul>
-          </div>
-
-          <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50">
-            <h3 class="font-bold text-sm text-amber-900 dark:text-amber-300 mb-2">3. Perulangan, Percabangan, Array & Method (Sesi 9–12)</h3>
-            <ul class="text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300 list-disc pl-4">
-              <li><strong><code>do..while</code> vs <code>while</code>:</strong> <code>do..while</code> mengecek kondisi di akhir sehingga <strong>pasti jalan minimal 1 kali</strong>.</li>
-              <li><strong>Ternary Operator:</strong> <code>variabel = (kondisi) ? benar : salah;</code></li>
-              <li><strong>Array:</strong> Indeks selalu mulai dari <strong>0</strong> (indeks terakhir = <code>panjang - 1</code>). <em>Passing array</em> ke method mengubah isi <em>array</em> aslinya.</li>
-              <li><strong>Method Overloading:</strong> Beberapa method dengan <strong>nama sama</strong> dalam satu <em>class</em>, tetapi <strong>parameter wajib berbeda</strong> (jumlah atau tipe datanya).</li>
-            </ul>
-          </div>
-
-          <div class="p-4 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-800/50">
-            <h3 class="font-bold text-sm text-purple-900 dark:text-purple-300 mb-2">4. Eksepsi, String, StringBuffer & Math (Sesi 13–15)</h3>
-            <ul class="text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300 list-disc pl-4">
-              <li><strong>3 Error:</strong> <em>Compilation</em> (sintaksis, semantik, <em>cascading</em>), <em>Runtime</em> (crash saat jalan), <em>Logic</em> (jalan normal tapi output salah).</li>
-              <li><strong><code>finally</code> & <code>throw</code>:</strong> Blok <code>finally</code> <strong>selalu dijalankan</strong> baik terjadi error maupun tidak; <code>throw</code> untuk melempar error secara eksplisit.</li>
-              <li><strong><code>StringBuffer</code>:</strong> <code>replace(start, end, str)</code> & <code>delete(start, end)</code> memproses indeks <code>start</code> sampai <code>end - 1</code>.</li>
-              <li><strong><code>Math</code>:</strong> <code>sqrt()</code> akar kuadrat, <code>cbrt()</code> akar pangkat 3, <code>sin()</code> memakai satuan <strong>radian</strong> (<code>Math.toRadians()</code>).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tabel Perbandingan Konsep yang Sering Tertukar -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
-        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mb-1">⚖️ Tabel Perbandingan Konsep yang Sering Tertukar</h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">Gunakan tabel ini untuk membedakan konsep-konsep yang sering dijadikan pengecoh pada soal pilihan ganda UT.</p>
-
-        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr class="bg-slate-900 text-white dark:bg-slate-800">
-                <th class="p-3 font-bold">Pasangan Konsep</th>
-                <th class="p-3 font-bold">Konsep Pertama</th>
-                <th class="p-3 font-bold">Konsep Kedua</th>
-                <th class="p-3 font-bold">Kunci Pembeda Utama</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <td class="p-3 font-bold text-blue-700 dark:text-blue-400">Flowchart vs Pseudocode</td>
-                <td class="p-3">Diagram simbolik grafis (visual)</td>
-                <td class="p-3">Teks deskriptif kalimat deklaratif</td>
-                <td class="p-3">Flowchart memakai simbol standar; pseudocode memakai bahasa manusia (bukan kompilator).</td>
-              </tr>
-              <tr class="bg-slate-50/60 dark:bg-slate-900/40 hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <td class="p-3 font-bold text-blue-700 dark:text-blue-400">Preparation vs Proses</td>
-                <td class="p-3">Simbol deklarasi / inisiasi variabel</td>
-                <td class="p-3">Simbol operasi pengolahan / hitung</td>
-                <td class="p-3"><code>Preparation</code> hanya mengenalkan variabel (<code>var a, b</code>); <code>Proses</code> menghitung nilai (<code>a = b + 1</code>).</td>
-              </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <td class="p-3 font-bold text-blue-700 dark:text-blue-400">class vs interface</td>
-                <td class="p-3">Template objek lengkap (atribut & method)</td>
-                <td class="p-3">Kontrak berisi konstanta <code>static</code> & method <code>abstract</code></td>
-                <td class="p-3"><code>interface</code> tidak memiliki isi implementasi method biasa.</td>
-              </tr>
-              <tr class="bg-slate-50/60 dark:bg-slate-900/40 hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <td class="p-3 font-bold text-blue-700 dark:text-blue-400">Variabel Instance vs Static</td>
-                <td class="p-3">Milik masing-masing objek (<em>instance</em>)</td>
-                <td class="p-3">Milik <em>class</em> secara keseluruhan</td>
-                <td class="p-3">Variabel <code>static</code> bisa diakses langsung tanpa membuat objek terlebih dahulu.</td>
-              </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <td class="p-3 font-bold text-blue-700 dark:text-blue-400">while vs do..while</td>
-                <td class="p-3">Cek kondisi di awal sebelum blok jalan</td>
-                <td class="p-3">Cek kondisi di akhir setelah blok jalan</td>
-                <td class="p-3"><code>do..while</code> <strong>pasti menjalankan blok minimal 1 kali</strong> meski kondisi bernilai <code>false</code>.</td>
-              </tr>
-              <tr class="bg-slate-50/60 dark:bg-slate-900/40 hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <td class="p-3 font-bold text-blue-700 dark:text-blue-400">Compilation vs Runtime vs Logic Error</td>
-                <td class="p-3"><em>Compilation:</em> gagal saat <code>javac</code><br/><em>Runtime:</em> crash saat program jalan</td>
-                <td class="p-3"><em>Logic Error:</em> lolos kompilasi & jalan normal tanpa crash</td>
-                <td class="p-3">Pada <em>Logic Error</em>, program berjalan sampai selesai tetapi hasil output tidak sesuai logika.</td>
-              </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <td class="p-3 font-bold text-blue-700 dark:text-blue-400">Sintaksis vs Semantik vs Cascading</td>
-                <td class="p-3"><em>Sintaksis:</em> salah aturan ketik (kurang <code>;</code>)<br/><em>Semantik:</em> salah logika kompilator</td>
-                <td class="p-3"><em>Cascading:</em> pesan error berantai di lokasi yang bukan sumber salah</td>
-                <td class="p-3">Salah ketik <code>fo</code> (seharusnya <code>for</code>) yang memicu 4 error berantai adalah contoh <em>Cascading Error</em>.</td>
-              </tr>
-              <tr class="bg-slate-50/60 dark:bg-slate-900/40 hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <td class="p-3 font-bold text-blue-700 dark:text-blue-400">String vs StringBuffer</td>
-                <td class="p-3">Deretan karakter tetap (<em>immutable</em>)</td>
-                <td class="p-3">Buffer karakter yang dapat diubah langsung</td>
-                <td class="p-3"><code>StringBuffer</code> mendukung <code>append, insert, replace, delete, reverse</code> secara langsung.</td>
-              </tr>
-              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                <td class="p-3 font-bold text-blue-700 dark:text-blue-400">Math.sqrt() vs Math.cbrt()</td>
-                <td class="p-3">Akar kuadrat (pangkat 2)</td>
-                <td class="p-3">Akar kubik (pangkat 3)</td>
-                <td class="p-3"><code>Math.sqrt(25)</code> = <code>5.0</code>; <code>Math.cbrt(125)</code> = <code>5.0</code> dan <code>Math.cbrt(-27)</code> = <code>-3.0</code>.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Prediksi Topik Prioritas Latihan -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">🎯 Topik Prioritas Latihan (Berdasarkan Penekanan Modul)</h2>
-          <span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-semibold">Fokus Belajar</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
-          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40">
-            <span class="font-bold text-blue-600 dark:text-blue-400 block mb-1">Prioritas 1: Penelusuran Output Kode</span>
-            Menebak keluaran potongan program Java: <code>if..else if</code>, <code>switch..case</code>, perulangan <code>for/while/do..while</code>, dan operator ternary.
-          </div>
-          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40">
-            <span class="font-bold text-blue-600 dark:text-blue-400 block mb-1">Prioritas 2: Indeks Array & Overloading</span>
-            Menghitung indeks baris/kolom <code>array2D[i][j]</code>, efek <em>passing array</em> ke method, dan identifikasi parameter <em>Method Overloading</em>.
-          </div>
-          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40">
-            <span class="font-bold text-blue-600 dark:text-blue-400 block mb-1">Prioritas 3: Manipulasi StringBuffer & Math</span>
-            Menghitung posisi indeks <code>insert</code>, <code>replace</code>, <code>delete</code>, <code>charAt</code>, serta nilai kembalian <code>round</code>, <code>sqrt</code>, <code>cbrt</code>, dan <code>abs</code>.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 3: FLASHCARDS HAFALAN INTERAKTIF                                 -->
-    <!-- ===================================================================== -->
-    <section id="view-flashcards" class="view-section hidden">
-      <div class="max-w-3xl mx-auto">
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">🗂️ Kartu Hafalan Interaktif (Flashcards)</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Klik kartu untuk membalik dan melihat definisi/penjelasannya.</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <select id="flashcardCategorySelect" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold focus:outline-none">
-                <option value="all">Semua Topik (24 Kartu)</option>
-                <option value="algo">Sesi 1–4: Algoritma & Flowchart</option>
-                <option value="java">Sesi 5–10: Java OOP & Kontrol</option>
-                <option value="adv">Sesi 11–15: Array, Method & Class</option>
-              </select>
-              <button id="shuffleFlashcardBtn" type="button" class="px-3 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-semibold hover:bg-blue-100 transition">
-                🔀 Acak
-              </button>
-            </div>
-          </div>
-
-          <!-- Progress Counter -->
-          <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
-            <span id="flashcardCounterText">Kartu 1 dari 24</span>
-            <span id="flashcardTagBadge" class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Sesi 1</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden mb-5">
-            <div id="flashcardProgressBar" class="h-full bg-blue-600 transition-all duration-300" style="width: 4.16%;"></div>
-          </div>
-
-          <!-- 3D Flip Card -->
-          <div id="flashcardContainer" class="perspective-1000 w-full h-64 sm:h-72 cursor-pointer select-none mb-5" onclick="flipFlashcard()">
-            <div id="flashcardInner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
-              <!-- Front -->
-              <div class="absolute inset-0 backface-hidden rounded-2xl bg-gradient-to-br from-blue-700 via-blue-800 to-slate-900 text-white p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-md border border-blue-500/30">
-                <span class="text-[11px] uppercase tracking-widest text-blue-200 font-semibold mb-3">Istilah / Konsep (Klik untuk Balik)</span>
-                <h3 id="flashcardFrontText" class="text-xl sm:text-2xl font-extrabold leading-snug">Algoritma (Menurut Donald E. Knuth)</h3>
-                <span class="mt-5 inline-flex items-center gap-1.5 text-xs text-blue-200/80 bg-white/10 px-3 py-1 rounded-full">
-                  🔄 Ketuk kartu untuk melihat jawaban
-                </span>
-              </div>
-              <!-- Back -->
-              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-md border-2 border-teal-500">
-                <span class="text-[11px] uppercase tracking-widest text-teal-600 dark:text-teal-400 font-bold mb-2">Definisi / Penjelasan Modul</span>
-                <p id="flashcardBackText" class="text-sm sm:text-base font-medium leading-relaxed max-w-xl">
-                  Deskripsi dari suatu prosedur yang berakhir dengan sebuah output.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card Navigation Controls -->
-          <div class="flex items-center justify-between gap-3">
-            <button id="prevFlashcardBtn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold text-xs sm:text-sm transition">
-              ← Sebelumnya
-            </button>
-            <button type="button" onclick="flipFlashcard()" class="py-3 px-5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs sm:text-sm transition shadow-xs">
-              🔄 Balik Kartu
-            </button>
-            <button id="nextFlashcardBtn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm transition shadow-xs">
-              Berikutnya →
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 4: LATIHAN SOAL PILIHAN GANDA (PILGAN) INTERAKTIF                -->
-    <!-- ===================================================================== -->
-    <section id="view-quiz" class="view-section hidden">
-      <div class="max-w-4xl mx-auto space-y-5">
-
-        <!-- Quiz Dashboard / Controls -->
-        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-            <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">🎯 Simulasi Latihan Soal Pilihan Ganda (Pilgan) UAS</h2>
-              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pilih jawaban A, B, C, atau D untuk mendapatkan koreksi instan & pembahasan lengkap sesuai modul Tuton 1–15.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button id="shuffleQuizBtn" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-semibold hover:bg-blue-100 transition">
-                🔀 Acak Urutan Soal
-              </button>
-              <button id="resetQuizBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-semibold hover:bg-rose-100 transition">
-                ↺ Reset Jawaban
-              </button>
-            </div>
-          </div>
-
-          <!-- Topic Filter & Live Score Bar -->
-          <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
-              <button data-qcat="all" class="quiz-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white shrink-0 transition">
-                Semua Topik (32)
-              </button>
-              <button data-qcat="algo" class="quiz-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0 transition">
-                Tuton 1–4: Algoritma
-              </button>
-              <button data-qcat="javabase" class="quiz-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0 transition">
-                Tuton 5–8: Java & Operator
-              </button>
-              <button data-qcat="control" class="quiz-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0 transition">
-                Tuton 9–12: Alur, Array, Method
-              </button>
-              <button data-qcat="advanced" class="quiz-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0 transition">
-                Tuton 13–15: Eksepsi & Class
-              </button>
-            </div>
-
-            <!-- Live Score Summary -->
-            <div class="flex items-center gap-3 text-xs font-bold shrink-0">
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Benar: <span id="statCorrect">0</span></span>
-              <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">Salah: <span id="statWrong">0</span></span>
-              <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Nilai: <span id="statGrade">0</span>%</span>
-            </div>
-          </div>
-
-          <!-- Progress Bar -->
-          <div class="mt-3">
-            <div class="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 mb-1">
-              <span>Progres Pengerjaan</span>
-              <span id="quizProgressLabel">0 dari 32 soal terjawab</span>
-            </div>
-            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-              <div id="quizProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-teal-500 transition-all duration-300" style="width: 0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Final Result Banner (Appears when all filtered questions answered) -->
-        <div id="quizCompletionBanner" class="hidden rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-5 sm:p-6 shadow-md">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 class="text-lg font-extrabold">🎉 Selamat! Seluruh Soal pada Kategori Ini Telah Dijawab</h3>
-              <p id="quizCompletionMessage" class="text-sm text-emerald-100 mt-1">Skor akhir Anda tercatat. Anda dapat mengulang latihan atau mencoba kategori topik lainnya.</p>
-            </div>
-            <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-white text-emerald-800 font-bold text-xs sm:text-sm hover:bg-emerald-50 transition shrink-0 shadow-xs">
-              Ulangi Latihan
-            </button>
-          </div>
-        </div>
-
-        <!-- Questions List Container -->
-        <div id="quizQuestionsContainer" class="space-y-4"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 py-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-      <p><strong>STSI4102 — Algoritma dan Pemrograman</strong> • Sumber Materi: Inisiasi Tuton 1 s.d. 15 Universitas Terbuka</p>
-      <p>Dirancang untuk memudahkan persiapan UAS Mahasiswa Sistem Informasi UT</p>
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT DATA & INTERACTIVE ENGINE                                  -->
-  <!-- ===================================================================== -->
   <script>
-    // =========================================================================
-    // 1. DATA MATERI INISIASI TUTON 1 - 15 (LENGKAP & TERSTRUKTUR)
-    // =========================================================================
-    const SESSIONS_DATA = [
-      {
-        id: 1,
-        cat: 'algo',
-        badge: 'Sesi 1 • Dasar Konsep',
-        title: 'Pengantar Algoritma dan Pemrograman Komputer',
-        concept: 'Algoritma adalah suatu upaya dengan urutan operasi yang disusun secara logis dan sistematis untuk menyelesaikan suatu masalah guna menghasilkan suatu output tertentu. Algoritma menjadi keterampilan fundamental sebelum menulis kode program.',
-        points: [
-          '<strong>3 Alasan Menggunakan Algoritma:</strong> (1) <em>Efisiensi</em> waktu penyelesaian masalah, (2) <em>Abstraksi</em> mengurai masalah rumit menjadi langkah sederhana, dan (3) <em>Reusability</em> bersifat independen tidak terikat satu bahasa pemrograman.',
-          '<strong>Program, Bahasa Pemrograman & Programmer:</strong> Program adalah satu set instruksi berkode yang dimengerti komputer; Bahasa Pemrograman adalah bahasa formal sekumpulan instruksi; Programmer adalah pembuat aplikasi/perangkat lunak.',
-          '<strong>Ciri-ciri Algoritma:</strong> Memiliki input & output, memiliki proses, berpola & logis, memiliki instruksi jelas, serta memiliki <strong>stopping role</strong> (titik berhenti).',
-          '<strong>5 Syarat Ketercapaian Algoritma:</strong> <em>Input</em>, <em>Output</em>, <em>Definiteness</em> (kejelasan/tidak ambigu), <em>Finiteness</em> (keterbatasan langkah/berakhir), dan <em>Effectiveness</em> (efektivitas tiap langkah).'
-        ],
-        experts: [
-          '<strong>Al-Khawarizmi:</strong> Metode khusus untuk menyelesaikan suatu masalah.',
-          '<strong>Donald E. Knuth & David Bolton:</strong> Deskripsi dari suatu prosedur yang berakhir dengan sebuah output.',
-          '<strong>Stone dan Knuth:</strong> Seperangkat aturan tepat yang mendefinisikan urutan operasi agar setiap aturan efektif, jelas, dan berakhir dalam waktu terbatas.',
-          '<strong>Andrey Andreyevich Markov:</strong> Keputusan tepat yang mendefinisikan proses komputasi dari data awal hingga hasil yang diinginkan.'
-        ],
-        code: null,
-        examTip: 'Hafalkan definisi 5 pakar, 3 alasan (efisiensi, abstraksi, reusability), 5 syarat ketercapaian algoritma, serta ciri wajib stopping role.'
-      },
-      {
-        id: 2,
-        cat: 'algo',
-        badge: 'Sesi 2 • Alur Kontrol',
-        title: 'Struktur Dasar Algoritma',
-        concept: 'Seluruh algoritma pemrograman disusun dari kombinasi tiga struktur dasar pengendali alur eksekusi instruksi: Sekuensial (berurutan), Seleksi (percabangan), dan Perulangan (iterasi).',
-        points: [
-          '<strong>Struktur Sekuensial:</strong> Instruksi dikerjakan berurutan dari baris pertama hingga baris terakhir tanpa melompati satu langkah perintah pun.',
-          '<strong>Struktur Seleksi (Percabangan):</strong> Digunakan ketika algoritma memiliki dua atau lebih alternatif penyelesaian keputusan berdasarkan kondisi logika (misalnya <code>if usia > 17</code>).',
-          '<strong>Struktur Perulangan (Iterasi):</strong> Mengeksekusi langkah atau blok instruksi secara berulang-ulang selama kondisi tertentu terpenuhi hingga mencapai tujuan/batas berhenti.'
-        ],
-        experts: null,
-        code: `// Contoh Pseudocode Struktur Dasar (Modul Sesi 2)
-// 1. Sekuensial: A <- 529, B <- 256, Sum <- A + B, Cetak Sum
-// 2. Seleksi:
-if usia > 17 then
-    cetak "Anda boleh menonton"
-else
-    cetak "Anda tidak boleh menonton"`,
-        examTip: 'Pahami kata kunci pembeda: Sekuensial = tidak melompati langkah; Seleksi = dua atau lebih alternatif keputusan; Perulangan = eksekusi berulang hingga batas berhenti.'
-      },
-      {
-        id: 3,
-        cat: 'algo',
-        badge: 'Sesi 3 • Visualisasi',
-        title: 'Representasi Algoritma: Flowchart',
-        concept: 'Flowchart (diagram alir) adalah diagram grafis atau simbolik yang mewakili suatu algoritma atau proses tertentu menggunakan simbol standar yang dihubungkan garis berpanah.',
-        points: [
-          '<strong>Contoh Kasus & Rumus Modul:</strong> Menghitung kecepatan (<code>v = s / t</code>) dan percepatan (<code>a = v / t</code>) dari jarak (<code>s</code>) dan waktu (<code>t</code>).',
-          '<strong>8 Simbol Utama Flowchart:</strong> (1) <em>Terminator</em>: awal/akhir proses; (2) <em>Preparation</em>: deklarasi/inisiasi variabel; (3) <em>Data</em>: input atau output data; (4) <em>Proses</em>: operasi pengolahan/perhitungan; (5) <em>Decision</em>: percabangan keputusan; (6) <em>Connector</em>: penghubung aliran antarhalaman; (7) <em>Arrow</em>: arah aliran langkah; (8) <em>Delay</em>: penundaan/waktu tunggu proses.',
-          '<strong>2 Pedoman Dasar:</strong> Semua persyaratan dicantumkan dalam urutan logis, serta diagram alur harus rapi, jelas, dan tidak menimbulkan ambiguitas.'
-        ],
-        experts: null,
-        code: `[Terminator: Mulai] -> [Preparation: var v, a, s, t] -> [Data: Input s, t]
--> [Proses: v = s / t; a = v / t] -> [Data: Output v, a] -> [Terminator: Selesai]`,
-        examTip: 'Jangan tertukar antara simbol Preparation (deklarasi variabel) dengan Proses (operasi perhitungan), serta Connector (sambung halaman).'
-      },
-      {
-        id: 4,
-        cat: 'algo',
-        badge: 'Sesi 4 • Kode Semu',
-        title: 'Representasi Algoritma: Pseudocode',
-        concept: 'Pseudocode adalah deskripsi tingkat tinggi yang singkat dan ringkas yang ditulis untuk dibaca oleh manusia, bukan untuk dibaca langsung oleh mesin atau kompilator.',
-        points: [
-          '<strong>Kalimat Deklaratif:</strong> Menggunakan kata/kalimat yang mudah dipahami programmer tanpa terikat sintaks baku bahasa pemrograman tertentu.',
-          '<strong>Kebebasan Bahasa:</strong> Boleh ditulis dalam bahasa Inggris, bahasa Indonesia, atau campuran (misalnya <code>if/jika</code>, <code>count/hitung</code>, <code>tambahkan</code>) asalkan konsisten dan jelas.',
-          '<strong>Struktur Umum:</strong> Memuat bagian judul program, deklarasi variabel beserta tipe datanya, dan langkah-langkah logis penyelesaian.'
-        ],
-        experts: null,
-        code: `Program Cek_Bilangan_Ganjil
-Deklarasi:
-    bilangan : integer
-Algoritma:
-    Input bilangan
-    Jika (bilangan mod 2 != 0) maka cetak "Bilangan Ganjil"
-    Selesai`,
-        examTip: 'Kata kunci utama soal ujian: Pseudocode ditulis untuk dibaca MANUSIA dan BUKAN untuk dikompilasi oleh mesin/kompilator.'
-      },
-      {
-        id: 5,
-        cat: 'javabase',
-        badge: 'Sesi 5 • Konsep OOP',
-        title: 'Bahasa Pemrograman Java: Pengantar & Konsep Dasar OOP',
-        concept: 'Java adalah bahasa pemrograman berorientasi objek (Object-Oriented Programming / OOP) di mana program dibangun dari objek-objek yang memiliki keadaan (state) dan perilaku (behavior).',
-        points: [
-          '<strong>Lini Masa Rilis Java:</strong> JDK Beta (1995), JDK 1.0 (1996), JDK 1.1 (1997), J2SE 1.2 (1998), J2SE 1.3 (2000), J2SE 1.4 (2002), J2SE 5.0 (2004), Java SE 6 (2006), Java SE 7 (2011), Java SE 8 (2014), Java SE 9 (2017), Java SE 10 (2018).',
-          '<strong>6 Pilar/Basis OOP Java:</strong> <em>Object</em>, <em>Class</em>, <em>Inheritance</em> (pewarisan), <em>Encapsulation</em> (enkapsulasi), <em>Abstraction</em> (abstraksi), dan <em>Polymorphism</em> (polimorfisme).',
-          '<strong>Object (Objek):</strong> Bundel perangkat lunak yang memiliki <strong>state</strong> (disimpan dalam variabel/atribut, mis. warna, kecepatan) dan <strong>behavior</strong> (disimpan dalam method, mis. tambah kecepatan, pindah gigi).',
-          '<strong>Class (Kelas):</strong> Cetakan/definisi yang membungkus atribut dan method pembentuk objek.'
-        ],
-        experts: null,
-        code: null,
-        examTip: 'Ingat pasangan OOP: State = Variabel/Atribut; Behavior = Method; Class = Cetakan objek.'
-      },
-      {
-        id: 6,
-        cat: 'javabase',
-        badge: 'Sesi 6 • Anatomi Kode',
-        title: 'Bahasa Pemrograman Java: Struktur Program Java',
-        concept: 'Program Java tersusun atas komentar dokumentasi, deklarasi package, pemanggilan import, pendefinisian interface, serta definisi class beserta aturan hak akses dan penamaan file.',
-        points: [
-          '<strong>3 Jenis Komentar:</strong> (1) <code>/* ... */</code> komentar multi-baris, (2) <code>/** ... */</code> komentar dokumentasi Javadoc, dan (3) <code>//</code> komentar satu baris.',
-          '<strong>Statemen <code>package</code> & 3 Syaratnya:</strong> Pengelompokan class/interface dalam folder berdasarkan kemiripan fungsi. Syarat: (1) pendeklarasian & nama paket, (2) struktur/nama folder sesuai nama paket, (3) kompilasi class sesuai nama paket.',
-          '<strong>Statemen <code>import</code> & <code>interface</code>:</strong> <code>import</code> merujuk class dari paket lain. <code>interface</code> mirip class tetapi <strong>hanya memiliki konstanta <code>static</code> dan method <code>abstract</code></strong>.',
-          '<strong>Aturan File & <code>class public</code>:</strong> Satu file Java boleh punya banyak class non-public, tetapi <strong>maksimal 1 <code>class public</code></strong> dan nama file <code>.java</code> <strong>wajib sama persis</strong> dengan nama <code>class public</code>.'
-        ],
-        experts: null,
-        code: `package paketSepeda; // Baris pertama jika menggunakan package
-import java.util.Scanner;
-
-public class Sepeda { // Wajib disimpan dengan nama Sepeda.java
-    // Atribut & method
-}`,
-        examTip: 'Hafalkan aturan penamaan file Java untuk class public dan isi yang diperbolehkan di dalam interface (konstanta static & method abstract).'
-      },
-      {
-        id: 7,
-        cat: 'javabase',
-        badge: 'Sesi 7 • Memori & Data',
-        title: 'Tipe Data dan Variabel pada Java',
-        concept: 'Tipe data menentukan jenis nilai yang disimpan, sedangkan variabel adalah lokasi memori bernama untuk menampung nilai sementara selama program berjalan.',
-        points: [
-          '<strong>8 Tipe Data Primitif:</strong> <code>boolean</code> (true/false), <code>char</code> (karakter tunggal), bilangan bulat (<code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>), dan bilangan pecahan (<code>float</code>, <code>double</code>).',
-          '<strong>3 Tipe Data Referensi:</strong> Memegang alamat referensi dari sebuah objek, yaitu <strong>Class</strong>, <strong>Array</strong>, dan <strong>Interface</strong>.',
-          '<strong>3 Jenis Variabel Java:</strong> (1) <em>Variabel Lokal</em> (di dalam method/blok, hanya hidup di blok itu), (2) <em>Variabel Instance</em> (di dalam class, di luar method, milik tiap objek), dan (3) <em>Variabel Static</em> (memakai keyword <code>static</code>, dapat diakses langsung tanpa membuat objek).'
-        ],
-        experts: null,
-        code: `public class ContohVariabel {
-    static int jumlahTotal = 100; // Variabel static (bisa diakses tanpa objek)
-    int nilaiInstance = 50;       // Variabel instance (milik objek)
-
-    public static void main(String[] args) {
-        boolean cek = (7 > 10);   // Variabel lokal bertipe boolean -> false
-        System.out.println(jumlahTotal + " | " + cek);
+    function toggleCard(headerEl) {
+      headerEl.parentElement.classList.toggle('collapsed');
     }
-}`,
-        examTip: 'Bedakan 8 tipe primitif vs 3 tipe referensi (Class, Array, Interface), serta keunggulan variabel static yang bisa dipanggil tanpa membuat objek.'
-      },
-      {
-        id: 8,
-        cat: 'javabase',
-        badge: 'Sesi 8 • Ekspresi',
-        title: 'Operator pada Java',
-        concept: 'Operator adalah simbol khusus yang memerintahkan komputer melakukan operasi terhadap satu atau lebih operand untuk membentuk suatu ekspresi.',
-        points: [
-          '<strong>Operator Aritmetika:</strong> Penjumlahan (<code>+</code>), pengurangan (<code>-</code>), perkalian (<code>*</code>), pembagian (<code>/</code>), dan modulus/sisa bagi (<code>%</code>).',
-          '<strong>Operator Unary:</strong> Hanya butuh satu operand: <code>+</code>, <code>-</code>, increment (<code>++</code>), decrement (<code>--</code>), dan negasi logika (<code>!</code>).',
-          '<strong>Operator Penugasan:</strong> Menyimpan/memperbarui nilai variabel: <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>.',
-          '<strong>Operator Relasional & Logika:</strong> Relasional (<code>==, !=, >, <, >=, <=</code>) dan Logika (<code>&&, ||</code>) selalu menghasilkan nilai bertipe <code>boolean</code>.',
-          '<strong>Operator Ternary (<code>? :</code>):</strong> Bentuk singkat <code>if-else</code> dalam satu baris.'
-        ],
-        experts: null,
-        code: `int a = 15;
-// Bentuk singkat if-else menggunakan Operator Ternary:
-String hasil = (a < 10) ? "a kurang dari 10" : "a lebih besar atau sama dengan 10";`,
-        examTip: 'Operator relasional dan logika selalu mengembalikan tipe boolean. Latih konversi struktur if-else menjadi operator ternary (? :).'
-      },
-      {
-        id: 9,
-        cat: 'control',
-        badge: 'Sesi 9 • Iterasi',
-        title: 'Perulangan pada Java (while, for, do..while)',
-        concept: 'Perulangan (looping) mengeksekusi blok instruksi secara berulang selama kondisi pengendali bernilai true.',
-        points: [
-          '<strong>Perulangan <code>while</code>:</strong> Memeriksa kondisi di awal sebelum masuk ke badan perulangan. Jika kondisi awal sudah <code>false</code>, blok kode dijalankan 0 kali.',
-          '<strong>Perulangan <code>for</code>:</strong> Menggabungkan 3 komponen dalam satu baris kepala: <code>for (inisialisasi; kondisi; increment/decrement)</code>.',
-          '<strong>Perulangan <code>do..while</code>:</strong> Mengeksekusi blok kode terlebih dahulu baru memeriksa kondisi di akhir, sehingga <strong>pasti berjalan minimal 1 kali</strong> meskipun kondisi bernilai <code>false</code>.'
-        ],
-        experts: null,
-        code: `int x = 10;
-do {
-    System.out.println("Nilai x: " + x); // Tetap dicetak 1 kali meski x < 5 bernilai false!
-    x++;
-} while (x < 5);`,
-        examTip: 'Pertanyaan klasik ujian: perulangan mana yang pasti dieksekusi minimal satu kali meskipun syarat kondisinya salah? Jawabannya: do..while.'
-      },
-      {
-        id: 10,
-        cat: 'control',
-        badge: 'Sesi 10 • Percabangan',
-        title: 'Kondisi / Pengambilan Keputusan (if & switch..case)',
-        concept: 'Pernyataan kondisi memilih jalur eksekusi blok kode berdasarkan hasil evaluasi ekspresi boolean atau kecocokan nilai diskrit.',
-        points: [
-          '<strong><code>if</code> Sederhana:</strong> Menjalankan blok pernyataan hanya jika kondisi bernilai <code>true</code>.',
-          '<strong><code>if..else</code>:</strong> Menyediakan blok cadangan <code>else</code> apabila kondisi <code>if</code> bernilai <code>false</code>.',
-          '<strong><code>if..else if..else</code>:</strong> Menguji banyak alternatif kondisi rentang secara berurutan dari atas ke bawah.',
-          '<strong><code>switch..case</code>:</strong> Percabangan multi-arah berdasarkan kecocokan nilai tetap; memakai <code>break</code> untuk menghentikan alur agar tidak jatuh ke case berikutnya, dan <code>default</code> jika tidak ada yang cocok.'
-        ],
-        experts: null,
-        code: `int waktu = 22;
-if (waktu < 10) {
-    System.out.println("Pagi.");
-} else if (waktu < 20) {
-    System.out.println("Siang.");
-} else {
-    System.out.println("Malam"); // Output: Malam
-}`,
-        examTip: 'Perhatikan peran break pada switch..case: jika break dihilangkan pada case yang cocok, eksekusi akan terus berlanjut (fall-through) ke case di bawahnya.'
-      },
-      {
-        id: 11,
-        cat: 'control',
-        badge: 'Sesi 11 • Struktur Data',
-        title: 'Array pada Java (1D, Multidimensi, Passing Array)',
-        concept: 'Array adalah objek pada Java yang dialokasikan secara dinamis untuk menyimpan sekumpulan elemen bertipe data sama dengan indeks yang dimulai dari 0.',
-        points: [
-          '<strong>Aturan Indeks Array:</strong> Selalu dimulai dari <strong>0</strong>. Jika panjang array adalah <code>N</code>, maka indeks elemen terakhir adalah <code>N - 1</code>.',
-          '<strong>Array 1 Dimensi:</strong> Satu barisan indeks linear, mis. <code>String[] cars = {"Volvo", "BMW", "Ford", "Mazda"};</code>.',
-          '<strong>Array Multidimensi (2D):</strong> Array berbentuk baris dan kolom (<code>int array2D[][]</code>) yang diakses menggunakan perulangan bersarang (<em>nested loop</em>) <code>array2D[i][j]</code>.',
-          '<strong>Passing Array ke Method:</strong> Melewatkan referensi array ke parameter method. Perubahan elemen di dalam method akan <strong>langsung mengubah isi array aslinya</strong>.'
-        ],
-        experts: null,
-        code: `public static void ubah(int y[]) {
-    y[0] = 100; // Mengubah elemen pertama array asli
-}
-public static void main(String[] args) {
-    int[] x = {10, 20, 30};
-    ubah(x);
-    System.out.println(x[0]); // Output: 100 (bukan 10!)
-}`,
-        examTip: 'Waspadai indeks array mulai dari 0 dan ingat bahwa passing array ke method mengirimkan referensi objek sehingga perubahan di method mengubah array asli.'
-      },
-      {
-        id: 12,
-        cat: 'control',
-        badge: 'Sesi 12 • Modularitas',
-        title: 'Method pada Java (void, Return Value, Overloading)',
-        concept: 'Method adalah kumpulan instruksi yang dikelompokkan dalam suatu class untuk menjalankan tugas tertentu secara modular.',
-        points: [
-          '<strong>Method <code>void</code>:</strong> Menjalankan aksi/tugas tanpa mengembalikan nilai apa pun ke baris pemanggilnya.',
-          '<strong>Method dengan Nilai Balik (<code>return</code>):</strong> Mengganti <code>void</code> dengan tipe data kembalian (mis. <code>int</code>, <code>double</code>) dan mengembalikan hasil dengan keyword <code>return</code>.',
-          '<strong>Method Overloading:</strong> Membuat beberapa method dengan <strong>nama yang sama</strong> dalam satu class, tetapi <strong>dibedakan oleh parameternya</strong> (jumlah atau tipe datanya).'
-        ],
-        experts: null,
-        code: `// Contoh Method Overloading pada Modul Sesi 12
-static double cariLuas(double alas, int tinggi) {
-    return 1/2f * (alas * tinggi); // Dipanggil oleh cariLuas(5.2, 3)
-}
-static int cariLuas(int panjang, int lebar) {
-    return panjang * lebar;        // Dipanggil oleh cariLuas(32, 2)
-}`,
-        examTip: 'Syarat mutlak Method Overloading: nama method SAMA dalam satu class, daftar parameter WAJIB BERBEDA (jumlah atau tipe data).'
-      },
-      {
-        id: 13,
-        cat: 'advanced',
-        badge: 'Sesi 13 • Error Handling',
-        title: 'Eksepsi (Exception) dan Penanganan Kesalahan',
-        concept: 'Eksepsi adalah peristiwa tidak normal (error) yang mengganggu alur eksekusi normal program. Java menanganinya menggunakan blok try, catch, finally, dan throw.',
-        points: [
-          '<strong>3 Kategori Error:</strong> (1) <em>Compilation Error</em> (saat <code>javac</code>): terbagi atas kesalahan <strong>sintaksis</strong> (kurang <code>;</code>), <strong>semantik</strong> (variabel belum diinisialisasi), dan <strong>cascading</strong> (pesan error berantai akibat salah ketik seperti <code>fo</code>); (2) <em>Runtime Error</em> (crash saat program dijalankan); (3) <em>Logic Error</em> (program jalan normal tanpa error, tetapi hasil output salah).',
-          '<strong><code>try..catch</code> & Multiple/Nested Catch:</strong> <code>try</code> membungkus kode berisiko error, sedangkan satu atau lebih blok <code>catch</code> menangkap jenis eksepsi spesifik.',
-          '<strong>Blok <code>finally</code>:</strong> Blok yang <strong>selalu dijalankan</strong> dalam kondisi apa pun, baik terjadi eksepsi maupun tidak.',
-          '<strong>Keyword <code>throw</code>:</strong> Digunakan untuk membuat dan melempar objek eksepsi secara eksplisit sesuai kondisi logika.'
-        ],
-        experts: null,
-        code: `try {
-    int hasil = 10 / 0;
-} catch (ArithmeticException e) {
-    System.out.println("Error dibagi nol!");
-} finally {
-    System.out.println("Blok finally SELALU dieksekusi.");
-}`,
-        examTip: 'Hafalkan 3 subjenis Compilation Error (sintaksis, semantik, cascading), definisi Logic Error, dan sifat blok finally yang selalu dijalankan.'
-      },
-      {
-        id: 14,
-        cat: 'advanced',
-        badge: 'Sesi 14 • Pustaka Teks',
-        title: 'Class String dan Method Manipulasi String',
-        concept: 'Class java.lang.String digunakan untuk menyimpan dan mengolah deretan karakter teks beserta method bawaannya.',
-        points: [
-          '<strong><code>length()</code>:</strong> Mengembalikan jumlah total karakter dalam String bertipe <code>int</code> (termasuk spasi). Contoh: <code>"Saya suka belaja Java".length()</code> menghasilkan <code>21</code>.',
-          '<strong><code>concat(String str)</code>:</strong> Menggabungkan string pertama dengan string kedua. Contoh: <code>"Kani ".concat("Launggu")</code> menghasilkan <code>"Kani Launggu"</code>.',
-          '<strong><code>charAt(int index)</code>:</strong> Mengambil satu karakter (<code>char</code>) pada posisi indeks ke-<code>index</code> (mulai dari 0, spasi ikut dihitung).',
-          '<strong><code>String.valueOf(...)</code>:</strong> Method <code>static</code> untuk mengonversi berbagai tipe data (<code>boolean, char, char[], int, long, float, double, Object</code>) menjadi <code>String</code>.'
-        ],
-        experts: null,
-        code: `String stringX = "Halo Java, Seru!";
-System.out.println(stringX.charAt(5)); // Indeks 0='H',1='a',2='l',3='o',4=' ',5='J' -> Output: 'J'`,
-        examTip: 'Saat menghitung indeks charAt(), jangan lupa menghitung karakter SPASI dan mulai menghitung dari indeks 0!'
-      },
-      {
-        id: 15,
-        cat: 'advanced',
-        badge: 'Sesi 15 • StringBuffer & Math',
-        title: 'Class StringBuffer dan Class Math',
-        concept: 'StringBuffer (java.lang) memodifikasi isi string secara dinamis di dalam buffer yang meluas otomatis, sedangkan Math (java.lang.Math) menyediakan fungsi perhitungan numerik.',
-        points: [
-          '<strong>6 Method <code>StringBuffer</code>:</strong> (1) <code>append()</code> tambah di akhir; (2) <code>insert(offset, str)</code> sisipkan pada indeks; (3) <code>replace(start, end, str)</code> timpa indeks <code>start</code> s.d. <code>end-1</code>; (4) <code>delete(start, end)</code> hapus indeks <code>start</code> s.d. <code>end-1</code>; (5) <code>reverse()</code> balik urutan karakter; (6) <code>substring(start)</code> potong mulai indeks <code>start</code>.',
-          '<strong>Method <code>Math</code>:</strong> <code>abs(a)</code> nilai mutlak positif; <code>max(a,b)</code> terbesar; <code>min(a,b)</code> terkecil; <code>round(a)</code> pembulatan bulat terdekat; <code>sqrt(a)</code> akar kuadrat; <code>cbrt(a)</code> akar pangkat tiga; <code>log(a)</code> logaritma natural; <code>sin(a)</code> sinus sudut dalam satuan <strong>radian</strong> (gunakan <code>Math.toRadians(derajat)</code>).'
-        ],
-        experts: null,
-        code: `StringBuffer sb = new StringBuffer("Saya suka belajar Java");
-sb.replace(5, 9, "senang"); // Mengganti indeks 5..8 ("suka") -> "Saya senang belajar Java"
 
-System.out.println(Math.cbrt(125)); // Output: 5.0
-System.out.println(Math.round(-9765.134f)); // Output: -9765`,
-        examTip: 'Pada replace(start, end, str) dan delete(start, end), batas akhir yang diproses adalah end - 1. Pada Math.sin(), sudut derajat harus dikonversi memakai Math.toRadians().'
-      }
-    ];
-
-    // =========================================================================
-    // 2. DATA FLASHCARDS HAFALAN (24 KARTU)
-    // =========================================================================
-    const FLASHCARDS_DATA = [
-      { cat: 'algo', tag: 'Sesi 1 • Pakar', front: 'Definisi Algoritma menurut Donald E. Knuth & David Bolton', back: 'Algoritma adalah deskripsi dari suatu prosedur yang berakhir dengan sebuah output.' },
-      { cat: 'algo', tag: 'Sesi 1 • Pakar', front: 'Definisi Algoritma menurut Al-Khawarizmi', back: 'Algoritma adalah suatu metode khusus untuk menyelesaikan suatu masalah.' },
-      { cat: 'algo', tag: 'Sesi 1 • Konsep', front: '3 Alasan Menggunakan Algoritma', back: '1. Efisiensi (waktu penyelesaian)\n2. Abstraksi (mengurai masalah rumit menjadi sederhana)\n3. Reusability (independen, tidak terikat satu bahasa pemrograman)' },
-      { cat: 'algo', tag: 'Sesi 1 • Konsep', front: '5 Syarat Ketercapaian Algoritma', back: 'Input, Output, Definiteness (kejelasan), Finiteness (keterbatasan langkah/berakhir), dan Effectiveness (efektivitas tiap langkah).' },
-      { cat: 'algo', tag: 'Sesi 2 • Struktur', front: 'Perbedaan Sekuensial, Seleksi, dan Perulangan', back: 'Sekuensial: berurutan tanpa melompati baris. Seleksi: dua atau lebih alternatif keputusan. Perulangan: eksekusi berulang hingga batas berhenti.' },
-      { cat: 'algo', tag: 'Sesi 3 • Flowchart', front: 'Fungsi Simbol Terminator & Preparation pada Flowchart', back: 'Terminator: menandai awal (Mulai) dan akhir (Selesai). Preparation: mendeklarasikan atau menginisiasi variabel dan tipe data.' },
-      { cat: 'algo', tag: 'Sesi 3 • Flowchart', front: 'Fungsi Simbol Connector & Delay pada Flowchart', back: 'Connector: menyambung aliran flowchart yang terputus antarhalaman. Delay: menunjukkan penundaan/waktu tunggu masukan dari proses lain.' },
-      { cat: 'algo', tag: 'Sesi 4 • Pseudocode', front: 'Sasaran Pembaca Pseudocode', back: 'Pseudocode ditulis sebagai deskripsi tingkat tinggi ringkas untuk dibaca oleh MANUSIA, dan BUKAN untuk dibaca/dikompilasi oleh mesin.' },
-      { cat: 'java', tag: 'Sesi 5 • OOP', front: '6 Pilar / Basis OOP pada Java', back: 'Object, Class, Inheritance (pewarisan), Encapsulation (enkapsulasi), Abstraction (abstraksi), dan Polymorphism (polimorfisme).' },
-      { cat: 'java', tag: 'Sesi 5 • OOP', front: 'State dan Behavior pada Object Java', back: 'State (keadaan/atribut objek) disimpan di dalam variabel, sedangkan Behavior (perilaku objek) disimpan di dalam method.' },
-      { cat: 'java', tag: 'Sesi 6 • Struktur', front: 'Aturan Penamaan File untuk class public di Java', back: 'Satu file Java maksimal hanya boleh memiliki 1 class public, dan nama file (.java) WAJIB sama persis dengan nama class public tersebut.' },
-      { cat: 'java', tag: 'Sesi 6 • Struktur', front: 'Apa saja isi yang diperbolehkan di dalam interface Java?', back: 'Interface mirip seperti class, tetapi hanya boleh memiliki konstanta static dan method abstract.' },
-      { cat: 'java', tag: 'Sesi 7 • Tipe Data', front: '8 Tipe Data Primitif vs 3 Tipe Data Referensi Java', back: '8 Primitif: boolean, char, byte, short, int, long, float, double.\n3 Referensi: Class, Array, dan Interface.' },
-      { cat: 'java', tag: 'Sesi 7 • Variabel', front: 'Keistimewaan Variabel Static dibanding Variabel Instance', back: 'Variabel static dideklarasikan dengan keyword static dan dapat diakses langsung oleh method tanpa perlu membuat objek (instance) terlebih dahulu.' },
-      { cat: 'java', tag: 'Sesi 8 • Operator', front: 'Sintaks Operator Ternary pada Java', back: 'variabel = (kondisi) ? ekspresi_jika_true : ekspresi_jika_false; (Bentuk singkat percabangan if-else dalam 1 baris).' },
-      { cat: 'java', tag: 'Sesi 9 • Perulangan', front: 'Perbedaan Utama while dan do..while', back: 'while mengecek kondisi di awal (bisa 0 kali jalan). do..while mengecek kondisi di akhir sehingga PASTI menjalankan blok kode minimal 1 kali.' },
-      { cat: 'java', tag: 'Sesi 10 • Percabangan', front: 'Fungsi keyword break dan default pada switch..case', back: 'break menghentikan eksekusi agar tidak merembet ke case berikutnya. default dijalankan jika tidak ada nilai case yang cocok.' },
-      { cat: 'adv', tag: 'Sesi 11 • Array', front: 'Aturan Indeks Array & Efek Passing Array ke Method', back: 'Indeks array selalu mulai dari 0 (terakhir = panjang - 1). Passing array mengirim referensi objek sehingga perubahan elemen di method mengubah array aslinya.' },
-      { cat: 'adv', tag: 'Sesi 12 • Method', front: 'Pengertian Method Overloading', back: 'Kemampuan sebuah class memiliki beberapa method dengan NAMA YANG SAMA, tetapi dibedakan oleh parameternya (jumlah atau tipe datanya).' },
-      { cat: 'adv', tag: 'Sesi 13 • Eksepsi', front: '3 Jenis Compilation Error pada Java', back: '1. Sintaksis (salah aturan ketik, mis. kurang titik koma)\n2. Semantik (salah logika kompilator, mis. variabel belum diinisialisasi)\n3. Cascading (pesan error berantai di lokasi bukan sumber salah)' },
-      { cat: 'adv', tag: 'Sesi 13 • Eksepsi', front: 'Perbedaan Runtime Error dan Logic Error', back: 'Runtime Error terjadi/crash saat program dijalankan. Logic Error lolos kompilasi dan berjalan selesai tanpa crash, tetapi hasil output-nya salah.' },
-      { cat: 'adv', tag: 'Sesi 13 • Eksepsi', front: 'Fungsi Blok finally dan Keyword throw', back: 'Blok finally SELALU dijalankan baik terjadi eksepsi maupun tidak. Keyword throw digunakan untuk memicu/melempar eksepsi secara eksplisit.' },
-      { cat: 'adv', tag: 'Sesi 14 • String', front: 'Fungsi charAt(int index) dan String.valueOf()', back: 'charAt(index) mengambil 1 karakter pada indeks tertentu (mulai dari 0). String.valueOf() mengonversi tipe data non-string menjadi String.' },
-      { cat: 'adv', tag: 'Sesi 15 • Math', front: 'Perbedaan Math.sqrt() vs Math.cbrt() dan Aturan Math.sin()', back: 'sqrt() menghitung akar kuadrat, cbrt() menghitung akar pangkat tiga. Math.sin() menerima sudut dalam satuan RADIAN (konversi derajat memakai Math.toRadians()).' }
-    ];
-
-    // =========================================================================
-    // 3. BANK SOAL PILIHAN GANDA INTERAKTIF (32 SOAL LENGKAP TUTON 1 - 15)
-    // =========================================================================
-    const QUIZ_QUESTIONS = [
-      {
-        id: 1,
-        cat: 'algo',
-        sesi: 'Tuton 1',
-        question: 'Menurut Donald E. Knuth dan David Bolton, algoritma didefinisikan sebagai ....',
-        code: null,
-        options: [
-          'Satu set instruksi berkode yang hanya dapat dimengerti oleh bahasa mesin komputer',
-          'Deskripsi dari suatu prosedur yang berakhir dengan sebuah output',
-          'Diagram grafis yang mewakili langkah-langkah pemecahan masalah',
-          'Kumpulan variabel dan method yang dibungkus dalam sebuah class'
-        ],
-        answer: 1,
-        explanation: 'Sesuai materi Tuton 1, Donald E. Knuth dan David Bolton mendefinisikan algoritma sebagai "deskripsi dari suatu prosedur yang berakhir dengan sebuah output".'
-      },
-      {
-        id: 2,
-        cat: 'algo',
-        sesi: 'Tuton 1',
-        question: 'Berikut ini yang BUKAN termasuk ke dalam 5 syarat ketercapaian algoritma pada modul adalah ....',
-        code: null,
-        options: [
-          'Definiteness (kejelasan setiap langkah)',
-          'Finiteness (keterbatasan langkah/berakhir)',
-          'Effectiveness (efektivitas setiap operasi)',
-          'Compilation (dikompilasi langsung oleh mesin)'
-        ],
-        answer: 3,
-        explanation: 'Lima syarat ketercapaian algoritma adalah Input, Output, Definiteness, Finiteness, dan Effectiveness. Algoritma bersifat independen dari bahasa pemrograman (reusable) sehingga tidak mensyaratkan kompilasi mesin.'
-      },
-      {
-        id: 3,
-        cat: 'algo',
-        sesi: 'Tuton 1',
-        question: 'Salah satu ciri algoritma adalah memiliki "stopping role", yang artinya algoritma wajib memiliki ....',
-        code: null,
-        options: [
-          'Titik atau kondisi berhenti agar tidak berjalan tanpa henti',
-          'Minimal tiga percabangan keputusan di dalamnya',
-          'Komentar dokumentasi di setiap baris instruksi',
-          'Tipe data referensi sebelum variabel diproses'
-        ],
-        answer: 0,
-        explanation: 'Stopping role berarti algoritma harus memiliki titik berhenti yang pasti setelah menyelesaikan prosesnya sehingga menghasilkan output.'
-      },
-      {
-        id: 4,
-        cat: 'algo',
-        sesi: 'Tuton 2',
-        question: 'Struktur dasar algoritma di mana setiap instruksi dikerjakan secara berurutan dari baris pertama hingga baris terakhir tanpa melompati satu langkah perintah pun disebut struktur ....',
-        code: null,
-        options: [
-          'Seleksi',
-          'Perulangan',
-          'Sekuensial',
-          'Rekursif'
-        ],
-        answer: 2,
-        explanation: 'Struktur sekuensial mengeksekusi perintah satu per satu secara berurutan dari awal hingga akhir tanpa ada langkah yang dilewati.'
-      },
-      {
-        id: 5,
-        cat: 'algo',
-        sesi: 'Tuton 3',
-        question: 'Pada penggambaran flowchart, simbol yang berfungsi untuk mendeklarasikan atau menginisiasi variabel maupun tipe data (misalnya "var a, v, s, t") adalah ....',
-        code: null,
-        options: [
-          'Terminator',
-          'Preparation',
-          'Decision',
-          'Connector'
-        ],
-        answer: 1,
-        explanation: 'Simbol Preparation digunakan untuk deklarasi atau inisiasi variabel/tipe data, sedangkan Terminator menandai Mulai/Selesai, Decision untuk percabangan kondisi, dan Connector menyambung alur antarhalaman.'
-      },
-      {
-        id: 6,
-        cat: 'algo',
-        sesi: 'Tuton 3',
-        question: 'Simbol flowchart yang digunakan untuk menyambung aliran diagram yang terputus karena halaman kerja tidak muat dan berpindah ke halaman berikutnya adalah ....',
-        code: null,
-        options: [
-          'Delay',
-          'Arrow',
-          'Connector',
-          'Preparation'
-        ],
-        answer: 2,
-        explanation: 'Connector (konektor) berfungsi menghubungkan aliran flowchart yang terputus akibat pergantian halaman kerja.'
-      },
-      {
-        id: 7,
-        cat: 'algo',
-        sesi: 'Tuton 4',
-        question: 'Pernyataan berikut yang paling tepat menggambarkan karakteristik utama Pseudocode adalah ....',
-        code: null,
-        options: [
-          'Wajib mengikuti aturan titik koma (;) dan kurung kurawal bahasa Java',
-          'Ditulis sebagai deskripsi tingkat tinggi ringkas untuk dibaca manusia, bukan kompilator',
-          'Hanya boleh ditulis dalam bahasa Inggris baku tanpa kalimat deklaratif',
-          'Dapat langsung dieksekusi oleh Java Virtual Machine (JVM) tanpa kompilasi'
-        ],
-        answer: 1,
-        explanation: 'Pseudocode adalah kode semu tingkat tinggi dengan kalimat deklaratif yang dirancang agar mudah dibaca oleh manusia/programmer, bukan untuk dibaca oleh mesin atau kompilator.'
-      },
-      {
-        id: 8,
-        cat: 'javabase',
-        sesi: 'Tuton 5',
-        question: 'Dalam konsep pemrograman berorientasi objek (OOP) pada Java, keadaan atau identitas sebuah objek (state) disimpan di dalam ..., sedangkan perilakunya (behavior) disimpan di dalam ....',
-        code: null,
-        options: [
-          'method ; variabel',
-          'variabel ; method',
-          'package ; interface',
-          'komentar ; konstruktor'
-        ],
-        answer: 1,
-        explanation: 'Pada objek Java (misalnya objek Sepeda), state/atribut disimpan dalam variabel (warna, kecepatan, roda gigi), sedangkan behavior disimpan dalam method (tambah kecepatan, pindah gigi).'
-      },
-      {
-        id: 9,
-        cat: 'javabase',
-        sesi: 'Tuton 6',
-        question: 'Manakah aturan yang BENAR terkait penulisan class public dalam sebuah file kode sumber Java (.java)?',
-        code: null,
-        options: [
-          'Satu file Java dapat memiliki lebih dari satu class public dengan nama bebas',
-          'Nama file .java wajib sama persis dengan nama class public yang ada di dalamnya',
-          'Class public hanya dapat diakses oleh class lain yang berada di dalam package yang sama',
-          'File Java tanpa class public tidak dapat dikompilasi oleh javac'
-        ],
-        answer: 1,
-        explanation: 'Dalam satu file .java maksimal hanya boleh terdapat satu class public, dan nama file wajib sama persis dengan nama class public tersebut (contoh: public class Sepeda disimpan sebagai Sepeda.java).'
-      },
-      {
-        id: 10,
-        cat: 'javabase',
-        sesi: 'Tuton 6',
-        question: 'Struktur pada Java yang mirip dengan class, tetapi hanya diperbolehkan memiliki konstanta static dan method abstract disebut ....',
-        code: null,
-        options: [
-          'package',
-          'import',
-          'interface',
-          'variabel lokal'
-        ],
-        answer: 2,
-        explanation: 'Sesuai Tuton 6, interface mirip dengan class pada Java tetapi hanya memuat konstanta static dan method abstract (tanpa implementasi tubuh method).'
-      },
-      {
-        id: 11,
-        cat: 'javabase',
-        sesi: 'Tuton 7',
-        question: 'Kelompok berikut yang seluruhnya merupakan tipe data REFERENSI (bukan primitif) pada bahasa pemrograman Java adalah ....',
-        code: null,
-        options: [
-          'int, double, boolean',
-          'Class, Array, Interface',
-          'char, byte, float',
-          'short, long, StringBuffer'
-        ],
-        answer: 1,
-        explanation: 'Java memiliki 8 tipe data primitif (boolean, char, byte, short, int, long, float, double) dan 3 kategori tipe data referensi utama pada modul: Class, Array, dan Interface.'
-      },
-      {
-        id: 12,
-        cat: 'javabase',
-        sesi: 'Tuton 7',
-        question: 'Jenis variabel pada Java yang dideklarasikan di dalam class (di luar method) dan dapat diakses langsung oleh method tanpa perlu membuat objek terlebih dahulu adalah ....',
-        code: null,
-        options: [
-          'Variabel Lokal',
-          'Variabel Instance',
-          'Variabel Static',
-          'Variabel Parameter'
-        ],
-        answer: 2,
-        explanation: 'Variabel static ditandai dengan kata kunci static sehingga melekat pada class dan dapat dipanggil langsung tanpa instansiasi objek.'
-      },
-      {
-        id: 13,
-        cat: 'javabase',
-        sesi: 'Tuton 8',
-        question: 'Perhatikan potongan kode Java berikut! Apa nilai yang tersimpan pada variabel hasil?',
-        code: `int a = 12;\nString hasil = (a % 2 == 0) ? "Genap" : "Ganjil";`,
-        options: [
-          'Genap',
-          'Ganjil',
-          'true',
-          'Error kompilasi karena tanda tanya (?)'
-        ],
-        answer: 0,
-        explanation: 'Operator ternary (kondisi) ? nilaiTrue : nilaiFalse mengevaluasi (12 % 2 == 0) yang bernilai true, sehingga cabang pertama ("Genap") dipilih.'
-      },
-      {
-        id: 14,
-        cat: 'javabase',
-        sesi: 'Tuton 8',
-        question: 'Operator pada Java yang berfungsi untuk membandingkan dua nilai (seperti ==, !=, >=, <) dan selalu menghasilkan nilai kembalian bertipe boolean disebut operator ....',
-        code: null,
-        options: [
-          'Aritmetika',
-          'Penugasan',
-          'Relasional',
-          'Unary'
-        ],
-        answer: 2,
-        explanation: 'Operator relasional memeriksa hubungan perbandingan antar dua operand dan selalu mengembalikan hasil true atau false (boolean).'
-      },
-      {
-        id: 15,
-        cat: 'control',
-        sesi: 'Tuton 9',
-        question: 'Berapa kali kata "UT" akan dicetak ke layar oleh potongan perulangan do..while berikut?',
-        code: `int i = 10;\ndo {\n    System.out.println("UT");\n    i++;\n} while (i < 5);`,
-        options: [
-          '0 kali (tidak dicetak sama sekali)',
-          '1 kali',
-          '5 kali',
-          'Tak terhingga (infinite loop)'
-        ],
-        answer: 1,
-        explanation: 'Struktur do..while mengeksekusi blok kode terlebih dahulu sebelum mengecek kondisi while (i < 5). Karena 10 < 5 bernilai false, perulangan berhenti setelah 1 kali eksekusi.'
-      },
-      {
-        id: 16,
-        cat: 'control',
-        sesi: 'Tuton 9',
-        question: 'Urutan tiga komponen yang benar di dalam tanda kurung perulangan for pada Java adalah ....',
-        code: null,
-        options: [
-          'for (kondisi; inisialisasi; increment/decrement)',
-          'for (inisialisasi; kondisi; increment/decrement)',
-          'for (increment/decrement; kondisi; inisialisasi)',
-          'for (inisialisasi; increment/decrement; kondisi)'
-        ],
-        answer: 1,
-        explanation: 'Sintaks baku perulangan for pada Java adalah for (inisialisasi; kondisi; penambahan/pengurangan).'
-      },
-      {
-        id: 17,
-        cat: 'control',
-        sesi: 'Tuton 10',
-        question: 'Perhatikan potongan kode percabangan berikut! Apakah output yang dihasilkan?',
-        code: `int waktu = 20;\nif (waktu < 10) {\n    System.out.print("Pagi");\n} else if (waktu < 20) {\n    System.out.print("Siang");\n} else {\n    System.out.print("Malam");\n}`,
-        options: [
-          'Pagi',
-          'Siang',
-          'Malam',
-          'SiangMalam'
-        ],
-        answer: 2,
-        explanation: 'Karena waktu bernilai 20, syarat (20 < 10) bernilai false dan syarat (20 < 20) juga bernilai false (tidak memakai <=). Maka program mengeksekusi blok else dan mencetak "Malam".'
-      },
-      {
-        id: 18,
-        cat: 'control',
-        sesi: 'Tuton 10',
-        question: 'Pada struktur switch..case di Java, apa yang terjadi apabila kata kunci break tidak dituliskan di akhir blok case yang nilainya cocok dengan ekspresi?',
-        code: null,
-        options: [
-          'Program otomatis berhenti dengan Runtime Error',
-          'Eksekusi program akan terus berlanjut menjalankan blok case di bawahnya hingga menemukan break atau akhir switch',
-          'Program langsung melompat keluar dari seluruh method main()',
-          'Kompilator menolak kode karena break bersifat wajib secara sintaksis'
-        ],
-        answer: 1,
-        explanation: 'Tanpa break, terjadi perilaku fall-through di mana pernyataan pada case berikutnya tetap dijalankan meskipun label case-nya tidak cocok.'
-      },
-      {
-        id: 19,
-        cat: 'control',
-        sesi: 'Tuton 11',
-        question: 'Diketahui deklarasi array 2 dimensi berikut. Berapakah nilai yang dicetak oleh perintah System.out.println(arr[1][2])?',
-        code: `int[][] arr = {\n    {2, 10, 800},\n    {3, 60, 900},\n    {1, 70, 449}\n};`,
-        options: [
-          '800',
-          '60',
-          '900',
-          '70'
-        ],
-        answer: 2,
-        explanation: 'Indeks array dimulai dari 0. arr[1] menunjuk baris kedua {3, 60, 900}, dan indeks kolom [2] menunjuk elemen ketiga pada baris tersebut yaitu 900.'
-      },
-      {
-        id: 20,
-        cat: 'control',
-        sesi: 'Tuton 11',
-        question: 'Perhatikan kode passing array ke method berikut! Apakah output yang tercetak di layar?',
-        code: `static void ubahData(int[] data) {\n    data[1] = 99;\n}\npublic static void main(String[] args) {\n    int[] angka = {5, 10, 15};\n    ubahData(angka);\n    System.out.println(angka[1]);\n}`,
-        options: [
-          '5',
-          '10',
-          '99',
-          '15'
-        ],
-        answer: 2,
-        explanation: 'Array di Java adalah objek referensi. Saat dilewatkan ke method ubahData(angka), parameter data merujuk ke array yang sama sehingga perubahan data[1] = 99 mengubah angka[1] menjadi 99.'
-      },
-      {
-        id: 21,
-        cat: 'control',
-        sesi: 'Tuton 11',
-        question: 'Jika sebuah array 1 dimensi dideklarasikan dengan perintah int[] nilai = new int[6]; maka rentang indeks yang valid untuk mengakses elemen array tersebut adalah ....',
-        code: null,
-        options: [
-          '1 sampai 6',
-          '0 sampai 6',
-          '0 sampai 5',
-          '1 sampai 5'
-        ],
-        answer: 2,
-        explanation: 'Indeks array pada Java selalu dimulai dari 0 hingga panjang - 1. Untuk panjang 6, indeks validnya adalah 0, 1, 2, 3, 4, dan 5.'
-      },
-      {
-        id: 22,
-        cat: 'control',
-        sesi: 'Tuton 12',
-        question: 'Manakah pasangan deklarasi method dalam satu class berikut yang memenuhi aturan Method Overloading pada Java?',
-        code: null,
-        options: [
-          'static int hitung(int a) dan static double hitung(int a)',
-          'static int hitung(int a, int b) dan static double hitung(double a, int b)',
-          'static void hitung(int x) dan static void hitung(int y)',
-          'static int hitungA(int a) dan static int hitungB(double a)'
-        ],
-        answer: 1,
-        explanation: 'Method Overloading mensyaratkan nama method yang sama dalam satu class, tetapi parameter wajib berbeda baik jumlah maupun tipe datanya (perbedaan tipe return saja tidak cukup).'
-      },
-      {
-        id: 23,
-        cat: 'control',
-        sesi: 'Tuton 12',
-        question: 'Kata kunci yang digunakan pada deklarasi method Java untuk menandakan bahwa method tersebut TIDAK mengembalikan nilai apa pun ke pemanggilnya adalah ....',
-        code: null,
-        options: [
-          'return',
-          'static',
-          'void',
-          'abstract'
-        ],
-        answer: 2,
-        explanation: 'Kata kunci void menandakan method hanya menjalankan sekumpulan instruksi tanpa mengembalikan nilai balik.'
-      },
-      {
-        id: 24,
-        cat: 'advanced',
-        sesi: 'Tuton 13',
-        question: 'Seorang programmer salah mengetik kata kunci "for" menjadi "fo" sehingga kompilator memunculkan empat pesan kesalahan sekaligus pada baris tersebut. Kesalahan kompilasi semacam ini pada modul disebut ....',
-        code: null,
-        options: [
-          'Kesalahan Sintaksis murni',
-          'Kesalahan Cascading',
-          'Runtime Error',
-          'Logic Error'
-        ],
-        answer: 1,
-        explanation: 'Sesuai Tuton 13, kesalahan cascading adalah kesalahan ambigu di mana satu salah ketik (seperti "fo") memicu munculnya beberapa pesan error berantai pada baris tersebut.'
-      },
-      {
-        id: 25,
-        cat: 'advanced',
-        sesi: 'Tuton 13',
-        question: 'Program berhasil dikompilasi dan berjalan sampai selesai tanpa crash, namun perhitungan luas segitiga menghasilkan nilai yang salah karena programmer menulis rumus "alas + tinggi" alih-alih "0.5 * alas * tinggi". Kesalahan ini termasuk kategori ....',
-        code: null,
-        options: [
-          'Compilation Error',
-          'Runtime Error',
-          'Logic Error',
-          'Sintaksis Error'
-        ],
-        answer: 2,
-        explanation: 'Logic error terjadi ketika program lolos kompilasi dan tidak mengalami runtime error, tetapi keluaran (output) tidak sesuai dengan logika/rumus yang seharusnya.'
-      },
-      {
-        id: 26,
-        cat: 'advanced',
-        sesi: 'Tuton 13',
-        question: 'Apakah output yang dihasilkan oleh blok penanganan eksepsi berikut?',
-        code: `try {\n    int[] a = {1, 2};\n    System.out.print(a[5] + " ");\n} catch (ArrayIndexOutOfBoundsException e) {\n    System.out.print("Catch ");\n} finally {\n    System.out.print("Finally");\n}`,
-        options: [
-          'Catch',
-          'Finally',
-          'Catch Finally',
-          'Program berhenti tanpa mencetak apa pun'
-        ],
-        answer: 2,
-        explanation: 'Akses a[5] memicu ArrayIndexOutOfBoundsException sehingga blok catch mencetak "Catch ", lalu blok finally yang selalu dieksekusi mencetak "Finally".'
-      },
-      {
-        id: 27,
-        cat: 'advanced',
-        sesi: 'Tuton 14',
-        question: 'Perhatikan kode manipulasi String berikut! Karakter apakah yang dicetak oleh teks.charAt(4)?',
-        code: `String teks = "Halo Java";\nSystem.out.println(teks.charAt(4));`,
-        options: [
-          'o',
-          'Spasi (\' \')',
-          'J',
-          'a'
-        ],
-        answer: 1,
-        explanation: 'Indeks dimulai dari 0: 0=\'H\', 1=\'a\', 2=\'l\', 3=\'o\', 4=\' \' (spasi), dan 5=\'J\'. Jadi charAt(4) mengembalikan karakter spasi.'
-      },
-      {
-        id: 28,
-        cat: 'advanced',
-        sesi: 'Tuton 14',
-        question: 'Method static pada class String yang digunakan untuk mengonversi nilai tipe data primitif (seperti int, double, boolean) atau array karakter menjadi bentuk String adalah ....',
-        code: null,
-        options: [
-          'String.concat()',
-          'String.length()',
-          'String.valueOf()',
-          'String.charAt()'
-        ],
-        answer: 2,
-        explanation: 'String.valueOf(...) berfungsi mengubah berbagai representasi tipe data menjadi objek String.'
-      },
-      {
-        id: 29,
-        cat: 'advanced',
-        sesi: 'Tuton 15',
-        question: 'Perhatikan potongan kode StringBuffer berikut! Apakah hasil akhir yang dicetak?',
-        code: `StringBuffer sb = new StringBuffer("Saya suka Java");\nsb.replace(5, 9, "cinta");\nSystem.out.println(sb);`,
-        options: [
-          'Saya cinta Java',
-          'Saya cintaa Java',
-          'Saya sukcinta Java',
-          'Saya cintaava'
-        ],
-        answer: 0,
-        explanation: 'Indeks 5 sampai 8 (end - 1 = 9 - 1) pada "Saya suka Java" adalah kata "suka". Method replace(5, 9, "cinta") mengganti "suka" menjadi "cinta", menghasilkan "Saya cinta Java".'
-      },
-      {
-        id: 30,
-        cat: 'advanced',
-        sesi: 'Tuton 15',
-        question: 'Method pada class StringBuffer yang berfungsi untuk membalikkan urutan seluruh karakter dari belakang ke depan adalah ....',
-        code: null,
-        options: [
-          'delete()',
-          'substring()',
-          'reverse()',
-          'insert()'
-        ],
-        answer: 2,
-        explanation: 'Method reverse() pada StringBuffer membalik urutan seluruh karakter di dalam buffer (misalnya "Java" menjadi "avaJ").'
-      },
-      {
-        id: 31,
-        cat: 'advanced',
-        sesi: 'Tuton 15',
-        question: 'Berapakah hasil yang dikembalikan oleh pemanggilan method Math.cbrt(-27) pada Java?',
-        code: null,
-        options: [
-          '3.0',
-          '-3.0',
-          '9.0',
-          'NaN (Not a Number)'
-        ],
-        answer: 1,
-        explanation: 'Math.cbrt() menghitung akar pangkat tiga (akar kubik). Karena (-3) × (-3) × (-3) = -27, maka Math.cbrt(-27) mengembalikan -3.0.'
-      },
-      {
-        id: 32,
-        cat: 'advanced',
-        sesi: 'Tuton 15',
-        question: 'Sebelum menghitung nilai sinus dari sudut 45 derajat menggunakan method Math.sin() pada Java, langkah konversi yang diperlukan adalah ....',
-        code: null,
-        options: [
-          'Mengalikannya dengan Math.abs(45)',
-          'Mengonversi sudut derajat ke satuan radian menggunakan Math.toRadians(45)',
-          'Membulatkan sudut menggunakan Math.round(45)',
-          'Mengubahnya menjadi tipe String dengan String.valueOf(45)'
-        ],
-        answer: 1,
-        explanation: 'Method trigonometri seperti Math.sin() dan Math.cos() menerima parameter sudut dalam satuan radian, sehingga sudut derajat harus dikonversi terlebih dahulu memakai Math.toRadians().'
-      }
-    ];
-
-    // =========================================================================
-    // 4. APPLICATION STATE & DOM REFERENCES
-    // =========================================================================
-    let activeTab = 'materi';
-    let selectedMaterialCat = 'all';
-    let searchKeyword = '';
-    let activeSessionId = 1;
-
-    // Flashcards state
-    let filteredFlashcards = [...FLASHCARDS_DATA];
-    let currentFlashcardIdx = 0;
-    let isFlashcardFlipped = false;
-
-    // Quiz state
-    let currentQuizOrder = [...QUIZ_QUESTIONS];
-    let selectedQuizCat = 'all';
-    let userAnswers = {}; // { questionId: selectedOptionIndex }
-
-    // =========================================================================
-    // 5. THEME TOGGLE (DARK / LIGHT MODE)
-    // =========================================================================
-    const htmlEl = document.documentElement;
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-
-    function initTheme() {
-      const saved = localStorage.getItem('stsi4102_theme');
-      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        htmlEl.classList.add('dark');
-      } else {
-        htmlEl.classList.remove('dark');
-      }
-    }
-    initTheme();
-
-    themeToggleBtn.addEventListener('click', () => {
-      htmlEl.classList.toggle('dark');
-      localStorage.setItem('stsi4102_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
-    });
-
-    // =========================================================================
-    // 6. TAB NAVIGATION & MOBILE DRAWER
-    // =========================================================================
-    function switchTab(tabName) {
-      activeTab = tabName;
-      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
-      document.getElementById(`view-${tabName}`).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        const isMatch = btn.dataset.tab === tabName;
-        if (btn.closest('nav')) {
-          // Desktop nav pill
-          btn.className = isMatch
-            ? 'nav-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-400 shadow-sm'
-            : 'nav-tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+    function toggleAll(collapse) {
+      document.querySelectorAll('.sesi-card').forEach(card => {
+        if (collapse) {
+          card.classList.add('collapsed');
         } else {
-          // Mobile horizontal pill
-          btn.className = isMatch
-            ? 'nav-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white shadow-sm'
-            : 'nav-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+          card.classList.remove('collapsed');
         }
       });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
-    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-      mobileDrawerOverlay.classList.remove('hidden');
-    });
-    document.getElementById('closeDrawerBtn').addEventListener('click', () => {
-      mobileDrawerOverlay.classList.add('hidden');
-    });
-    mobileDrawerOverlay.addEventListener('click', (e) => {
-      if (e.target === mobileDrawerOverlay) mobileDrawerOverlay.classList.add('hidden');
-    });
-
-    // =========================================================================
-    // 7. RENDER MATERI & NAVIGASI SESI (TUTON 1 - 15)
-    // =========================================================================
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    function renderMaterials() {
-      const kw = searchKeyword.trim().toLowerCase();
-      const filtered = SESSIONS_DATA.filter(s => {
-        const matchCat = selectedMaterialCat === 'all' || s.cat === selectedMaterialCat;
-        if (!matchCat) return false;
-        if (!kw) return true;
-        const haystack = [
-          s.title,
-          s.badge,
-          s.concept,
-          ...(s.points || []),
-          ...(s.experts || []),
-          s.code || '',
-          s.examTip
-        ].join(' ').toLowerCase();
-        return haystack.includes(kw);
-      });
-
-      document.getElementById('visibleSessionCount').textContent = `${filtered.length} Sesi`;
-
-      // Render Sidebar Nav (Desktop & Mobile)
-      const desktopNav = document.getElementById('desktopSessionNavList');
-      const mobileNav = document.getElementById('mobileSessionNavList');
-      const navHtml = filtered.map(s => `
-        <a href="#sesi-${s.id}" onclick="selectSessionNav(${s.id})"
-           class="block px-3 py-2 rounded-xl text-xs transition ${activeSessionId === s.id ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold border border-blue-200/70 dark:border-blue-800/50' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium'}">
-          <span class="font-mono text-[11px] opacity-75 mr-1">${String(s.id).padStart(2, '0')}.</span>
-          ${s.title.replace('Bahasa Pemrograman Java: ', '')}
-        </a>
-      `).join('');
-
-      desktopNav.innerHTML = navHtml || '<p class="text-xs text-slate-400 p-2">Tidak ada sesi yang cocok.</p>';
-      mobileNav.innerHTML = navHtml || '<p class="text-xs text-slate-400 p-2">Tidak ada sesi yang cocok.</p>';
-
-      // Render Main Session Cards
-      const container = document.getElementById('sessionsContainer');
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center">
-            <p class="text-base font-bold text-slate-700 dark:text-slate-200">Materi tidak ditemukan untuk kata kunci "${escapeHtml(searchKeyword)}"</p>
-            <p class="text-xs text-slate-500 mt-1">Coba gunakan kata kunci lain atau klik tombol Reset pada kolom pencarian.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(s => `
-        <article id="sesi-${s.id}" class="scroll-mt-24 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs transition hover:border-blue-300 dark:hover:border-blue-800">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/60">
-              ${s.badge}
-            </span>
-            <button type="button" onclick="jumpToTopicQuiz('${s.cat}')" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline">
-              Latihan Soal Topik Ini →
-            </button>
-          </div>
-
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-2.5">
-            Inisiasi Tuton ${s.id} — ${s.title}
-          </h2>
-
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
-            <strong class="text-slate-900 dark:text-white">Konsep Dasar:</strong> ${s.concept}
-          </div>
-
-          <div class="space-y-2 mb-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Pembahasan Inti Modul</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc pl-5 leading-relaxed">
-              ${s.points.map(pt => `<li>${pt}</li>`).join('')}
-            </ul>
-          </div>
-
-          ${s.experts ? `
-            <div class="mb-4 p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/50">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300 mb-2">Definisi Menurut Para Pakar</h3>
-              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 list-disc pl-4">
-                ${s.experts.map(ex => `<li>${ex}</li>`).join('')}
-              </ul>
-            </div>
-          ` : ''}
-
-          ${s.code ? `
-            <div class="mb-4">
-              <div class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 mb-1">Contoh Sintaks / Pseudocode:</div>
-              <pre class="p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800"><code>${escapeHtml(s.code)}</code></pre>
-            </div>
-          ` : ''}
-
-          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-xs text-amber-900 dark:text-amber-200">
-            <span class="text-sm shrink-0">💡</span>
-            <div><strong>Poin Penting Ujian:</strong> ${s.examTip}</div>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function selectSessionNav(id) {
-      activeSessionId = id;
-      mobileDrawerOverlay.classList.add('hidden');
-      renderMaterials();
-    }
-
-    function jumpToTopicQuiz(cat) {
-      switchTab('quiz');
-      setQuizCategory(cat);
-    }
-
-    // Material Search & Category Filter Events
-    const searchInput = document.getElementById('searchMaterialInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-
-    searchInput.addEventListener('input', (e) => {
-      searchKeyword = e.target.value;
-      clearSearchBtn.classList.toggle('hidden', !searchKeyword);
-      renderMaterials();
-    });
-
-    clearSearchBtn.addEventListener('click', () => {
-      searchKeyword = '';
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      renderMaterials();
-    });
-
-    document.querySelectorAll('.cat-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedMaterialCat = btn.dataset.cat;
-        document.querySelectorAll('.cat-filter-btn').forEach(b => {
-          b.className = b === btn
-            ? 'cat-filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white shrink-0 transition'
-            : 'cat-filter-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 shrink-0 transition';
-        });
-        renderMaterials();
-      });
-    });
-
-    // =========================================================================
-    // 8. FLASHCARDS INTERACTIVE ENGINE
-    // =========================================================================
-    function renderFlashcard() {
-      const card = filteredFlashcards[currentFlashcardIdx];
-      if (!card) return;
-
-      isFlashcardFlipped = false;
-      document.getElementById('flashcardInner').classList.remove('rotate-y-180');
-
-      document.getElementById('flashcardFrontText').textContent = card.front;
-      document.getElementById('flashcardBackText').innerText = card.back;
-      document.getElementById('flashcardTagBadge').textContent = card.tag;
-      document.getElementById('flashcardCounterText').textContent = `Kartu ${currentFlashcardIdx + 1} dari ${filteredFlashcards.length}`;
-
-      const pct = ((currentFlashcardIdx + 1) / filteredFlashcards.length) * 100;
-      document.getElementById('flashcardProgressBar').style.width = `${pct}%`;
-    }
-
-    function flipFlashcard() {
-      isFlashcardFlipped = !isFlashcardFlipped;
-      const inner = document.getElementById('flashcardInner');
-      if (isFlashcardFlipped) {
-        inner.classList.add('rotate-y-180');
-      } else {
-        inner.classList.remove('rotate-y-180');
-      }
-    }
-
-    document.getElementById('prevFlashcardBtn').addEventListener('click', () => {
-      currentFlashcardIdx = (currentFlashcardIdx - 1 + filteredFlashcards.length) % filteredFlashcards.length;
-      renderFlashcard();
-    });
-
-    document.getElementById('nextFlashcardBtn').addEventListener('click', () => {
-      currentFlashcardIdx = (currentFlashcardIdx + 1) % filteredFlashcards.length;
-      renderFlashcard();
-    });
-
-    document.getElementById('flashcardCategorySelect').addEventListener('change', (e) => {
-      const val = e.target.value;
-      filteredFlashcards = val === 'all'
-        ? [...FLASHCARDS_DATA]
-        : FLASHCARDS_DATA.filter(c => c.cat === val);
-      currentFlashcardIdx = 0;
-      renderFlashcard();
-    });
-
-    document.getElementById('shuffleFlashcardBtn').addEventListener('click', () => {
-      for (let i = filteredFlashcards.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [filteredFlashcards[i], filteredFlashcards[j]] = [filteredFlashcards[j], filteredFlashcards[i]];
-      }
-      currentFlashcardIdx = 0;
-      renderFlashcard();
-    });
-
-    // =========================================================================
-    // 9. QUIZ PILIHAN GANDA ENGINE (32 SOAL + SCORING + PEMBAHASAN)
-    // =========================================================================
-    function getFilteredQuizQuestions() {
-      return selectedQuizCat === 'all'
-        ? currentQuizOrder
-        : currentQuizOrder.filter(q => q.cat === selectedQuizCat);
-    }
-
-    function updateQuizStats() {
-      const totalAll = QUIZ_QUESTIONS.length;
-      let correctAll = 0;
-      QUIZ_QUESTIONS.forEach(q => {
-        if (userAnswers[q.id] !== undefined && userAnswers[q.id] === q.answer) {
-          correctAll++;
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', function () {
+      const q = this.value.toLowerCase().trim();
+      document.querySelectorAll('.sesi-card').forEach(card => {
+        const text = card.innerText.toLowerCase();
+        if (!q || text.includes(q)) {
+          card.style.display = '';
+          if (q) card.classList.remove('collapsed');
+        } else {
+          card.style.display = 'none';
         }
       });
-      document.getElementById('headerScoreText').textContent = `${correctAll}/${totalAll}`;
-
-      const activeList = getFilteredQuizQuestions();
-      let answeredCount = 0;
-      let correctCount = 0;
-      let wrongCount = 0;
-
-      activeList.forEach(q => {
-        if (userAnswers[q.id] !== undefined) {
-          answeredCount++;
-          if (userAnswers[q.id] === q.answer) {
-            correctCount++;
-          } else {
-            wrongCount++;
-          }
-        }
-      });
-
-      const totalActive = activeList.length;
-      const gradePct = totalActive > 0 ? Math.round((correctCount / totalActive) * 100) : 0;
-      const progressPct = totalActive > 0 ? Math.round((answeredCount / totalActive) * 100) : 0;
-
-      document.getElementById('statCorrect').textContent = correctCount;
-      document.getElementById('statWrong').textContent = wrongCount;
-      document.getElementById('statGrade').textContent = gradePct;
-      document.getElementById('quizProgressLabel').textContent = `${answeredCount} dari ${totalActive} soal terjawab`;
-      document.getElementById('quizProgressBar').style.width = `${progressPct}%`;
-
-      const banner = document.getElementById('quizCompletionBanner');
-      if (totalActive > 0 && answeredCount === totalActive) {
-        banner.classList.remove('hidden');
-        document.getElementById('quizCompletionMessage').textContent =
-          `Anda menjawab benar ${correctCount} dari ${totalActive} soal (Skor: ${gradePct}%). Gunakan tombol Ulangi Latihan untuk menguji kembali ingatan Anda.`;
-      } else {
-        banner.classList.add('hidden');
-      }
-    }
-
-    function renderQuiz() {
-      const activeList = getFilteredQuizQuestions();
-      const container = document.getElementById('quizQuestionsContainer');
-      const letters = ['A', 'B', 'C', 'D'];
-
-      container.innerHTML = activeList.map((q, idx) => {
-        const userChoice = userAnswers[q.id];
-        const isAnswered = userChoice !== undefined;
-        const isCorrect = isAnswered && userChoice === q.answer;
-
-        return `
-          <div id="q-card-${q.id}" class="bg-white dark:bg-slate-900 rounded-2xl border ${isAnswered ? (isCorrect ? 'border-emerald-300 dark:border-emerald-800' : 'border-rose-300 dark:border-rose-800') : 'border-slate-200 dark:border-slate-800'} p-5 sm:p-6 shadow-xs transition">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-slate-800 text-white font-mono text-xs font-bold">
-                  Soal #${idx + 1}
-                </span>
-                <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-semibold">
-                  ${q.sesi}
-                </span>
-              </div>
-              ${isAnswered ? `
-                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${isCorrect ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'}">
-                  ${isCorrect ? '✓ Jawaban Benar' : '✕ Jawaban Kurang Tepat'}
-                </span>
-              ` : ''}
-            </div>
-
-            <p class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed mb-3">
-              ${q.question}
-            </p>
-
-            ${q.code ? `
-              <pre class="mb-4 p-3.5 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800"><code>${escapeHtml(q.code)}</code></pre>
-            ` : ''}
-
-            <div class="space-y-2.5">
-              ${q.options.map((opt, optIdx) => {
-                let btnStyle = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-blue-400 dark:hover:border-blue-600 text-slate-800 dark:text-slate-200';
-                let badgeStyle = 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600';
-                let statusIcon = '';
-
-                if (isAnswered) {
-                  if (optIdx === q.answer) {
-                    btnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 font-semibold';
-                    badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
-                    statusIcon = '<span class="ml-auto text-emerald-600 dark:text-emerald-400 font-bold text-xs shrink-0">✓ Benar</span>';
-                  } else if (optIdx === userChoice) {
-                    btnStyle = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100';
-                    badgeStyle = 'bg-rose-600 text-white border-rose-600';
-                    statusIcon = '<span class="ml-auto text-rose-600 dark:text-rose-400 font-bold text-xs shrink-0">✕ Pilihan Anda</span>';
-                  } else {
-                    btnStyle = 'border-slate-200/60 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/30 opacity-60 text-slate-500';
-                  }
-                }
-
-                return `
-                  <button type="button" ${isAnswered ? 'disabled' : ''} onclick="selectQuizOption(${q.id}, ${optIdx})"
-                    class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 text-xs sm:text-sm ${btnStyle} ${isAnswered ? 'cursor-default' : 'cursor-pointer'}">
-                    <span class="w-7 h-7 rounded-lg flex items-center justify-center font-mono font-bold text-xs shrink-0 ${badgeStyle}">
-                      ${letters[optIdx]}
-                    </span>
-                    <span class="leading-snug">${escapeHtml(opt)}</span>
-                    ${statusIcon}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-
-            ${isAnswered ? `
-              <div class="mt-4 p-3.5 rounded-xl ${isCorrect ? 'bg-emerald-50/80 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/60 text-emerald-950 dark:text-emerald-200' : 'bg-amber-50/80 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60 text-amber-950 dark:text-amber-200'} border text-xs sm:text-sm leading-relaxed">
-                <strong>Pembahasan (${q.sesi}):</strong> ${q.explanation}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-
-      updateQuizStats();
-    }
-
-    function selectQuizOption(questionId, optionIdx) {
-      if (userAnswers[questionId] !== undefined) return;
-      userAnswers[questionId] = optionIdx;
-      renderQuiz();
-    }
-
-    function setQuizCategory(cat) {
-      selectedQuizCat = cat;
-      document.querySelectorAll('.quiz-cat-btn').forEach(btn => {
-        btn.className = btn.dataset.qcat === cat
-          ? 'quiz-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white shrink-0 transition'
-          : 'quiz-cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0 transition';
-      });
-      renderQuiz();
-    }
-
-    function resetQuiz() {
-      userAnswers = {};
-      renderQuiz();
-    }
-
-    document.querySelectorAll('.quiz-cat-btn').forEach(btn => {
-      btn.addEventListener('click', () => setQuizCategory(btn.dataset.qcat));
     });
-
-    document.getElementById('resetQuizBtn').addEventListener('click', resetQuiz);
-
-    document.getElementById('shuffleQuizBtn').addEventListener('click', () => {
-      for (let i = currentQuizOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [currentQuizOrder[i], currentQuizOrder[j]] = [currentQuizOrder[j], currentQuizOrder[i]];
-      }
-      renderQuiz();
-    });
-
-    // =========================================================================
-    // 10. INITIALIZE ALL VIEWS ON PAGE LOAD
-    // =========================================================================
-    renderMaterials();
-    renderFlashcard();
-    renderQuiz();
   </script>
 </body>
 </html>
